@@ -1,0 +1,16 @@
+{
+ "id": "katze1077/neuronav-tcformer-seeds",
+ "title": "neuronav-tcformer-seeds",
+ "code_file": "notebook.ipynb",
+ "notebook": "notebooks/05_paper_replication_kaggle.ipynb",
+ "env": {"NEURONAV_PLAN": "tcformer:TCFormer:4,3"},
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}

@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Raw datasets (large; download via scripts)
+data/
+
+# Logs
+*.log
+
+# Web build artifacts
+web/node_modules/
+web/.next/
+
+# ROS2 build artifacts
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Editor / tooling
+.claude/
+.vscode/

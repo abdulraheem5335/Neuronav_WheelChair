@@ -1,0 +1,6 @@
+model,protocol,seeds,seed_means,acc_mean,acc_sd_over_seeds,kappa,paper,diff_vs_paper
+EEGNet,atcnet_tvt,1,67.67,67.67,,0.569,68.67,-1.0
+ShallowConvNet,atcnet_tvt,1,65.01,65.01,,0.533,67.48,-2.47
+EEGTCNet,atcnet_tvt,1,62.54,62.54,,0.501,65.36,-2.82
+ATCNet,atcnet_tvt,3,75.96;77.12;76.58,76.56,0.58,0.687,81.1,-4.54
+TCFormer,tcformer,5,85.19;84.76;84.22;83.56;85.22,84.59,0.7,0.795,84.79,-0.2

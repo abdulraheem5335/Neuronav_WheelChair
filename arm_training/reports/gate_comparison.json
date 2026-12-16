@@ -1,0 +1,35 @@
+{
+ "run": "20261208-024613_eegnet_within_S09_seed0_w2s",
+ "subject": 9,
+ "tau": 0.52,
+ "results": {
+  "gate ON": {
+   "windows": 2233,
+   "issued": 372,
+   "latency_ms_median": 40.96,
+   "latency_ms_p95": 49.908,
+   "window_accuracy": 0.46742209631728043,
+   "issued_accuracy": 0.5449438202247191,
+   "targets": 8,
+   "success_rate": 0.25,
+   "median_time_to_target_s": 50.849999999999994,
+   "wrong_moves": 170,
+   "issued_moves": 372,
+   "withheld_windows": 1861
+  },
+  "gate OFF": {
+   "windows": 1900,
+   "issued": 550,
+   "latency_ms_median": 39.92,
+   "latency_ms_p95": 49.0,
+   "window_accuracy": 0.465,
+   "issued_accuracy": 0.5044444444444445,
+   "targets": 8,
+   "success_rate": 0.625,
+   "median_time_to_target_s": 54.8,
+   "wrong_moves": 300,
+   "issued_moves": 550,
+   "withheld_windows": 1350
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "id": "katze1077/neuronav-core-experiments",
+ "title": "neuronav-core-experiments",
+ "code_file": "notebook.ipynb",
+ "notebook": "kaggle/core_experiments/driver.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "katze1077/bci-iv-2a-gdf",
+  "katze1077/neuronav-arm-training-code"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

@@ -1,0 +1,11 @@
+numpy
+scipy
+mne
+torch
+scikit-learn
+pandas
+matplotlib
+pytest
+nbconvert
+ipykernel
+kaggle

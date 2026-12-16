@@ -1,0 +1,17 @@
+{
+ "id": "katze1077/neuronav-wheelchair-decoders",
+ "title": "neuronav-wheelchair-decoders",
+ "code_file": "notebook.ipynb",
+ "notebook": "mvp/notebooks/decoder_comparison_kaggle.ipynb",
+ "bundle": ["mvp/neuronav/__init__.py", "mvp/neuronav/config.py", "mvp/neuronav/eeg.py", "mvp/neuronav/decoder.py",
+            "mvp/neuronav/fusion.py", "mvp/neuronav/sim.py", "mvp/scripts/benchmark.py"],
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}

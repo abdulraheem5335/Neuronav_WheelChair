@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<!-- Neuronav lab: ground, light, a desk mat and the four reach targets (A-D).
+     Target positions = tool-tip positions for configs/settings.json targets, computed with
+     neuronav_sim.kinematics.tip_position (A 45/60, B 75/120, C 110/60, D 135/105). -->
+<sdf version="1.9">
+  <world name="neuronav_lab">
+    <physics name="1ms" type="ignored"><max_step_size>0.001</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+
+    <gui fullscreen="0">
+      <camera name="user_camera"><pose>0.75 0.55 0.55 0 0.38 -2.45</pose></camera>
+    </gui>
+
+    <scene><ambient>0.6 0.6 0.65 1</ambient><background>0.08 0.09 0.11 1</background><grid>false</grid></scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows><pose>0 0 3 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse><specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.3 -0.9</direction>
+    </light>
+
+    <model name="ground"><static>true</static>
+      <link name="link">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>4 4</size></plane></geometry></collision>
+        <visual name="v"><geometry><plane><normal>0 0 1</normal><size>4 4</size></plane></geometry>
+          <material><ambient>0.20 0.21 0.24 1</ambient><diffuse>0.20 0.21 0.24 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="desk_mat"><static>true</static><pose>0.12 0 0.0005 0 0 0</pose>
+      <link name="link"><visual name="v"><geometry><box><size>0.6 0.6 0.001</size></box></geometry>
+        <material><ambient>0.10 0.11 0.13 1</ambient><diffuse>0.10 0.11 0.13 1</diffuse></material></visual></link>
+    </model>
+
+    <!-- reach targets: visual-only spheres, no collision -->
+    <model name="target_A"><static>true</static><pose>0.132 0.132 0.138 0 0 0</pose>
+      <link name="link"><visual name="v"><geometry><sphere><radius>0.018</radius></sphere></geometry>
+        <material><ambient>0.95 0.55 0.15 0.8</ambient><diffuse>0.95 0.55 0.15 0.8</diffuse><emissive>0.4 0.2 0.05 1</emissive></material></visual></link>
+    </model>
+    <model name="target_B"><static>true</static><pose>0.180 0.048 0.352 0 0 0</pose>
+      <link name="link"><visual name="v"><geometry><sphere><radius>0.018</radius></sphere></geometry>
+        <material><ambient>0.35 0.55 0.95 0.8</ambient><diffuse>0.35 0.55 0.95 0.8</diffuse><emissive>0.1 0.2 0.4 1</emissive></material></visual></link>
+    </model>
+    <model name="target_C"><static>true</static><pose>0.175 -0.064 0.138 0 0 0</pose>
+      <link name="link"><visual name="v"><geometry><sphere><radius>0.018</radius></sphere></geometry>
+        <material><ambient>0.85 0.30 0.65 0.8</ambient><diffuse>0.85 0.30 0.65 0.8</diffuse><emissive>0.35 0.1 0.25 1</emissive></material></visual></link>
+    </model>
+    <model name="target_D"><static>true</static><pose>0.147 -0.147 0.301 0 0 0</pose>
+      <link name="link"><visual name="v"><geometry><sphere><radius>0.018</radius></sphere></geometry>
+        <material><ambient>0.45 0.85 0.35 0.8</ambient><diffuse>0.45 0.85 0.35 0.8</diffuse><emissive>0.15 0.35 0.1 1</emissive></material></visual></link>
+    </model>
+  </world>
+</sdf>
