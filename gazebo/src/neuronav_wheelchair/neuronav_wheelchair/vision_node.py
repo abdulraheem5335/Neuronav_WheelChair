@@ -1,18 +1,20 @@
-"""The chair's eyes: the MVP's vision (SegFormer-B0 + its branch rules) on the simulated camera.
+"""The chair's eyes: SegFormer-B0 and the depth camera on the simulated chair.
 
-Runs mvp/neuronav/vision.py unchanged: Segmenter labels every pixel (ADE20K: floor, door,
-wall, person, ...) and analyze() turns the label map into
+SegFormer (mvp/neuronav/vision.py, unchanged) labels every pixel (ADE20K: floor, door, wall, person, ...).
   p = [p_left, p_straight, p_right]   is there a path that way?
-  obstacle                            how blocked the lane right ahead is
+      paths:=depth  (default) path_finder.py: a gap in the wall, wide enough, with floor in it
+      paths:=doors  the MVP's rule: a door that touches the floor is a path (for comparison)
+  obstacle                            how blocked the lane right ahead is (the MVP's rule)
+The depth picture gets the noise of a real stereo depth camera and is used up to 8 m.
 It processes the newest frame whenever the previous one is done (about 2 frames/s on a laptop
 CPU) and publishes the raw per-frame result; the controller smooths it like the MVP's demo.
 
 Needs torch + transformers + opencv, so it runs under the project's .venv Python (the launch
 file starts it that way). The SegFormer weights come from the MVP's cache (mvp/data/models).
 
-Subscribes  /wheelchair/camera/image      sensor_msgs/Image
-Publishes   /wheelchair/vision            std_msgs/String  {"p": [L, S, R], "obstacle": o, "t": sim time, "ms": ms}
-            /wheelchair/vision/overlay    sensor_msgs/Image  camera + floor (green) / doors (orange) / obstacles (red)
+Subscribes  /wheelchair/camera/image, /wheelchair/camera/depth_image   sensor_msgs/Image
+Publishes   /wheelchair/vision            std_msgs/String  {"p": [L, S, R], "obstacle": o, "gaps": [...], "t": sim time, "ms": ms}
+            /wheelchair/vision/overlay    sensor_msgs/Image  camera + floor (green) / paths (yellow) / obstacles (red)
 """
 from __future__ import annotations
 
@@ -27,6 +29,7 @@ from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Image
 from std_msgs.msg import String
 
+from neuronav_wheelchair import path_finder
 from neuronav_wheelchair.live_files import live_dir, put_image
 from neuronav_wheelchair.mvp_bridge import use_mvp
 
@@ -43,6 +46,8 @@ class Vision(Node):
         from neuronav.vision import STRUCTURE, Segmenter, analyze
         self.cv2, self.analyze, self.structure, self.mvp_overlay = cv2, analyze, np.array(STRUCTURE), _overlay
         self.live = live_dir(root)
+        self.rule = self.declare_parameter("paths", "depth").value
+        self.depths, self.walls, self.rng = {}, (1.2, 1.2), np.random.default_rng(0)
         t0 = time.time()
         self.seg = Segmenter()
         self.get_logger().info(f"SegFormer-B0 loaded from {root / 'data' / 'models'} in {time.time() - t0:.1f} s")
@@ -51,14 +56,32 @@ class Vision(Node):
         self.pub = self.create_publisher(String, "/wheelchair/vision", 10)
         self.ov_pub = self.create_publisher(Image, "/wheelchair/vision/overlay", 2)
         self.create_subscription(Image, "/wheelchair/camera/image", self.on_image, qos_profile_sensor_data)
+        if self.rule == "depth":
+            self.create_subscription(Image, "/wheelchair/camera/depth_image", self.on_depth, qos_profile_sensor_data)
         self.create_timer(0.05, self.process)
 
     def on_image(self, msg: Image):
         self.latest = msg
 
+    def on_depth(self, msg: Image):
+        self.depths[(msg.header.stamp.sec, msg.header.stamp.nanosec)] = msg
+        while len(self.depths) > 5:
+            self.depths.pop(next(iter(self.depths)))
+
+    def find_paths(self, msg: Image, lab):
+        """The depth picture taken together with this colour picture -> open paths."""
+        d = self.depths[(msg.header.stamp.sec, msg.header.stamp.nanosec)]
+        dep = path_finder.add_noise(np.frombuffer(d.data, np.float32).reshape(d.height, d.width), self.rng)
+        rows, cols = np.arange(d.height) * lab.shape[0] // d.height, np.arange(d.width) * lab.shape[1] // d.width
+        r = path_finder.analyze(dep, np.isin(lab[rows[:, None], cols[None]], FLOOR), self.walls)
+        self.walls = tuple(new if new is not None and 0.9 < new < 2.0 else old for new, old in zip(r.walls, self.walls))
+        return r
+
     def process(self):
         if self.latest is None or self.busy:
             return
+        if self.rule == "depth" and (self.latest.header.stamp.sec, self.latest.header.stamp.nanosec) not in self.depths:
+            return                                                 # its depth picture is still on the way
         msg, self.latest, self.busy = self.latest, None, True
         try:
             t0 = time.time()
@@ -67,21 +90,39 @@ class Vision(Node):
             bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
             lab = self.seg(bgr)                                   # (180, 320), as in the MVP pipeline
             fv = self.analyze(lab)
+            paths = self.find_paths(msg, lab) if self.rule == "depth" else None
+            if paths is not None:
+                fv.p, fv.openings = paths.p, []
             ms = (time.time() - t0) * 1000
             stamp = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
             self.pub.publish(String(data=json.dumps({"p": [round(float(x), 3) for x in fv.p],
                                                      "obstacle": round(float(fv.obstacle), 3),
+                                                     "gaps": [dict(side=g.side, x=[round(g.x0, 2), round(g.x1, 2)], conf=round(g.conf, 2))
+                                                              for g in paths.gaps] if paths else [],
                                                      "t": round(stamp, 2), "ms": round(ms)})))
-            self.publish_overlay(bgr, lab, fv, msg.header)
+            self.publish_overlay(bgr, lab, fv, msg.header, paths)
         finally:
             self.busy = False
 
-    def publish_overlay(self, bgr, lab, fv, header):
+    def publish_overlay(self, bgr, lab, fv, header, paths=None):
         """The MVP demo's drawing (floor green, obstacle pixels red, a box per detected opening with
         its confidence) plus a box around the obstacle pixels in the chair's lane."""
         cv2 = self.cv2
         h, w = bgr.shape[:2]
         ov = self.mvp_overlay(bgr, lab, fv.openings, fv.obstacle)
+        for g in paths.gaps if paths else []:                  # every gap that counts as a path, standing in its wall
+            q = path_finder.outline(g, paths, (h, w), last=self.walls) if g.conf >= 0.5 else None
+            if q is None:
+                continue
+            q = q.round().astype(int)
+            lay = ov.copy()
+            cv2.fillPoly(lay, [q], (31, 200, 255))
+            ov = cv2.addWeighted(lay, 0.35, ov, 0.65, 0)
+            cv2.polylines(ov, [q], True, (31, 200, 255), 2, cv2.LINE_AA)
+            text, u = f"path {'left' if g.side == 'L' else 'right'} {g.conf:.0%}", int(np.clip(q[:, 0].mean() - 45, 4, w - 118))
+            v = int(np.clip(q[2:, 1].max() + 18, 40, h - 8))
+            cv2.rectangle(ov, (u - 3, v - 13), (u + 114, v + 5), (31, 200, 255), -1)
+            cv2.putText(ov, text, (u, v), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (28, 24, 17), 1, cv2.LINE_AA)
         # obstacle box: non-structure pixels inside the drivable lane, lower part of the image (MVP rule)
         sh, sw = lab.shape
         floor = np.isin(lab, FLOOR)

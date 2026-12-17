@@ -263,6 +263,45 @@ def _doorway(k, cx, cy, along_x, ix, iy, tex):
     return links
 
 
+def open_branches(lay: Layout) -> set:
+    """doors:=mixed -- every second side branch is a plain corridor opening without a doorway."""
+    return {k for k in range(len(side_openings(lay))) if (k + (lay.route_seed or 0)) % 2 == 0}
+
+
+def closed_doors(lay: Layout) -> list[tuple]:
+    """doors:=mixed -- closed room doors on corridor walls: (cx, cy, along_x, into_x, into_y).
+    One beside every junction on each side without a path, one or two along every approach."""
+    branch = {(round(c[0], 2), round(c[1], 2)) for c in side_openings(lay)}
+    out, prev = [], lay.start
+    for j in lay.junctions:
+        hx, hy = STEP[j.heading]
+        n = round(j.dist_m / CELL)
+        spots = [(j.cell, 1), (j.cell, -1)]
+        spots += [((prev[0] + hx * k, prev[1] + hy * k), 1 if (k + j.index) % 4 < 2 else -1) for k in range(2, n, 2)]
+        for c, s in spots:
+            ix, iy = -hy * s, hx * s
+            if (c[0] + ix, c[1] + iy) in lay.cells:
+                continue
+            e = ((c[0] + ix / 2) * CELL, (c[1] + iy / 2) * CELL)
+            if (round(e[0], 2), round(e[1], 2)) not in branch and all(e != o[:2] for o in out):
+                out.append((*e, iy != 0, ix, iy))
+        prev = j.cell
+    return out
+
+
+def _closed_door(k, cx, cy, along_x, ix, iy, tex):
+    """A shut door in the wall: leaf flush with the wall, narrow frame around it."""
+    face = WALL_T / 2 + 0.015
+    x, y = cx - ix * face, cy - iy * face
+    ax, ay = (1, 0) if along_x else (0, 1)
+    size = lambda w, t: (w, t) if along_x else (t, w)                   # noqa: E731
+    frame = "0.80 0.82 0.80 1"
+    out = [_box(f"cd{k}leaf", x, y, 1.05, *size(1.05, 0.03), 2.1, "1 1 1 1", collide=False, tex=tex),
+           _box(f"cd{k}head", x, y, 2.14, *size(1.21, 0.05), 0.08, frame, collide=False)]
+    return out + [_box(f"cd{k}post{n}", x + ax * s * 0.565, y + ay * s * 0.565, 1.05, *size(0.08, 0.05), 2.1, frame,
+                       collide=False) for n, s in (("a", -1), ("b", 1))]
+
+
 def _obstacle_links(kind):
     if kind == "cart":       # hospital trolley: body, top tray, handle, wheels
         return "".join([
@@ -283,8 +322,10 @@ def _obstacle_links(kind):
         _sph("head", 0, 0, 1.60, 0.11, skin), _sph("hair", -0.02, 0, 1.65, 0.105, "0.18 0.13 0.10 1")])
 
 
-def world_sdf(lay: Layout, sensors: bool = True, rtf: float = 1.0, textures: dict | None = None) -> str:
-    """textures (from textures.ensure) = realistic ward for cameras; None = plain colours (fast)."""
+def world_sdf(lay: Layout, sensors: bool = True, rtf: float = 1.0, textures: dict | None = None,
+              doors: str = "open") -> str:
+    """textures (from textures.ensure) = realistic ward for cameras; None = plain colours (fast).
+    doors: open = an open doorway at every side branch; mixed = half of them without one, plus closed room doors."""
     real = textures is not None
     wall_h = 2.6 if real else WALL_H
     links = []
@@ -313,8 +354,12 @@ def world_sdf(lay: Layout, sensors: bool = True, rtf: float = 1.0, textures: dic
                 rgba = "0.80 0.88 0.86 1"
             links.append(_box(f"f{nm}", i * CELL, j * CELL, 0.001, CELL, CELL, 0.002, rgba, collide=False))
     if real:
+        plain = open_branches(lay) if doors == "mixed" else set()
         for k, o in enumerate(side_openings(lay)):
-            links += _doorway(k, *o, textures["door"])
+            if k not in plain:
+                links += _doorway(k, *o, textures["door"])
+        for k, o in enumerate(closed_doors(lay) if doors == "mixed" else []):
+            links += _closed_door(k, *o, textures["door"])
     obst = "".join(f"<model name='{kind}_{k}'><static>true</static><pose>{x:.3f} {y:.3f} 0 0 0 {yaw:.4f}</pose>"
                    f"{_obstacle_links(kind)}</model>" for k, (kind, x, y, yaw) in enumerate(lay.obstacles))
     sensors_plugin = ("<plugin filename='gz-sim-sensors-system' name='gz::sim::systems::Sensors'>"

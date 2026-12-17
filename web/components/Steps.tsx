@@ -15,7 +15,7 @@ const STEPS = [
   ["The chair asks", "It needs a direction when it is parked and from eight metres before a junction. A prompt tells the user: now."],
   ["The user imagines", "Left hand, right hand, feet or tongue, for four seconds. An EEG cap records 22 channels."],
   ["Six models vote", "Each model was trained on that person's own recordings from an earlier day. Bigger dots mean more certain."],
-  ["The camera checks", "SegFormer labels the floor and the doorways in every picture. A turn counts only where there is a way to turn."],
+  ["The camera checks", "The depth camera looks for gaps in the wall, and SegFormer checks for floor. A closed door is not a way to turn."],
   ["The chair goes, or waits", "At 70% certainty the command is issued. Below that the chair keeps asking. It never picks a direction by itself."],
 ] as const;
 

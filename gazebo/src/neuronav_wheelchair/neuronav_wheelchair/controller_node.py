@@ -80,6 +80,8 @@ class Controller(Node):
         self.vision_src = p("vision", "script").value       # script = the benchmark's values | segformer = camera
         if self.vision_src not in ("script", "segformer"):
             raise ValueError("vision must be script or segformer")
+        self.paths_rule = p("paths", "doors").value if self.vision_src == "segformer" else "script"
+        self.doors = p("doors", "open").value
         self.vis_ema = None          # smoothed camera reading for the junction ahead (MVP demo: 0.7 old + 0.3 new)
         self.vis_obstacle = 0.0
         self.vis_frames = 0
@@ -476,7 +478,7 @@ class Controller(Node):
         self.note("arrived")
         self.publish_status({"state": "arrived", "junction": self.k, "junctions": len(R), "phase": "done", "v": 0.0, "v_lim": 0.0})
         summary = dict(
-            subject=self.subject, method=self.method, vision=self.vision_src, vision_frames=self.vis_frames,
+            subject=self.subject, method=self.method, vision=self.vision_src, vision_frames=self.vis_frames, paths_rule=self.paths_rule, doors=self.doors,
             route_seed=self.route["route_seed"], route=self.route,
             decoder_acc_lr=self.dec_acc,
             fusion=dict(evidence_scale=self.f.evidence_scale, hazard=self.f.hazard, commit_p=self.f.commit_p),

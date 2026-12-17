@@ -8,7 +8,7 @@ the chair actually moves, so distance, speed, turning, wrong branches and obstac
 ```
 real EEG (day 2) ──▶ user's EEGNet, every 0.25 s ──▶ p(left, right, rest)
                                                           │
-chair camera ──▶ SegFormer-B0 + branch rules ──▶ p(L, S, R), obstacle
+chair camera + depth ──▶ SegFormer-B0 + path finder ──▶ p(L, S, R), obstacle
                                                           ▼
                                      MVP fusion + confidence-paced speed
                                                           ▼
@@ -99,6 +99,8 @@ In the Gazebo window: right-click `wheelchair` in the entity list, then **Follow
 | `route` | benchmark route number (= `make_route(default_rng(1000 + r))`); 5 and 49 do not fit the grid | 0 |
 | `eeg` (with `model:=mvp`) | `live`: real EEG through the user's decoder · `replay`: the exported streams (identical to the 2-D benchmark) | `live` |
 | `vision` | `script`: the benchmark's vision values · `segformer`: SegFormer on the chair camera | `segformer` |
+| `paths` | `depth`: a path is a real gap in the wall with floor in it · `doors`: the MVP's rule, a door is a path | `depth` |
+| `doors` | `mixed`: closed room doors, side corridors with and without a doorway · `open`: an open doorway at every side corridor | `mixed` |
 | `obstacles` | parked trolleys and standing staff against the walls | `true` |
 | `headless` | no GUI; shuts down when the route is finished | `false` |
 
@@ -125,7 +127,9 @@ run is still alive: `pkill -f "[g]z-sim-main.*neuronav_ward"`.
 | `arm_eeg_node.py` | Plays a real trial of the intended movement per prompt; all arm models vote live |
 | `arm_controller_node.py` | Prompts, four commands, command log; driving and safety from `controller_node.py` |
 | `live_files.py` | The small files in `outputs/gazebo/live/` that the website reads |
-| `vision_node.py` | MVP vision on the chair camera; overlay with the demo's opening boxes and an obstacle box |
+| `vision_node.py` | SegFormer and the path finder on the chair camera; overlay with the paths and an obstacle box |
+| `path_finder.py` | Finds paths as gaps in the wall: depth camera for the gap, SegFormer for the floor in it |
+| `path_benchmark.py` | Compares the old and the new path rule on the same pictures with known answers |
 | `controller_node.py` | MVP junction logic per method, fusion, speed, pure-pursuit driving, laser safety, metrics |
 | `launch/wheelchair.launch.py` | Everything above, in order |
 
@@ -142,6 +146,20 @@ run is still alive: `pkill -f "[g]z-sim-main.*neuronav_ward"`.
 
 * With **live SegFormer**, side doorways are detected only about 2–4 m before a junction (the
   benchmark assumed vision from 8 m). Turns are then decided later (about 1.2 m instead of
-  4–6 m before the junction), and a late-seen turn can lose to "straight". Adding depth from the
-  RGB-D camera to detect openings earlier is the next step.
+  4–6 m before the junction), and a late-seen turn can lose to "straight". (Old rule; see the next point.)
+* **Doors are not paths.** The MVP's rule marks a door that touches the floor as a path. `paths:=depth` looks for a
+  real gap instead. Test on 144 pictures of three routes that were not used to build the rule (6, 7, 8, `doors:=mixed`):
+
+  | | Old rule (`doors`) | New rule (`depth`) |
+  |---|---|---|
+  | Side paths found, 1.5 to 2 m before the junction | 21 of 56 | 52 of 56 |
+  | Side paths found, 2.5 to 3 m | 28 of 56 | 56 of 56 |
+  | Side paths found, 4 to 5 m | 5 of 56 | 53 of 56 |
+  | Side paths found, 6 to 7 m | 0 of 56 | 6 of 56 |
+  | Path reported where there is none | 5 of 64 | 0 of 64 |
+
+  Driving route 0 with A03 and all arm models: the old rule got stuck at junction 1 (a corridor without a door),
+  the new rule made 6 of 6. With the continuous decoder (`model:=mvp`): old 3 of 6, new 4 of 6. One drive each.
+  The depth picture has added noise (2 % at 4 m) and is used up to 8 m. Not covered: glass doors, half open doors,
+  crowded corridors, real buildings. Scores: `outputs/path_finder/`.
 * A wrong choice costs real time: the chair enters the dead end, turns round and comes back.

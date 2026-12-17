@@ -16,6 +16,10 @@ Arguments
               mvp: the MVP's 3-class EEGNet (left, right, rest) with the method chosen above
   vision      segformer: the MVP's SegFormer on the chair's camera, live (default, turns the camera on)
               script: the benchmark's vision values (comparable with the MVP's 2-D benchmark)
+  paths       depth: a path is a real gap in the wall, from the depth camera and SegFormer's floor (default)
+              doors: the MVP's rule, every door that touches the floor counts as a path
+  doors       mixed: closed room doors, and side corridors with and without a doorway (default)
+              open: an open doorway at every side corridor and no other doors (as before 17 December 2026)
   eeg         only with model:=mvp   live: decoded every 0.25 s (default)
               replay: the decoder outputs the MVP exported (fast, identical to its 2-D benchmark)
   dashboard   true: also start the website and open http://127.0.0.1:3100/live
@@ -69,11 +73,13 @@ def _setup(context):
         raise RuntimeError("model must be all, mvp, CSP+LDA, EEGNet, ShallowConvNet, EEGTCNet, ATCNet or TCFormer")
     if arm and (arg("method") != "ours" or eeg != "live"):
         raise RuntimeError("method:= and eeg:= compare the MVP's own decoder: add model:=mvp")
+    if arg("paths") not in ("depth", "doors") or arg("doors") not in ("mixed", "open"):
+        raise RuntimeError("paths must be depth or doors; doors must be mixed or open")
     headless, camera = truthy("headless"), truthy("camera") or vision == "segformer"
     route = int(arg("route"))
     work = Path(tempfile.gettempdir()) / "neuronav_ward"
     files = generate(route, work, mvp_root, obstacles=truthy("obstacles"), camera=camera,
-                     rtf=float(arg("rtf")) if headless else 1.0)
+                     rtf=float(arg("rtf")) if headless else 1.0, doors=arg("doors"))
 
     gz_args = ("-r -s --headless-rendering " if headless else "-r ") + files["world"]
     gz = IncludeLaunchDescription(
@@ -92,7 +98,7 @@ def _setup(context):
                parameters=[{**common, "seed": int(arg("seed")), "stream": "raw" if method == "ours_raw" else "calT"}])
     ctrl = Node(package="neuronav_wheelchair", executable="arm_controller_node" if arm else "controller_node", output="screen",
                 parameters=[{**common, "method": method, "route_file": files["route"], "out_dir": out_dir, "vision": vision,
-                             "model": model,
+                             "model": model, "paths": arg("paths"), "doors": arg("doors"),
                              "seed": int(arg("seed")), "shutdown_on_finish": headless}])
     actions = [gz, *bridges, TimerAction(period=3.0, actions=[spawn])]
     # torch (+ transformers) live in the project's venv, not in the system Python that ROS uses
@@ -111,7 +117,7 @@ def _setup(context):
         actions.append(bci)
     if vision == "segformer":
         actions.append(ExecuteProcess(
-            cmd=[py, "-m", "neuronav_wheelchair.vision_node", "--ros-args", "-r", "__node:=wheelchair_vision",
+            cmd=[py, "-m", "neuronav_wheelchair.vision_node", "--ros-args", "-r", "__node:=wheelchair_vision", "-p", f"paths:={arg('paths')}",
                  "-p", "use_sim_time:=true", "-p", f"mvp_root:={mvp_root}"],
             name="vision_node", output="screen"))
         # the chair waits until SegFormer is loaded (a few seconds) before it starts moving
@@ -135,7 +141,7 @@ def _setup(context):
 def generate_launch_description():
     args = [("subject", "A03"), ("method", "ours"), ("route", "0"), ("seed", "0"), ("obstacles", "true"),
             ("camera", "false"), ("headless", "false"), ("rtf", "1.0"),
-            ("model", "all"), ("dashboard", "true"), ("vision", "segformer"), ("eeg", "live"), ("python", ""), ("out_dir", ""), ("mvp_root", "")]
+            ("model", "all"), ("dashboard", "true"), ("vision", "segformer"), ("paths", "depth"), ("doors", "mixed"), ("eeg", "live"), ("python", ""), ("out_dir", ""), ("mvp_root", "")]
     return LaunchDescription([
         # Gazebo transport discovery uses multicast; pin it to loopback unless chosen otherwise
         SetEnvironmentVariable("GZ_IP", os.environ.get("GZ_IP", "127.0.0.1")),
