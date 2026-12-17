@@ -4,6 +4,8 @@ The camera finds the paths, the brain picks one, and the speed follows confidenc
 A working prototype of a brain-controlled wheelchair's junction decisions. It runs on **real EEG**
 (public datasets), a **real vision model** on **real hospital-corridor video**, and **simulated chair motion**.
 
+**[PROGRESS.md](PROGRESS.md)** is the full record: what was done, all results, decisions and open work.
+
 Read **[EVALUATOR_GUIDE.md](EVALUATOR_GUIDE.md)** for what to show, the results, and what is real versus simulated.
 
 ## Run it
@@ -96,6 +98,7 @@ ros2 launch neuronav_wheelchair wheelchair.launch.py vision:=segformer
 | `outputs/demo/` | Demo videos and their per-scene logs |
 | `gazebo/` | ROS 2 + Gazebo wheelchair simulation (package `neuronav_wheelchair`), see its README |
 | `outputs/gazebo/` | One JSON per simulated run |
+| `outputs/path_finder/` | Comparison of the old path rule (doors) and the new one (gaps in the wall) |
 | `outputs/decoder_comparison/` | Results of the Kaggle decoder comparison |
 | `ros2_ws/` | Earlier ROS 2 + Gazebo simulation of the robotic arm (package `neuronav_sim`) |
 | `notebooks/` | Kaggle notebook comparing decoders (EEGNet, TCFormer, each with live adaptation) on the route benchmark |

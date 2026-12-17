@@ -1,0 +1,968 @@
+% ==============================================================================
+% System Design Specification (SDS)
+% Project: NeuroNav - EEG and RGB-D Vision Guided Wheelchair
+% Template: NUST SEECS FYDP Standard (aligned with NeuroNav SRS v1.0)
+% Compile with: pdflatex (2 passes for TOC, references, and page counts)
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% --- Packages -----------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=14pt]{geometry}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.multipart,fit,backgrounds}
+\usepackage[hidelinks,bookmarksnumbered=true,bookmarksopen=true]{hyperref}
+
+% --- Editable Project Metadata (Keep synchronized with NeuroNav_SRS_v1.0.tex) -
+\newcommand{\DocTitle}{NeuroNav: An EEG and RGB-D Vision Guided Assistive Wheelchair}
+\newcommand{\DocVersion}{1.0}
+\newcommand{\DocDate}{17 December 2026}
+\newcommand{\DegreeProgram}{BS Computer Science / Software Engineering / Data Science}
+\newcommand{\TeamMemberOne}{Abdul Raheem (CMS ID: [Insert CMS ID])}
+\newcommand{\TeamMemberTwo}{[Team Member 2 Name] (CMS ID: [Insert CMS ID])}
+\newcommand{\TeamMemberThree}{[Team Member 3 Name] (CMS ID: [Insert CMS ID])}
+\newcommand{\AdvisorName}{[Advisor Name and Designation], SEECS, NUST}
+\newcommand{\CoAdvisorName}{[Co-Advisor Name and Designation, or None]}
+
+% --- Typography & Color Palette -----------------------------------------------
+\definecolor{NustNavy}{HTML}{0E345A}
+\definecolor{NustSlate}{HTML}{2A567C}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+\definecolor{TintBg}{HTML}{F4F7FA}
+\definecolor{InkDark}{HTML}{1E293B}
+\definecolor{MutedText}{HTML}{475569}
+\definecolor{SafeRed}{HTML}{B91C1C}
+\definecolor{SafeTint}{HTML}{FEF2F2}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{TealTint}{HTML}{F0FDFA}
+
+\color{InkDark}
+\setstretch{1.15}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{10pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.24}
+\let\oldtexttt\texttt
+\renewcommand{\texttt}[1]{{\small\oldtexttt{#1}}}
+
+% --- Section Heading Format & Spacing -----------------------------------------
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\titleformat{\section}
+  {\Large\bfseries\color{NustNavy}}
+  {\thesection}{0.75em}{}
+  [\vspace{3pt}{\color{RuleGray}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{18pt plus 4pt minus 2pt}{8pt plus 2pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{NustSlate}}
+  {\thesubsection}{0.65em}{}
+\titlespacing*{\subsection}{0pt}{14pt plus 3pt minus 2pt}{5pt plus 1pt}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{InkDark}}
+  {\thesubsubsection}{0.6em}{}
+\titlespacing*{\subsubsection}{0pt}{10pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% --- Headers & Footers --------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedText}\textsc{NeuroNav} \textbar{} System Design Specification}
+\fancyhead[R]{\small\color{MutedText}Version \DocVersion}
+\fancyfoot[L]{\small\color{MutedText}NUST SEECS, Department of Computing}
+\fancyfoot[R]{\small\color{MutedText}Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \footrulewidth\hfill}}
+
+% --- Lists & Captions ---------------------------------------------------------
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt,parsep=1pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt,parsep=1pt}
+\captionsetup{font=small,labelfont={bf,color=NustNavy},skip=6pt}
+
+% --- Helper Column Types ------------------------------------------------------
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% --- Document Start -----------------------------------------------------------
+\begin{document}
+
+% ==============================================================================
+% COVER PAGE
+% ==============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+\vspace*{6mm}
+\IfFileExists{nust_logo.png}{%
+  \includegraphics[width=30mm]{nust_logo.png}\par\vspace{6mm}%
+}{%
+  \vspace{8mm}%
+}
+
+{\large\bfseries\color{NustNavy} National University of Sciences and Technology (NUST)\par}
+\vspace{2mm}
+{\normalsize\color{NustSlate} School of Electrical Engineering and Computer Science (SEECS)\par}
+\vspace{1mm}
+{\normalsize\color{NustSlate} Department of Computing\par}
+
+\vspace{16mm}
+{\color{RuleGray}\rule{\textwidth}{1.2pt}}\par
+\vspace{10mm}
+
+{\large\scshape\color{MutedText} Final Year Design Project\par}
+\vspace{6mm}
+{\Huge\bfseries\color{NustNavy} System Design Specification\par}
+\vspace{6mm}
+{\large\color{MutedText} for\par}
+\vspace{5mm}
+{\LARGE\bfseries\color{InkDark} \DocTitle\par}
+\vspace{8mm}
+{\large\bfseries\color{NustSlate} Version \DocVersion\par}
+
+\vspace{10mm}
+{\color{RuleGray}\rule{\textwidth}{1.2pt}}\par
+
+\vfill
+
+\begin{tabular}{@{}L{40mm}L{112mm}@{}}
+\toprule
+\textbf{Team Members} & \TeamMemberOne \\
+                      & \TeamMemberTwo \\
+                      & \TeamMemberThree \\
+\midrule
+\textbf{Advisor}      & \AdvisorName \\
+\textbf{Co-Advisor}   & \CoAdvisorName \\
+\textbf{Program}      & \DegreeProgram \\
+\textbf{Date Prepared}& \DocDate \\
+\bottomrule
+\end{tabular}
+
+\vspace{10mm}
+\end{titlepage}
+
+% ==============================================================================
+% FRONT MATTER
+% ==============================================================================
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\listoffigures
+\listoftables
+\vspace{10mm}
+
+\section*{Revision History}
+\addcontentsline{toc}{section}{Revision History}
+
+\begin{longtable}{@{}L{15mm}L{25mm}L{32mm}L{78mm}@{}}
+\toprule
+\textbf{Version} & \textbf{Date} & \textbf{Author} & \textbf{Reason for Changes} \\
+\midrule
+\endhead
+0.1 & 15 Dec 2026 & Project Team & Initial internal architecture notes covering ROS~2 Gazebo integration of the 3-class continuous MVP (\texttt{neuronav/}). \\
+\midrule
+1.0 & 17 Dec 2026 & Project Team & Complete System Design Specification for FYDP Mid Defense (Gate G2), matching the working MVS codebase: 6-model prompted ensemble (\texttt{arm\_models/}), depth and SegFormer path finder (\texttt{path\_finder.py}), pure-pursuit and LiDAR safety controller (\texttt{arm\_controller\_node.py}), Next.js live console (\texttt{web/}), architectural trade-offs, UML class/sequence/data diagrams, and full traceability to \texttt{NeuroNav\_SRS\_v1.0}. \\
+\bottomrule
+\end{longtable}
+
+\clearpage
+\pagenumbering{arabic}
+
+% ==============================================================================
+% 1. INTRODUCTION
+% ==============================================================================
+\section{Introduction}
+
+\subsection{Purpose and Alignment with SRS}
+This System Design Specification (SDS) translates the requirements defined in \textit{NeuroNav Software Requirements Specification v1.0} (\texttt{FR-01} through \texttt{FR-48}, \texttt{NFR-01} through \texttt{NFR-26}, and \texttt{BR-01} through \texttt{BR-06}) into concrete software architecture, runtime topology, mathematical algorithms, class structures, interaction sequences, and persistent data schemas.
+
+Every class name, ROS~2 topic, file path, and numerical constant documented here reflects the actual Minimum Viable Solution (MVS) running in the repository as of 17 December 2026. Planned FYDP-II extensions (such as 360~deg turn-sweep clearance, hardware emergency stop, and live headset streaming) are clearly identified as extension hooks so evaluators can distinguish implemented design from scheduled work.
+
+\subsection{Design Goals and Architectural Principles}
+Five engineering principles govern the architecture of NeuroNav:
+\begin{enumerate}
+  \item \textbf{Safety Independence}: Collision avoidance (270~deg LiDAR) and sensor-loss watchdogs execute inside the deterministic 20~Hz drive loop downstream of all machine learning modules. Neither a misclassified EEG window nor a slow neural network frame can override a physical stop.
+  \item \textbf{Timing-Faithful Prompted Decoding}: Deep motor imagery models trained on cued trials degrade sharply under temporal misalignment. The controller and EEG node synchronize every decoding call via explicit prompt identifiers so inference always runs on exact 4.5~s windows.
+  \item \textbf{CPU-Only Concurrency Without Blocking}: Heavy ML workloads (SegFormer-B0 and six EEG neural networks) run in dedicated processes isolated from the 20~Hz control timer, dropping stale camera frames rather than building unbounded queues.
+  \item \textbf{Immutable Baseline Preservation}: The first 3-class MVP (\texttt{neuronav/}) is imported without modification, while the 4-command controller extends \texttt{Controller} via subclassing (\texttt{ArmController}). Both modes share identical physics, sensor bridges, and safety code for fair head-to-head evaluation.
+  \item \textbf{Crash-Isolated Observability}: The Next.js live dashboard reads atomic file snapshots written with \texttt{os.replace()} rather than attaching directly to the ROS~2 DDS graph, guaranteeing that browser disconnects or UI reloads cannot disrupt real-time wheelchair control.
+\end{enumerate}
+
+\subsection{Document Structure}
+Section~2 defines the layered architecture, ROS~2 runtime topology, and process deployment model. Section~3 justifies six key design decisions against rejected alternatives. Section~4 presents detailed component designs, UML class structures, and core equations. Section~5 models dynamic runtime sequences for nominal junction navigation and safety preemption. Section~6 specifies the data model and JSON/file schemas. Section~7 maps every SRS functional and nonfunctional requirement directly to design mechanisms. Section~8 details scalability and FYDP-II hardware migration hooks.
+
+% ==============================================================================
+% 2. SYSTEM ARCHITECTURE
+% ==============================================================================
+\section{System Architecture}
+
+\subsection{Architectural Style and Layered Decomposition}
+NeuroNav combines a \textbf{publish-subscribe robotics architecture} (ROS~2 Lyrical over DDS) with a \textbf{layered shared-control stack} and a \textbf{decoupled web presentation tier}. Figure~\ref{fig:arch} illustrates the five horizontal layers and their strict unidirectional dependency flow from sensing to actuation.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  layer/.style={rectangle,rounded corners=4pt,draw=NustNavy,thick,fill=TintBg,
+                minimum width=152mm,minimum height=21mm,align=left},
+  sub/.style={rectangle,rounded corners=2pt,draw=NustSlate,fill=white,
+              minimum height=11mm,align=center,font=\scriptsize},
+  safesub/.style={rectangle,rounded corners=2pt,draw=SafeRed,thick,fill=SafeTint,
+                  minimum height=11mm,align=center,font=\scriptsize\bfseries},
+  arr/.style={-{Stealth[length=2.2mm]},thick,draw=NustNavy}
+]
+  % Layer 5: Presentation
+  \node[layer,fill=TealTint,draw=TealAccent] (L5) at (0,0) {};
+  \node[anchor=north west,font=\scriptsize\bfseries\color{TealAccent},inner sep=4pt] at (L5.north west) {Presentation \& Evaluation Layer (\texttt{web/}, \texttt{outputs/})};
+  \node[sub,text width=43mm] (w1) at (-48mm,-2.8mm) {Next.js Clinical Console\\(\texttt{127.0.0.1:3100/live})};
+  \node[sub,text width=43mm] (w2) at (0mm,-2.8mm) {Archived Run Replay\\\& Junction Lab (\texttt{/api/*})};
+  \node[sub,text width=43mm] (w3) at (48mm,-2.8mm) {Offline Benchmarks\\(\texttt{evaluate.py}, \texttt{path\_benchmark.py})};
+
+  % Layer 4: Shared-Control Decision
+  \node[layer] (L4) at (0,-26mm) {};
+  \node[anchor=north west,font=\scriptsize\bfseries\color{NustNavy},inner sep=4pt] at (L4.north west) {Shared-Control Decision Layer (\texttt{arm\_models/}, \texttt{neuronav/fusion.py})};
+  \node[sub,text width=44mm] (d1) at (-48mm,-28.8mm) {\texttt{CommandGate}\\5-Class Prompt Accumulator ($\theta=0.70$)};
+  \node[sub,text width=44mm] (d2) at (0mm,-28.8mm) {\texttt{ArmController} (4 Hz)\\Prompting, Context Priors, Cmd Log};
+  \node[sub,text width=42mm] (d3) at (48mm,-28.8mm) {\texttt{BranchFusion} (Legacy)\\3-Class HMM Change-Point};
+
+  % Layer 3: Perception & Decoding
+  \node[layer] (L3) at (0,-52mm) {};
+  \node[anchor=north west,font=\scriptsize\bfseries\color{NustNavy},inner sep=4pt] at (L3.north west) {ML Decoding \& Perception Layer (Isolated \texttt{.venv} Python Processes)};
+  \node[sub,text width=44mm] (p1) at (-48mm,-54.8mm) {\texttt{ArmDecoder} (\texttt{arm\_eeg\_node})\\6 Models + Day-2 Run-1 Calibration};
+  \node[sub,text width=44mm] (p2) at (0mm,-54.8mm) {\texttt{Vision} (\texttt{vision\_node})\\SegFormer-B0 ADE20K (CPU)};
+  \node[sub,text width=42mm] (p3) at (48mm,-54.8mm) {\texttt{path\_finder.py}\\Noisy Depth Wall-Gap Geometry};
+
+  % Layer 2: Motion & Safety
+  \node[layer,draw=SafeRed,fill=SafeTint!60] (L2) at (0,-78mm) {};
+  \node[anchor=north west,font=\scriptsize\bfseries\color{SafeRed},inner sep=4pt] at (L2.north west) {Motion Control \& Independent Safety Layer (\texttt{controller\_node.py}, 20 Hz)};
+  \node[sub,text width=43mm] (m1) at (-48mm,-80.8mm) {Pure-Pursuit Tracker\\\& On-Spot Turn Controller};
+  \node[safesub,text width=44mm] (m2) at (0mm,-80.8mm) {270 deg LiDAR Hard Stop\\($d_{\text{front}} < 0.25 + 0.4\,v$~m)};
+  \node[safesub,text width=42mm] (m3) at (48mm,-80.8mm) {Heartbeat Watchdog\\(EEG $>1.0$~s, Laser/Pose $>0.5$~s)};
+
+  % Layer 1: Simulation / Hardware
+  \node[layer,fill=white,draw=NustSlate] (L1) at (0,-104mm) {};
+  \node[anchor=north west,font=\scriptsize\bfseries\color{NustSlate},inner sep=4pt] at (L1.north west) {Physics Simulation \& Data Layer (Gazebo Sim 10, \texttt{ros\_gz\_bridge}, \texttt{data/})};
+  \node[sub,text width=43mm] (s1) at (-48mm,-106.8mm) {Procedural Hospital World\\(\texttt{layout.py}, \texttt{doors:=mixed})};
+  \node[sub,text width=44mm] (s2) at (0mm,-106.8mm) {Mid-Wheel Wheelchair SDF\\(DiffDrive, RGB-D, 270 deg LiDAR)};
+  \node[sub,text width=42mm] (s3) at (48mm,-106.8mm) {Public Real EEG Datasets\\(BCI IV 2a, PhysioNet EEGMMIDB)};
+
+  % Vertical flow arrows
+  \draw[arr] (L1.north) -- (L2.south);
+  \draw[arr] (L2.north) -- (L3.south);
+  \draw[arr] (L3.north) -- (L4.south);
+  \draw[arr] (L4.north) -- (L5.south);
+\end{tikzpicture}%
+}
+\caption{Five-layer architectural decomposition of NeuroNav.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{ROS 2 Runtime Node and Topic Topology}
+At runtime, \texttt{wheelchair.launch.py} instantiates a graph of cooperating OS processes communicating over ROS~2 DDS topics (and loopback Gazebo Transport). Figure~\ref{fig:rosgraph} details the exact node topology for the default 4-command prompted mode (\texttt{model:=all}, \texttt{vision:=segformer}, \texttt{paths:=depth}) and marks where the legacy 3-class mode (\texttt{model:=mvp}) substitutes its nodes.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  rosnode/.style={rectangle,rounded corners=4pt,draw=NustNavy,thick,fill=TintBg,
+                  text width=36mm,minimum height=14mm,align=center,font=\scriptsize\bfseries},
+  bridge/.style={rectangle,rounded corners=2pt,draw=NustSlate,thick,fill=white,
+                 text width=31mm,minimum height=12mm,align=center,font=\scriptsize},
+  webbox/.style={rectangle,rounded corners=4pt,draw=TealAccent,thick,fill=TealTint,
+                 text width=36mm,minimum height=16mm,align=center,font=\scriptsize\bfseries},
+  lbl/.style={font=\tiny\ttfamily,fill=white,inner sep=1.2pt},
+  arr/.style={-{Stealth[length=2.2mm]},thick,draw=NustNavy},
+  darr/.style={-{Stealth[length=2.2mm]},thick,dashed,draw=TealAccent}
+]
+  \node[bridge] (gz) at (0,0) {\textbf{Gazebo Sim 10}\\({\scriptsize\ttfamily ward\_route.sdf})\\Wheelchair Physics};
+  \node[bridge] (br) at (48mm,0) {\textbf{ros\_gz\_bridge}\\({\scriptsize\ttfamily bridge.yaml} +\\{\scriptsize\ttfamily bridge\_camera.yaml})};
+
+  \node[rosnode] (vis) at (104mm, 24mm) {{\ttfamily wheelchair\_vision}\\({\ttfamily vision\_node.py})\\SegFormer + Depth};
+  \node[rosnode] (ctrl) at (104mm, -24mm) {{\ttfamily wheelchair\_controller}\\({\ttfamily arm\_controller\_node})\\or {\ttfamily controller\_node}};
+  \node[rosnode] (eeg) at (166mm, -24mm) {{\ttfamily eeg\_live}\\({\ttfamily arm\_eeg\_node.py})\\or {\ttfamily eeg\_live\_node}};
+
+  \node[webbox] (web) at (166mm, 24mm) {Next.js Console\\({\ttfamily 127.0.0.1:3100})\\reads atomic {\ttfamily live/}\\JSON \& JPEG files};
+
+  % Gazebo <-> Bridge
+  \draw[arr] ([yshift=2.5mm]gz.east) -- node[above,font=\tiny]{Gz Transport} ([yshift=2.5mm]br.west);
+  \draw[arr] ([yshift=-2.5mm]br.west) -- node[below,lbl]{cmd\_vel} ([yshift=-2.5mm]gz.east);
+
+  % Bridge <-> Vision & Controller
+  \draw[arr] (br.north) |- node[above,pos=0.72,lbl]{camera/image, depth} (vis.west);
+  \draw[arr] ([xshift=-3mm]br.south) |- node[below,pos=0.72,lbl]{pose, scan, clock} ([yshift=-3mm]ctrl.west);
+  \draw[arr] ([yshift=3mm]ctrl.west) -| node[above,pos=0.28,lbl]{cmd\_vel (20 Hz)} ([xshift=3mm]br.south);
+
+  % Vision -> Controller
+  \draw[arr] (vis.south) -- node[lbl]{/wheelchair/vision} (ctrl.north);
+
+  % Controller <-> EEG
+  \draw[arr] ([yshift=3mm]ctrl.east) -- node[above,lbl]{prompt, intent} ([yshift=3mm]eeg.west);
+  \draw[arr] ([yshift=-3mm]eeg.west) -- node[below,lbl]{votes, signal} ([yshift=-3mm]ctrl.east);
+
+  % Live file IPC to Next.js (clean non-crossing paths)
+  \draw[darr] (vis.east) -- node[above,lbl]{camera.jpg} (web.west);
+  \draw[darr] (eeg.north) -- node[lbl]{eeg.json, eeg.jpg} (web.south);
+  \draw[darr] (ctrl.north east) -- node[lbl,sloped]{status.json, commands.jsonl} (web.south west);
+\end{tikzpicture}%
+}
+\caption{ROS~2 runtime node graph, Gazebo bridges, and atomic live-file bridge to the Next.js console.}
+\label{fig:rosgraph}
+\end{figure}
+
+\subsection{Deployment and Process Isolation Model}
+A practical Linux systems constraint shaped the process model: ROS~2 Lyrical system Python packages (\texttt{rclpy}) live under \texttt{/opt/ros/lyrical/}, whereas PyTorch, Hugging Face \texttt{transformers}, \texttt{braindecode}, and \texttt{einops} are installed inside the isolated project virtual environment (\texttt{.venv}) to avoid polluting system packages. \texttt{wheelchair.launch.py} resolves this cleanly by launching \texttt{arm\_eeg\_node} and \texttt{vision\_node} via \texttt{ExecuteProcess} using the resolved \texttt{.venv} Python binary (\texttt{python:=}, \texttt{\$NEURONAV\_PYTHON}, or \texttt{mvp/.venv/bin/python}) while running \texttt{arm\_controller\_node} and \texttt{ros\_gz\_bridge} as standard ROS~2 nodes.
+
+Startup sequencing is explicitly staged inside \texttt{wheelchair.launch.py} to prevent uncalibrated premature driving:
+\begin{enumerate}
+  \item $t = 0$~s: Gazebo Sim~10, \texttt{ros\_gz\_bridge}, \texttt{arm\_eeg\_node} (loads weights and calibrates on Day~2 run~1), \texttt{vision\_node} (loads cached SegFormer-B0 weights), and Next.js \texttt{npm run start} launch concurrently.
+  \item $t = 3.0$~s: \texttt{ros\_gz\_sim create} spawns the wheelchair at $(0, 0, 0.02)$.
+  \item $t = 5.0$~s: If non-headless with \texttt{dashboard:=true}, opens \texttt{http://127.0.0.1:3100/live}.
+  \item $t = 12.0$~s (5.0~s for \texttt{vision:=script}): \texttt{arm\_controller\_node} starts, waits until \texttt{pose}, \texttt{laser}, and \texttt{EEG} heartbeats are active, and initializes in the \texttt{PARKED} state waiting for \texttt{GO}.
+\end{enumerate}
+
+Table~\ref{tab:processes} summarizes the runtime process budget on the CPU-only reference laptop (Intel Core i7-8665U, 14~GB RAM).
+
+\begin{table}[H]
+\centering
+\caption{Runtime processes, execution rates, and CPU/memory characteristics.}
+\label{tab:processes}
+\begin{tabular}{@{}L{37mm}L{25mm}L{16mm}L{70mm}@{}}
+\toprule
+\textbf{Process} & \textbf{Runtime} & \textbf{Rate} & \textbf{Concurrency Role and Isolation} \\
+\midrule
+\texttt{gz sim} & C++ / Gazebo 10 & Sim 1.0$\times$ & Rigid-body physics, 270~deg GPU/CPU LiDAR, 480$\times$270 RGB-D rendering (\texttt{GZ\_IP=127.0.0.1}). \\
+\texttt{parameter\_bridge} ($\times 2$) & ROS~2 C++ & Event & Translates pose, scan, clock, \texttt{cmd\_vel}, and RGB-D images between Gazebo and DDS. \\
+\texttt{arm\_eeg\_node} & \texttt{.venv} Python & 4~Hz / prompt & PyTorch limited to \texttt{threads=2} to leave cores free for Gazebo and SegFormer; 97.2~ms mean inference per prompt. \\
+\texttt{vision\_node} & \texttt{.venv} Python & $\approx 2$~Hz & Single-slot latest-frame latch (\texttt{busy} flag) drops older frames so SegFormer never builds latency queues. \\
+\texttt{arm\_controller\_node} & ROS~2 Python & 20~Hz / 4~Hz & Lightweight NumPy control loop (20~Hz drive/safety, 4~Hz prompting and telemetry); $< 2\%$ CPU. \\
+\texttt{next start} & Node.js 20.9+ & 300~ms poll & Serves static assets and local REST APIs strictly on \texttt{127.0.0.1:3100}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+% 3. ARCHITECTURAL TRADE-OFFS AND KEY DESIGN DECISIONS
+% ==============================================================================
+\section{Architectural Trade-Offs and Key Design Decisions}
+
+Six foundational architecture decisions define NeuroNav's MVS. Table~\ref{tab:decisions} summarizes each decision alongside rejected alternatives and the empirical evidence supporting our choice.
+
+\begin{longtable}{@{}L{13mm}L{34mm}L{36mm}L{65mm}@{}}
+\caption{Key architectural design decisions justified against alternatives.}
+\label{tab:decisions} \\
+\toprule
+\textbf{ID} & \textbf{Chosen Design} & \textbf{Rejected Alternative(s)} & \textbf{Quantitative and Engineering Justification} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Chosen Design} & \textbf{Rejected Alternative(s)} & \textbf{Quantitative and Engineering Justification} \\
+\midrule
+\endhead
+DD-01 & \textbf{Prompted 4.5~s synchronized windows} (\texttt{arm\_controller\_\allowbreak node}) & Unprompted continuous sliding-window classification & Deep models trained on BCI IV~2a rely on fixed cue-to-window alignment. Sliding the window 0.5~s earlier dropped TCFormer accuracy from 85\% to 47\% (and from 95\% to 59\% on A03). Continuous MVP runs also missed the same two junctions even with the improved path finder (4/6 vs 6/6 prompted). \\
+DD-02 & \textbf{Six-model calibrated ensemble} (CSP+LDA, EEGNet, ShallowConvNet, EEG-TCNet, ATCNet, TCFormer) & Single highest-accuracy model (TCFormer alone) & Offline evaluation across all 9 subjects (\texttt{evaluation.json}, $\theta = 0.70$) showed single-prompt accuracy is comparable (84.8\% ensemble vs 85.2\% TCFormer), but the ensemble slashed wrong commands from 2.9\% to 0.3\% ($9.7\times$ reduction), cut false triggers at rest from 14.6\% to 3.3\%, and raised rest AUC from 0.705 to 0.766, while still completing CPU inference in 97.2~ms mean (168~ms p95). \\
+DD-03 & \textbf{Depth wall-gap geometry confirmed by SegFormer floor} (\texttt{path\_finder.py}) & (a) Door-only semantic rule (\texttt{paths:=doors}); (b) Raw depth without semantic floor check & On 144 unseen mixed-door images, the old door rule found only 33/112 side paths at 2.5 to 5~m (missing doorless corridors and getting stuck at junction~1 in Gazebo) and fired 5/64 false positives on closed room doors. The hybrid rule found 109/112 side paths with 0/64 false positives. Keeping SegFormer floor confirmation prevents false gaps from dark furniture alcoves or wall recesses. \\
+DD-04 & \textbf{Hierarchical shared control} (BCI selects high-level command; pure pursuit + LiDAR handle steering and braking) & End-to-end continuous steering directly from EEG & Direct motor imagery without vision achieved only 26\% correct junctions and 3.2 collisions per route in the 2D benchmark. Separating discrete human intent from deterministic 20~Hz kinematic tracking guarantees zero collisions (0.27~m min true clearance) even when EEG is noisy. \\
+DD-05 & \textbf{Atomic local file IPC} (\texttt{os.replace} to \texttt{outputs/\allowbreak gazebo/live/}) for Next.js & \texttt{rosbridge\_suite} WebSocket server coupled to ROS~2 graph & File-based atomic replacement removes extra ROS~2 bridge dependencies, isolates the 20~Hz control loop from browser client stalls, and unifies live state with archived JSON run replay under identical TypeScript types. \\
+DD-06 & \textbf{Subclass extension} (\texttt{ArmController} extending \texttt{Controller}) + read-only \texttt{neuronav/} import & Forking and rewriting \texttt{neuronav/} & Reusing \texttt{Controller}'s driving, LiDAR safety, odometry, and logging logic avoids duplicating safety-critical code while preserving exact bit-for-bit reproducibility of the teammate's baseline MVP benchmarks. \\
+\bottomrule
+\end{longtable}
+
+% ==============================================================================
+% 4. DETAILED SUBSYSTEM AND COMPONENT DESIGN
+% ==============================================================================
+\section{Detailed Subsystem and Component Design}
+
+Figure~\ref{fig:classdiag} presents the static object-oriented class design across the Python decoding, gating, perception, simulation world, and ROS~2 controller modules.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  cls/.style={rectangle split, rectangle split parts=3, draw=NustNavy, thick,
+              fill=white, text width=44mm, align=left, font=\scriptsize,
+              rectangle split part fill={TintBg,white,white}},
+  arr/.style={-{Stealth[length=2.2mm]},thick,draw=NustNavy},
+  inh/.style={-{Triangle[open,length=2.8mm,width=2.4mm]},thick,draw=NustNavy},
+  comp/.style={-{Diamond[length=2.6mm]},thick,draw=NustSlate}
+]
+  % Top row: Decoding & Gating
+  \node[cls] (dec) at (-52mm, 40mm) {
+    \textbf{ArmDecoder} (\texttt{decoders.py})
+    \nodepart{second}
+    \texttt{+ subject: str}\\
+    \texttt{+ nets: dict[str, Module]}\\
+    \texttt{+ mu, sd, mu\_tc, sd\_tc}\\
+    \texttt{+ cal: Calibration}
+    \nodepart{third}
+    \texttt{+ scores(w) -> dict}\\
+    \texttt{+ calibrate() -> self}\\
+    \texttt{+ proba(w) -> (p5, votes)}
+  };
+
+  \node[cls] (cal) at (0mm, 40mm) {
+    \textbf{Calibration} (\texttt{decoders.py})
+    \nodepart{second}
+    \texttt{+ T: dict[str, float]}\\
+    \texttt{+ rest: Pipeline(Scaler, LR)}
+    \nodepart{third}
+    \texttt{+ fit(mi, y, rest) -> self}\\
+    \texttt{+ proba(scores) -> (p5, votes)}
+  };
+
+  \node[cls] (gate) at (52mm, 40mm) {
+    \textbf{CommandGate} (\texttt{commands.py})
+    \nodepart{second}
+    \texttt{+ threshold: float = 0.70}\\
+    \texttt{+ ev: ndarray(5)}\\
+    \texttt{+ n: int}
+    \nodepart{third}
+    \texttt{+ reset()}\\
+    \texttt{+ add(p5)}\\
+    \texttt{+ prior(state, paths, near)}\\
+    \texttt{+ decide(state, paths, near)}
+  };
+
+  % Middle row: ROS 2 Nodes
+  \node[cls] (aeeg) at (-52mm, 0mm) {
+    \textbf{ArmEeg(Node)} (\texttt{arm\_eeg\_node})
+    \nodepart{second}
+    \texttt{+ dec: ArmDecoder}\\
+    \texttt{+ pool: dict[str, list]}\\
+    \texttt{+ prompt: dict | None}
+    \nodepart{third}
+    \texttt{+ on\_prompt(msg)}\\
+    \texttt{+ tick() [4 Hz]}\\
+    \texttt{+ for\_dashboard(frac)}\\
+    \texttt{+ draw(frac)}
+  };
+
+  \node[cls] (ctrl) at (0mm, 0mm) {
+    \textbf{Controller(Node)} (\texttt{controller\_node})
+    \nodepart{second}
+    \texttt{+ pose, front\_clear, v\_lim}\\
+    \texttt{+ last\_rx: dict, lost: list}\\
+    \texttt{+ fusion: BranchFusion}\\
+    \texttt{+ route: dict, trace: list}
+    \nodepart{third}
+    \texttt{+ signal\_ok() -> bool}\\
+    \texttt{+ on\_scan(msg), on\_pose(msg)}\\
+    \texttt{+ drive() [20 Hz safety]}\\
+    \texttt{+ commit(), finish\_route()}
+  };
+
+  \node[cls] (actrl) at (52mm, 0mm) {
+    \textbf{ArmController(Controller)}
+    \nodepart{second}
+    \texttt{+ gate: CommandGate}\\
+    \texttt{+ parked: bool}\\
+    \texttt{+ prompt, best: dict}\\
+    \texttt{+ stop\_planned: bool}
+    \nodepart{third}
+    \texttt{+ wish() -> str}\\
+    \texttt{+ tick() [4 Hz], pace()}\\
+    \texttt{+ on\_votes(msg)}\\
+    \texttt{+ issue(r, vote, why)}
+  };
+
+  % Bottom row: Vision & Path Finder & World
+  \node[cls] (vis) at (-52mm, -42mm) {
+    \textbf{Vision(Node)} (\texttt{vision\_node})
+    \nodepart{second}
+    \texttt{+ seg: Segmenter}\\
+    \texttt{+ rule: "depth" | "doors"}\\
+    \texttt{+ depths: dict, walls: tuple}
+    \nodepart{third}
+    \texttt{+ on\_image(), on\_depth()}\\
+    \texttt{+ find\_paths(msg, lab)}\\
+    \texttt{+ process(), publish\_overlay()}
+  };
+
+  \node[cls] (pf) at (0mm, -42mm) {
+    \textbf{Paths \& Gap} (\texttt{path\_finder.py})
+    \nodepart{second}
+    \texttt{+ p: ndarray(3) [L, S, R]}\\
+    \texttt{+ gaps: list[Gap]}\\
+    \texttt{+ walls: (wl, wr), yaw}
+    \nodepart{third}
+    \texttt{+ add\_noise(depth, rng)}\\
+    \texttt{+ points(depth) -> (x,y,z)}\\
+    \texttt{+ corridor(ex, ey, ok)}\\
+    \texttt{+ analyze(depth, floor, last)}
+  };
+
+  \node[cls] (lay) at (52mm, -42mm) {
+    \textbf{Layout} (\texttt{layout.py})
+    \nodepart{second}
+    \texttt{+ start, finish: tuple}\\
+    \texttt{+ junctions: list[JunctionLayout]}\\
+    \texttt{+ cells: dict, obstacles: list}
+    \nodepart{third}
+    \texttt{+ build(route, seed, obstacles)}\\
+    \texttt{+ world\_sdf(lay, doors)}\\
+    \texttt{+ to\_json(lay) -> dict}
+  };
+
+  % Relationships
+  \draw[comp] (cal.west) -- (dec.east);
+  \draw[comp] (dec.south) -- (aeeg.north);
+  \draw[inh] (actrl.west) -- (ctrl.east);
+  \draw[comp] (gate.south) -- (actrl.north);
+  \draw[arr] (vis.east) -- node[above,font=\tiny]{calls} (pf.west);
+  \draw[arr] (lay.north) -- node[right,font=\tiny]{route JSON} (actrl.south);
+\end{tikzpicture}%
+}
+\caption{UML class diagram of NeuroNav's core decoding, gating, perception, control, and simulation modules.}
+\label{fig:classdiag}
+\end{figure}
+
+\subsection{EEG Decoding and Daily Calibration Subsystem}
+Implemented in \texttt{arm\_models/decoders.py}, \texttt{arm\_models/nets.py}, and \texttt{gazebo/.../arm\_eeg\_node.py}.
+
+\subsubsection{Six-Model Ensemble Architecture}
+Upon initialization, \texttt{ArmDecoder} loads Day~1 training runs (\texttt{<subject>T.mat}) to compute normalization statistics and fit \texttt{CSPLDA}, then loads pretrained Kaggle PyTorch weights from \texttt{outputs/arm\_models/\allowbreak <Model>/<subject>.pt} in \texttt{eval()} mode with \texttt{torch.set\_num\_threads(2)}. Table~\ref{tab:models} details each constituent model.
+
+\begin{table}[H]
+\centering
+\caption{Architecture and preprocessing specification of the six ensemble decoders.}
+\label{tab:models}
+\begin{tabular}{@{}L{28mm}L{22mm}L{34mm}L{44mm}L{16mm}@{}}
+\toprule
+\textbf{Model} & \textbf{Input Shape} & \textbf{Preprocessing} & \textbf{Core Architecture (\texttt{nets.py})} & \textbf{Day-2 Acc.} \\
+\midrule
+CSP+LDA & $(22, 1000)$ & Causal 4th-order 8 to 30~Hz Butterworth & One-vs-rest CSP (4 filters/class = 16 log-var features) + shrinkage LDA & 60.9\% \\
+EEGNet \cite{lawhern2018} & $(22, 1125)$ & Per-channel/time Day~1 z-score & Temporal conv ($F_1=8, k=64$), depthwise spatial ($D=2$), separable conv, linear & 67.2\% \\
+ShallowConvNet \cite{schirrmeister2017} & $(22, 1125)$ & Per-channel/time Day~1 z-score & Temporal conv ($40 \times 25$), spatial conv, square, avg-pool (75/15), log, linear & 64.3\% \\
+EEG-TCNet \cite{ingolfsson2020} & $(22, 1125)$ & Per-channel/time Day~1 z-score & EEGNet front-end ($k=32$) + 2-level causal dilated TCN (12 filters) + linear & 62.5\% \\
+ATCNet \cite{altaheri2023} & $(22, 1125)$ & Per-channel/time Day~1 z-score & Braindecode 2.1.0 multi-window (5) multi-head self-attention + TCN + avg fusion & 75.7\% \\
+TCFormer \cite{altaheri2025} & $(22, 1000)$ & Per-channel Day~1 z-score (cue to $+4$~s) & Multi-kernel temporal conv (20, 32, 64), grouped-query attention (5 blocks), TCN & 85.2\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Daily Temperature Calibration and Rest Layer}
+Because neural classifiers output overconfident logits under cross-day shift and lack an explicit ``nothing imagined'' class, \texttt{Calibration.fit()} executes once at startup using strictly Day~2 run~1 (48 imagery trials ending at cue $+4.0$~s and 48 pre-cue pauses ending at cue $+0.0$~s):
+\begin{enumerate}
+  \item \textbf{Per-Model Temperature Scaling}: For each model $m$ with raw logit matrix $V_m$, bounded scalar optimization finds $T_m \in [0.3, 10.0]$ minimizing negative log-likelihood on calibration imagery trials:
+  \begin{equation}
+    T_m^{\star} = \arg\min_{T \in [0.3, 10]} \left( -\frac{1}{N} \sum_{i=1}^{N} \log \left(\text{softmax}\!\left(\frac{V_{m,i}}{T}\right)_{y_i} + 10^{-9}\right) \right).
+  \end{equation}
+  \item \textbf{Rest Detection Feature Map}: For each window, \texttt{response(scores)} extracts two magnitude features per model, yielding a $2M$-dimensional feature vector (12 features for all 6 models): overall activation level $\text{logsumexp}(v_m)$ and winning margin $v_{m,(1)} - v_{m,(2)}$. A standardized L2-regularized logistic regression classifier ($C = 0.01$, balanced class weights) predicts rest probability $r \in [0, 1]$.
+  \item \textbf{Five-Class Probability Assembly}: Individual calibrated votes $q_m = \text{softmax}(v_m / T_m^{\star}) \in \Delta^3$ are averaged across models and scaled by $(1 - r)$ into the canonical 5-class order \texttt{(left, right, rest, feet, tongue)}:
+  \begin{equation}
+    p_{\text{rest}} = r, \qquad p_{k} = (1 - r)\,\frac{1}{M}\sum_{m=1}^{M} q_{m,k} \quad \text{for } k \in \{\text{left}, \text{right}, \text{feet}, \text{tongue}\}.
+  \end{equation}
+\end{enumerate}
+
+\subsection{Multimodal Command Gating and Decision Fusion Subsystem}
+Implemented in \texttt{arm\_models/commands.py} (\texttt{CommandGate}) for the primary 4-command system and \texttt{neuronav/fusion.py} (\texttt{BranchFusion}) for the baseline 3-class mode.
+
+\subsubsection{CommandGate Mathematical Model}
+\texttt{CommandGate} maintains a normalized 5-class evidence vector $e_t \in \Delta^4$ initialized uniformly to $[0.2, 0.2, 0.2, 0.2, 0.2]$. Upon each prompt output $p^{(t)} \in \Delta^4$, evidence updates via a forgetting transition ($\gamma = 0.10$) and likelihood ratio correction for the rest classifier's balanced $0.5$ calibration prior $\pi_{\text{cal}} = [0.125, 0.125, 0.5, 0.125, 0.125]$:
+\begin{equation}
+  \tilde{e}_t = \bigl((1 - \gamma)\,e_{t-1} + \frac{\gamma}{5}\mathbf{1}\bigr) \odot \frac{\text{clip}(p^{(t)}, 10^{-3}, 1)}{\pi_{\text{cal}}}, \qquad e_t = \frac{\tilde{e}_t}{\sum_{j=1}^{5} \tilde{e}_{t,j}}.
+\end{equation}
+
+Context and camera visibility enter through a state-dependent prior $\pi_{\text{ctx}}$:
+\begin{itemize}
+  \item \textbf{Parked state}: $\pi_{\text{ctx}} = [0.03, 0.03, 0.31, 0.60, 0.03]$, favoring \texttt{feet} (\texttt{GO}) and \texttt{rest} while suppressing invalid turn/stop classes.
+  \item \textbf{Junction state}: Given camera path confidences $v_L, v_S, v_R$ and floor $f = 0.05$ when $d \le 3.0$~m (or $f = 0.30$ when $d > 3.0$~m so distant unseen turns are not prematurely ruled out), define $\hat{v}_b = \max(v_b, f)$ and $k = 0.65 / (\hat{v}_L + \hat{v}_S + \hat{v}_R)$. Then:
+  \begin{equation}
+    \pi_{\text{ctx}} = [k\,\hat{v}_L,\; k\,\hat{v}_R,\; 0.25,\; k\,\hat{v}_S,\; 0.10], \qquad \text{post} = \frac{e_t \odot \pi_{\text{ctx}}}{\sum_j (e_t \odot \pi_{\text{ctx}})_j}.
+  \end{equation}
+\end{itemize}
+
+Let $c^{\star} = \arg\max_j \text{post}_j$ with probability $p^{\star}$. \texttt{CommandGate.decide()} returns \texttt{issued = True} if and only if: (1) $c^{\star} \ne \text{rest}$, (2) $c^{\star}$ maps to a valid command for the current state, (3) $p^{\star} \ge 0.70$, and (4) if navigating a directional branch $b \in \{L, S, R\}$, camera confidence $v_b \ge 0.30$. Otherwise it returns \texttt{issued = False} with an explicit diagnostic reason string recorded in the Command Log.
+
+\subsubsection{Legacy Continuous Bayesian Change-Point Model (Baseline Mode)}
+When launched with \texttt{model:=mvp}, \texttt{Controller} delegates to the unaltered \texttt{neuronav/fusion.py} (\texttt{BranchFusion}), supporting controlled benchmark comparisons against single-shot context filtering \cite{vanacker2007} and stop-and-decide navigation \cite{perrin2010,heskebeck2024}. For each turn branch $b \in \{L, R\}$, a two-state hidden Markov model tracks log-likelihood before imagery onset (\texttt{pre}) and after onset (\texttt{on}) with step hazard $h \in \{0.05, 0.10\}$ and correlation scaling $\lambda \in \{0.15, 0.25, 0.40\}$, combined with vision log-priors $\alpha \log v_b$.
+
+\subsection{RGB-D Perception and Depth-Confirmed Path Finder Subsystem}
+Implemented in \texttt{gazebo/.../vision\_node.py} and \texttt{gazebo/.../path\_finder.py}. To avoid queuing lag on CPU, \texttt{Vision} buffers up to five timestamp-keyed depth frames, pairs the newest RGB frame with its exact-timestamp depth frame, and skips intermediate frames while \texttt{self.busy} is active.
+
+The geometric path finder (\texttt{path\_finder.analyze}) operates in six deterministic NumPy steps:
+\begin{enumerate}
+  \item \textbf{Stereo Depth Noise Injection}: Adds depth-quadratic Gaussian noise $\tilde{d} = d + \mathcal{N}(0, 1)\,k\,d^2$ ($k = 0.005$, yielding 2\% standard deviation at 4~m) and invalidates readings beyond 8.0~m.
+  \item \textbf{3D Back-Projection}: Projects every depth pixel $(u, v)$ into wheelchair-aligned 3D coordinates $(x, y, z)$ using known pinhole focal length $f = w / (2\tan(\text{HFOV}/2))$ and camera extrinsics (\texttt{CAM\_H} = 1.20~m, \texttt{CAM\_PITCH} = 0.12~rad, \texttt{HFOV} = 1.40~rad).
+  \item \textbf{Body-Height Sight-End Extraction}: For each image column, extracts pixels at body height $z \in (0.3, 1.8)$~m and computes the 25th percentile forward depth $e_x$ and mean lateral coordinate $e_y$.
+  \item \textbf{Corridor Heading and Wall-Plane Estimation}: Scans candidate corridor yaws $a \in [-16^\circ, +16^\circ]$ in $1^\circ$ increments, maximizing the squared weighted histogram energy of rotated lateral wall positions $y_r$ (weighted by $|\nabla e_x|$ so near and far wall segments count equally). Extracts left and right wall lateral offsets $(w_L, w_R)$ as the nearest strong histogram peaks in $[0.75, 3.0]$~m, falling back to symmetric 2.4~m corridor width or previous-frame wall memory when directly inside a junction.
+  \item \textbf{Wall-Gap Detection and SegFormer Floor Confirmation}: Intersects every column's ray with the left and right wall planes at $x_c = y_w h_x / |h_y|$. Columns extending at least \texttt{BEHIND} = 0.25~m past the wall plane are grouped into contiguous open intervals $[x_0, x_1]$ (bridging single stray noise columns). Each candidate gap with width $> 0.4$~m is scored by three smooth sigmoids: (a) width relative to \texttt{MIN\_GAP} = 0.90~m (adjusted if clipped by the image border), (b) depth behind the wall plane relative to 0.38~m, and (c) fraction \texttt{fl} of ground pixels ($|z| < 0.06 + 0.02 x$) inside the gap labeled as floor by SegFormer-B0 \cite{xie2021} (ADE20K classes 3, 6, 11, 28, 52).
+  \item \textbf{Straight Clearance and Overlay Projection}: Straight confidence is computed from the median unobstructed depth in the central lane $|h_y| < 0.5\min(w_L, w_R)$ relative to the farthest detected solid side gap plus 1.5~m. Confirmed gaps ($\text{conf} \ge 0.5$) are projected back to image quadrilaterals via \texttt{path\_finder.outline()} and drawn onto \texttt{live/camera.jpg} alongside the SegFormer obstacle bounding box.
+\end{enumerate}
+
+In \texttt{arm\_controller\_node.py}, frame-to-frame path scores are smoothed with an exponential moving average ($0.7\text{ old} + 0.3\text{ new}$), and \texttt{self.best["L"]} / \texttt{self.best["R"]} retain peak observed side-opening confidence during an approach so side corridors leaving the camera's horizontal FOV as the chair pulls up to $d = 0.6$~m remain available to \texttt{CommandGate}.
+
+\subsection{Motion Control, Pure Pursuit, and Safety Interlock Subsystem}
+Implemented in \texttt{controller\_node.py} (20~Hz \texttt{drive()} loop) and extended by \texttt{arm\_controller\_\allowbreak node.py} (4~Hz \texttt{tick()} and \texttt{pace()}).
+
+\begin{itemize}
+  \item \textbf{Approach Velocity Pacing}: While driving toward an undecided junction within 8.0~m, \texttt{pace()} combines confidence-coupled speed from \texttt{neuronav.fusion.speed()} with the kinematic braking curve:
+  \begin{equation}
+    v_{\text{lim}} = \min\!\left(v_{\text{conf}}(p^{\star}, d),\; \sqrt{2\,a_{\text{brake}}\max(d - d_{\text{safe}}, 0)}\right),
+  \end{equation}
+  clamping $v_{\text{lim}} = 0$ once $d \le d_{\text{safe}} + 0.05 = 0.65$~m.
+  \item \textbf{Pure-Pursuit Corridor Tracking and Phase Machine}: The chair tracks linear segments $(A, B)$ using a 1.0~m lookahead target. When heading error exceeds 1.0~rad (e.g., entering a 90~deg exit branch at the junction center), the controller switches into \texttt{mode = "rotate"} and pivots on the spot ($\omega_z = \text{clip}(2.0\,\Delta\psi, -1.0, 1.0)$~rad/s) until $|\Delta\psi| \le 0.12$~rad. If a wrong branch was committed in simulation, phase \texttt{out} drives up to 1.4~m (or until \texttt{front\_clear < 0.35}~m), transitions to phase \texttt{back}, returns to the junction center, and re-plans the intended exit while recording \texttt{correct = False, recovered = True}.
+  \item \textbf{Independent Safety Layer}: Every 50~ms (20~Hz), \texttt{drive()} first evaluates \texttt{signal\_ok()}. If EEG silence exceeds 1.0~s or LiDAR/pose silence exceeds 0.5~s, a zero \texttt{Twist()} is published immediately and control returns. Next, \texttt{on\_scan()} filters out the chair's own chassis points, computes exact rectangular footprint clearance (logged as \texttt{min\_clearance\_m}), and evaluates the forward lane clearance \texttt{front\_clear} ($x > 0.53$~m, $|y| < 0.45$~m). Forward speed is scaled by $(1 - 0.6\,\max(\text{obs}_{\text{lidar}}, \text{obs}_{\text{vis}}))$ and hard-zeroed whenever $\text{front\_clear} < 0.25 + 0.4\,v$.
+\end{itemize}
+
+\subsection{Procedural Hospital World and Simulation Orchestration}
+\texttt{layout.py} translates any 1D benchmark route (6 junctions generated via \texttt{make\_route} with seed \texttt{1000 + r}) onto a collision-free 2D corridor grid (cell size 2.4~m, wall thickness 0.15~m, wall height 1.4~m) via recursive depth-first backtracking (\texttt{\_place}). Each corridor segment verifies 8-neighbor cell separation so parallel corridors never merge inadvertently. Non-target branches terminate in 2-cell dead-end stubs so wrong turns incur physical detour time. With \texttt{doors:=mixed}, walls include closed hospital room doors along straight corridors and a mix of open-doorway and doorless side corridors at junctions, plus procedural floor/wall/door textures (\texttt{textures.py}) and static obstacles (parked medical trolleys and standing staff figures placed against corridor walls).
+
+\subsection{Clinical Web Console and Replay Subsystem}
+Implemented in \texttt{web/} with Next.js~16 (App Router), React~19, TypeScript, and Motion:
+\begin{itemize}
+  \item \textbf{API Route Handlers} (\texttt{web/app/api/}): \texttt{/api/live} checks \texttt{status.json} freshness ($< 5$~s wall-clock age) and returns combined status, EEG waveform, route geometry, and parsed \texttt{commands.jsonl}. \texttt{/api/live/image} streams \texttt{camera.jpg} and \texttt{eeg.jpg} with cache busting. \texttt{/api/runs} enumerates and serves archived JSON files in \texttt{outputs/gazebo/}. \texttt{/api/junction} spawns \texttt{web/scripts/junction.py} to run the interactive junction comparison lab.
+  \item \textbf{Client Components} (\texttt{web/components/}): \texttt{Live.tsx} orchestrates adaptive polling (300~ms active, 2000~ms when tab hidden) and switches automatically between \texttt{Console} (live simulation) and \texttt{Idle} (archived run \texttt{Replay} powered by \texttt{usePlayback.ts}). \texttt{Floorplan.tsx} renders an HTML Canvas corridor map with animated pose trail; \texttt{Votes.tsx} visualizes per-model probabilities; \texttt{Board.tsx} shows current directional sign and prompt progress; \texttt{Log} renders the auditable Command Log with mismatch highlighting and an ``Issued only'' toggle.
+\end{itemize}
+
+% ==============================================================================
+% 5. DYNAMIC BEHAVIOR AND INTERACTION SEQUENCES
+% ==============================================================================
+\section{Dynamic Behavior and Interaction Sequences}
+
+To illustrate cross-process coordination, Figures~\ref{fig:seq_nominal} and \ref{fig:seq_safety} trace two critical end-to-end execution scenarios.
+
+\subsection{Nominal Junction Approach, Prompting, and Command Issuance}
+Figure~\ref{fig:seq_nominal} tracks the interaction when the wheelchair enters the 8.0~m perception zone of a junction, receives an initially withheld prompt (e.g., low certainty or camera not yet clear), accumulates a second prompt (or sharper camera reading), issues \texttt{TURN LEFT}, and updates the live dashboard.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  actor/.style={rectangle,rounded corners=2pt,draw=NustNavy,thick,fill=TintBg,
+                minimum width=24mm,minimum height=8mm,align=center,font=\scriptsize\bfseries},
+  msg/.style={-{Stealth[length=2mm]},thick,draw=NustNavy},
+  ret/.style={-{Stealth[length=2mm]},thick,dashed,draw=NustSlate},
+  note/.style={rectangle,draw=RuleGray,fill=white,font=\tiny,align=left,inner sep=2pt}
+]
+  \node[actor] (gz) at (0,0) {Gazebo\\Sensors};
+  \node[actor] (vis) at (30mm,0) {\texttt{vision\_node}};
+  \node[actor] (ctrl) at (64mm,0) {\texttt{arm\_controller}};
+  \node[actor] (gate) at (98mm,0) {\texttt{CommandGate}};
+  \node[actor] (eeg) at (130mm,0) {\texttt{arm\_eeg\_node}};
+  \node[actor] (web) at (160mm,0) {Next.js \texttt{/live}};
+
+  % Lifelines
+  \foreach \x in {0,30,64,98,130,160} {
+    \draw[dashed,draw=RuleGray,thick] (\x mm,-4mm) -- (\x mm,-104mm);
+  }
+
+  % Step 1: Sensors & vision
+  \draw[msg] (0,-12mm) -- node[above,font=\tiny]{RGB + Depth (5 Hz)} (30mm,-12mm);
+  \draw[msg] (30mm,-19mm) -- node[above,font=\tiny]{\texttt{/vision} \texttt{[L,S,R]}} (64mm,-19mm);
+  \draw[ret] (30mm,-24mm) -- node[above,font=\tiny]{\texttt{live/camera.jpg}} (160mm,-24mm);
+
+  % Step 2: Junction enters 8m -> Prompt 1
+  \node[note] at (64mm,-31mm) {$d \le 8.0$~m: start prompt 1};
+  \draw[msg] (64mm,-38mm) -- node[above,font=\tiny]{\texttt{/prompt \{id:1\}}, \texttt{/user\_intent}} (130mm,-38mm);
+  \draw[ret] (130mm,-45mm) -- node[above,font=\tiny]{\texttt{/eeg\_signal} frac $0 \to 1$ (4.5 s)} (64mm,-45mm);
+  \node[note] at (130mm,-52mm) {6-model CPU inference ($\approx 97$~ms)};
+  \draw[msg] (130mm,-59mm) -- node[above,font=\tiny]{\texttt{/arm\_votes} (\texttt{p5}, \texttt{votes})} (64mm,-59mm);
+
+  % Step 3: Gate evaluation -> Withheld
+  \draw[msg] (64mm,-65mm) -- node[above,font=\tiny]{\texttt{add(p5)}, \texttt{decide()}} (98mm,-65mm);
+  \draw[ret] (98mm,-71mm) -- node[above,font=\tiny]{\texttt{WITHHELD} (62\% $<$ 70\%)} (64mm,-71mm);
+  \draw[ret] (64mm,-76mm) -- node[above,font=\tiny]{append \texttt{commands.jsonl}} (160mm,-76mm);
+
+  % Step 4: Pace & second prompt / clearer camera -> Issued
+  \node[note] at (64mm,-83mm) {Paced braking ($v_{\text{lim}} \downarrow$); Prompt 2 or clearer view};
+  \draw[msg] (64mm,-90mm) -- node[above,font=\tiny]{\texttt{decide(state, vision\_now)}} (98mm,-90mm);
+  \draw[ret] (98mm,-96mm) -- node[above,font=\tiny]{\texttt{ISSUED: TURN LEFT} ($\ge 70\%$)} (64mm,-96mm);
+  \draw[msg] (64mm,-101mm) -- node[above,font=\tiny]{\texttt{cmd\_vel} (pure pursuit + turn)} (0,-101mm);
+\end{tikzpicture}%
+}
+\caption{Sequence diagram for junction approach, prompted ensemble voting, and command issuance.}
+\label{fig:seq_nominal}
+\end{figure}
+
+\subsection{Safety Preemption: LiDAR Obstacle Stop and Signal-Loss Halt}
+Figure~\ref{fig:seq_safety} shows how the 20~Hz drive loop preempts any active command when either the 270~deg LiDAR detects a close obstacle or the EEG heartbeat times out beyond 1.0~s.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[
+  actor/.style={rectangle,rounded corners=2pt,draw=NustNavy,thick,fill=TintBg,
+                minimum width=28mm,minimum height=8mm,align=center,font=\scriptsize\bfseries},
+  sactor/.style={rectangle,rounded corners=2pt,draw=SafeRed,thick,fill=SafeTint,
+                 minimum width=30mm,minimum height=8mm,align=center,font=\scriptsize\bfseries},
+  msg/.style={-{Stealth[length=2mm]},thick,draw=NustNavy},
+  smsg/.style={-{Stealth[length=2mm]},thick,draw=SafeRed},
+  ret/.style={-{Stealth[length=2mm]},thick,dashed,draw=NustSlate},
+  box/.style={rectangle,draw=SafeRed,dashed,fill=SafeTint!40,inner sep=4pt}
+]
+  \node[actor] (eeg) at (0,0) {\texttt{arm\_eeg\_node}};
+  \node[actor] (lidar) at (38mm,0) {Gazebo LiDAR\\(10 Hz)};
+  \node[sactor] (drive) at (80mm,0) {\texttt{Controller.drive()}\\(20 Hz Safety Loop)};
+  \node[actor] (gz) at (124mm,0) {Wheelchair\\DiffDrive};
+  \node[actor] (log) at (158mm,0) {Status \&\\Cmd Log};
+
+  \foreach \x in {0,38,80,124,158} {
+    \draw[dashed,draw=RuleGray,thick] (\x mm,-4mm) -- (\x mm,-74mm);
+  }
+
+  % Case A: LiDAR Obstacle
+  \node[anchor=west,font=\scriptsize\bfseries\color{SafeRed}] at (-10mm,-10mm) {Scenario A: Forward Obstacle Inside Stopping Margin};
+  \draw[msg] (38mm,-16mm) -- node[above,font=\tiny]{\texttt{/scan}: $d_{\text{front}} < 0.25 + 0.4\,v$} (80mm,-16mm);
+  \draw[smsg] (80mm,-23mm) -- node[above,font=\tiny]{\texttt{Twist(v=0, w=0)} immediately} (124mm,-23mm);
+  \draw[ret] (80mm,-29mm) -- node[above,font=\tiny]{increment \texttt{safety\_stops}} (158mm,-29mm);
+
+  % Divider
+  \draw[dotted,draw=NustSlate,thick] (-12mm,-35mm) -- (172mm,-35mm);
+
+  % Case B: Signal Loss
+  \node[anchor=west,font=\scriptsize\bfseries\color{SafeRed}] at (-10mm,-41mm) {Scenario B: EEG Node Freeze / Lost Heartbeat ($> 1.0$~s)};
+  \draw[smsg] (0,-47mm) -- node[above,font=\tiny]{\textit{heartbeat silent $> 1.0$~s}} (80mm,-47mm);
+  \draw[smsg] (80mm,-54mm) -- node[above,font=\tiny]{\texttt{signal\_ok()=False} $\to$ \texttt{Twist(0,0)}} (124mm,-54mm);
+  \draw[ret] (80mm,-60mm) -- node[above,font=\tiny]{event: ``signal lost (EEG)''} (158mm,-60mm);
+  \draw[msg] (0,-68mm) -- node[above,font=\tiny]{\texttt{/eeg\_signal} restored $\to$ resume} (80mm,-68mm);
+\end{tikzpicture}%
+}
+\caption{Sequence diagram for deterministic 20~Hz safety preemption on obstacle proximity and signal loss.}
+\label{fig:seq_safety}
+\end{figure}
+
+% ==============================================================================
+% 6. DATA MODEL AND STORAGE DESIGN
+% ==============================================================================
+\section{Data Model and Storage Design}
+
+\subsection{Logical Data Model}
+NeuroNav uses a document-oriented JSON and NumPy/PyTorch file persistence model rather than a relational database server, eliminating runtime database administration overhead while keeping every experiment self-contained and versionable. Figure~\ref{fig:er} depicts the logical entities and cardinality relationships shared between the ROS~2 controller and the Next.js TypeScript frontend (\texttt{web/lib/types.ts}).
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  ent/.style={rectangle split, rectangle split parts=2, draw=NustNavy, thick,
+              fill=white, text width=42mm, align=left, font=\scriptsize,
+              rectangle split part fill={TintBg,white}},
+  rel/.style={-{Stealth[length=2mm]},thick,draw=NustSlate}
+]
+  \node[ent] (run) at (0, 26mm) {
+    \textbf{RunRecord} (\texttt{outputs/gazebo/*.json})
+    \nodepart{second}
+    \texttt{subject, method, model}\\
+    \texttt{vision, paths\_rule, doors}\\
+    \texttt{junction\_acc, success, time}\\
+    \texttt{stops, safety\_stops, signal\_stops}\\
+    \texttt{min\_clearance\_m, length\_m}
+  };
+
+  \node[ent] (route) at (58mm, 26mm) {
+    \textbf{RouteGeometry}
+    \nodepart{second}
+    \texttt{route\_seed: int, cell: 2.4}\\
+    \texttt{start, finish: [x, y]}\\
+    \texttt{start\_heading: 0..3}\\
+    \texttt{obstacles: list}\\
+    \texttt{junctions: Junction[6]}
+  };
+
+  \node[ent] (jres) at (114mm, 26mm) {
+    \textbf{JunctionResult}
+    \nodepart{second}
+    \texttt{junction: 0..5, branches}\\
+    \texttt{target, choice: L|S|R}\\
+    \texttt{correct, recovered: bool}\\
+    \texttt{time, wait, stops, d\_commit}\\
+    \texttt{min\_clearance\_m, vis\_commit}
+  };
+
+  \node[ent] (cmd) at (0, -16mm) {
+    \textbf{CommandLogEntry} (\texttt{commands.jsonl})
+    \nodepart{second}
+    \texttt{kind: "command" | "event"}\\
+    \texttt{t, clock, junction, prompt}\\
+    \texttt{command, result: ISSUED|WITHHELD}\\
+    \texttt{imagined, wanted, confidence}\\
+    \texttt{reason, dist, ms, camera, votes}
+  };
+
+  \node[ent] (trace) at (58mm, -16mm) {
+    \textbf{TraceRow} (4 Hz array)
+    \nodepart{second}
+    \texttt{[t, junction, x, y, yaw,}\\
+    \texttt{ dist, v\_lim, v\_cmd, w\_cmd,}\\
+    \texttt{ p\_max, imagining,}\\
+    \texttt{ vision\_L, vision\_S, vision\_R]}
+  };
+
+  \node[ent] (live) at (114mm, -16mm) {
+    \textbf{LiveSnapshot} (\texttt{live/*.json})
+    \nodepart{second}
+    \texttt{status.json (pose, state, wall)}\\
+    \texttt{eeg.json (C3/Cz/C4, votes)}\\
+    \texttt{route.json (map geometry)}\\
+    \texttt{camera.jpg, eeg.jpg (overlays)}
+  };
+
+  \draw[rel] (run.east) -- node[above,font=\tiny]{1:1} (route.west);
+  \draw[rel] (route.east) -- node[above,font=\tiny]{1:6} (jres.west);
+  \draw[rel] (run.south) -- node[right,font=\tiny]{1:N} (cmd.north);
+  \draw[rel] (run.south east) -- node[above,font=\tiny,sloped]{1:M} (trace.north west);
+  \draw[rel,dashed] (live.north) -- node[right,font=\tiny]{persisted on finish} (jres.south);
+\end{tikzpicture}%
+}
+\caption{Logical data model shared across Gazebo logging, offline analysis, and the Next.js console.}
+\label{fig:er}
+\end{figure}
+
+\subsection{Artifact Storage and File Schemas}
+Table~\ref{tab:storage} specifies every persistent directory and file format managed by NeuroNav.
+
+\begin{longtable}{@{}L{54mm}L{22mm}L{72mm}@{}}
+\caption{Persistent data stores, formats, and ownership.}
+\label{tab:storage} \\
+\toprule
+\textbf{Path} & \textbf{Format} & \textbf{Contents and Write Policy} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Path} & \textbf{Format} & \textbf{Contents and Write Policy} \\
+\midrule
+\endhead
+\texttt{data/eeg/bnci2014\_001/} & MATLAB \texttt{.mat} & Read-only BCI IV~2a recordings (\texttt{A01T.mat} to \texttt{A09E.mat}); excluded from Git. \\
+\texttt{data/models/} & HF cache & Offline cached SegFormer-B0 ADE20K weights (\texttt{HF\_HUB\_OFFLINE=1}). \\
+\texttt{outputs/arm\_models/<M>/} & PyTorch \texttt{.pt} & Trained Day~1 state dicts for 5 deep models $\times$ 9 subjects (first seed used at runtime). \\
+\texttt{outputs/arm\_models/\allowbreak evaluation.json} & JSON & Full 9-subject offline results across thresholds 0.60 to 0.95 and window-shift accuracy curves. \\
+\texttt{outputs/path\_finder/\allowbreak scores.json} & JSON & Per-frame ground truth vs old/new/depth-only confidences across 144 held-out images. \\
+\texttt{outputs/gazebo/\allowbreak <stamp>\_*.json} & JSON & Immutable per-drive archive containing \texttt{RunRecord}, \texttt{RouteGeometry}, \texttt{JunctionResult[6]}, \texttt{commands}, and 4~Hz \texttt{trace}. \\
+\texttt{outputs/gazebo/live/*} & JSON / JPEG / JSONL & Ephemeral atomic snapshots overwritten each run via \texttt{live\_files.put()}; read by Next.js \texttt{/api/live}. \\
+\texttt{outputs/decoders/\allowbreak <user>/} & \texttt{.pt} / JSON / \texttt{.npz} & Legacy 3-class MVP model weights, calibration temperatures, EA matrices, and replay streams. \\
+\bottomrule
+\end{longtable}
+
+% ==============================================================================
+% 7. REQUIREMENTS-TO-DESIGN TRACEABILITY AND NFR REALIZATION
+% ==============================================================================
+\section{Requirements-to-Design Traceability and NFR Realization}
+
+\subsection{Functional Requirements to Component Mapping}
+Table~\ref{tab:reqmap} maps every SRS functional requirement group (\texttt{FR-01} through \texttt{FR-48}) directly to the SDS architectural section, concrete code modules, and primary design mechanism.
+
+\begin{longtable}{@{}L{22mm}L{16mm}L{54mm}L{56mm}@{}}
+\caption{Traceability matrix from SRS functional requirements to SDS components.}
+\label{tab:reqmap} \\
+\toprule
+\textbf{SRS Req. IDs} & \textbf{SDS Sec.} & \textbf{Implementing Component(s)} & \textbf{Core Design Mechanism} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{SRS Req. IDs} & \textbf{SDS Sec.} & \textbf{Implementing Component(s)} & \textbf{Core Design Mechanism} \\
+\midrule
+\endhead
+FR-01 to FR-04 & 4.1 & \texttt{arm\_models/decoders.py} (\texttt{load\_runs}, \texttt{trial\_window}, \texttt{Calibration}), \texttt{neuronav/eeg.py} & Day~1 z-score and causal 8 to 30~Hz Butterworth filtering; Day~2 run~1 temperature + logistic rest fit; disjoint \texttt{TEST\_RUNS = 1..5}. \\
+FR-05 to FR-07 & 4.1, 8 & \texttt{arm\_pipeline/preprocessing/} (\texttt{alignment.py}, \texttt{filters.py}), \texttt{arm\_eeg\_node.py} & Unsupervised EA whitening and sentinel-hold filtering implemented; LSL headset ingestion and online flat-channel alerts scheduled as extension hooks. \\
+FR-08 to FR-13 & 4.1 & \texttt{arm\_models/nets.py}, \texttt{decoders.py} (\texttt{ArmDecoder}), \texttt{wheelchair.launch.py} & Six-model builder registry (\texttt{BUILDERS}) + \texttt{CSPLDA}; uniform \texttt{proba(w)} interface; launch-time \texttt{model:=} selector. \\
+FR-14 to FR-20 & 4.3 & \texttt{vision\_node.py}, \texttt{path\_finder.py}, \texttt{neuronav/vision.py} & Offline SegFormer-B0 + stereo-noisy 3D depth back-projection, corridor heading scan, 0.90~m gap detection, EMA smoothing, and approach-peak side memory. \\
+FR-21 to FR-27 & 4.2 & \texttt{arm\_models/commands.py} (\texttt{CommandGate}), \texttt{arm\_controller\_node.py}, \texttt{neuronav/fusion.py} & Sequential evidence accumulation ($\gamma = 0.10$), parked/junction camera priors, 70\%/30\% gating, 4~Hz camera re-check, zero-guess wait, and legacy HMM \texttt{BranchFusion}. \\
+FR-28 to FR-36 & 4.4 & \texttt{controller\_node.py}, \texttt{arm\_controller\_node.py} & 20~Hz pure pursuit + on-spot rotation, confidence braking curve, LiDAR dynamic stop ($0.25 + 0.4\,v$~m), heartbeat watchdog, dead-end recovery, and E-stop/turn-sweep hooks. \\
+FR-37 to FR-41 & 4.5, 6.2 & \texttt{layout.py}, \texttt{make\_world.py}, \texttt{model.py}, \texttt{wheelchair.launch.py}, \texttt{live\_files.py} & Backtracking 2.4~m grid SDF generator (\texttt{doors:=mixed}), mid-wheel chair SDF, headless shutdown handler, atomic \texttt{os.replace} live snapshots, and JSON run archiver. \\
+FR-42 to FR-48 & 4.6, 6.2 & \texttt{web/app/}, \texttt{web/components/Live.tsx}, \texttt{arm\_models/evaluate.py}, \texttt{path\_benchmark.py} & Local Next.js App Router UI, adaptive 300~ms live polling, Command Log table, run playback engine, Junction Lab API, and fixed-seed evaluation harnesses. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Nonfunctional Requirements Architectural Realization}
+Table~\ref{tab:nfrdesign} demonstrates how the system architecture explicitly addresses each SRS nonfunctional requirement category.
+
+\begin{longtable}{@{}L{22mm}L{28mm}L{98mm}@{}}
+\caption{How architectural design decisions realize SRS nonfunctional requirements.}
+\label{tab:nfrdesign} \\
+\toprule
+\textbf{NFR IDs} & \textbf{Quality Attribute} & \textbf{Architectural Mechanism in MVS} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{NFR IDs} & \textbf{Quality Attribute} & \textbf{Architectural Mechanism in MVS} \\
+\midrule
+\endhead
+NFR-01 to NFR-05 & Real-Time Performance & Process-level separation of \texttt{vision\_node} and \texttt{arm\_eeg\_node} from the 20~Hz control timer; PyTorch capped to 2 CPU threads (\texttt{torch.set\_num\_threads(2)}); single-slot \texttt{busy} frame latch in \texttt{vision\_node} eliminates queue buildup (97.2~ms mean ensemble inference, $\approx 2.05$~Hz SegFormer+depth on CPU). \\
+NFR-06 to NFR-10 & Physical Safety & Hard LiDAR footprint check and sensor-timeout watchdog execute unconditionally inside \texttt{Controller.drive()} at 20~Hz before any velocity is published; \texttt{CommandGate} enforces parked \texttt{GO}-only start and zero-guess waiting at 0.6~m before junctions. \\
+NFR-11 to NFR-16 & Security, Privacy, Ethics & Launch pins \texttt{GZ\_IP=127.0.0.1} and Next.js binds strictly to \texttt{127.0.0.1:3100}; SegFormer runs strictly offline (\texttt{HF\_HUB\_OFFLINE=1}); Command Log and \texttt{/results} surface wrong predictions and weak subjects transparently. \\
+NFR-17 to NFR-21 & Decoding \& Vision Accuracy & Six-model ensemble averaging + Day~2 run~1 temperature/rest calibration reduces wrong commands to 0.3\% and false rest triggers to 3.3\%; depth+SegFormer path finder eliminates closed-door false positives (0/64) and detects doorless corridors (109/112 at 2.5 to 5~m). \\
+NFR-22 to NFR-26 & Reliability, Portability, Testability & Pure-NumPy core logic in \texttt{commands.py}, \texttt{path\_finder.py}, and \texttt{layout.py} decouples unit testing from ROS~2 and Gazebo; fixed seeds enforce deterministic world builds and offline evaluations; atomic \texttt{os.replace} prevents corrupt dashboard reads. \\
+\bottomrule
+\end{longtable}
+
+% ==============================================================================
+% 8. SCALABILITY, HARDWARE MIGRATION, AND EVOLUTION ROADMAP
+% ==============================================================================
+\section{Scalability, Hardware Migration, and Evolution Roadmap}
+
+The architecture is designed to scale cleanly through FYDP-II (Final Defense G4) and future physical deployment without restructuring core modules:
+\begin{enumerate}
+  \item \textbf{Batch Multi-Subject Evaluation Harness (Immediate FYDP-II)}: Because \texttt{wheelchair.\allowbreak launch.py} supports \texttt{headless:=true} and clean process exit on route completion, a shell runner can iterate over all 9 subjects $\times$ 3 routes (27 drives) with randomized planned-stop junctions, automatically archiving results into \texttt{outputs/gazebo/} for statistical reporting.
+  \item \textbf{Hardware Safety Extensions}: Adding an independent emergency stop (\texttt{FR-34}) requires only a single latched boolean subscriber \texttt{/wheelchair/estop} checked alongside \texttt{signal\_ok()} at the top of \texttt{Controller.drive()}, triggered from a keyboard listener, web console button, or physical USB/GPIO relay. Adding 360~deg turn-sweep safety (\texttt{FR-33}) extends \texttt{on\_scan()} to compute radial clearance across the chair's 0.61~m turning radius before allowing non-zero $\omega_z$.
+  \item \textbf{Mid-Corridor Stop and Shifted-Window Retraining (\texttt{FR-35})}: Retraining the deep ensemble on Kaggle with random temporal jitter and explicit rest windows will relax the strict cue-alignment constraint, permitting optional corridor stopping and asynchronous prompting.
+  \item \textbf{Online Test-Time Adaptation (\texttt{FR-05})}: Integrating Wimpff et al.~\cite{wimpff2024} unsupervised covariance and batch-norm updates into \texttt{ArmDecoder} requires only maintaining a rolling covariance buffer inside \texttt{arm\_eeg\_node.py} without changing \texttt{/wheelchair/arm\_votes}.
+  \item \textbf{Physical Wheelchair and Headset Migration (\texttt{FR-06})}: Because all decision and perception modules consume standard ROS~2 messages (\texttt{sensor\_msgs/Image}, \texttt{LaserScan}, \texttt{Odometry}, \texttt{Twist}), migrating to real hardware replaces only Gazebo + \texttt{ros\_gz\_bridge} with physical sensor drivers (RealSense D435i, 2D LiDAR, AMCL/SLAM, motor controller) and replaces the trial pool in \texttt{arm\_eeg\_node.py} with a 250~Hz LSL ring buffer from a motor-cortex EEG cap.
+\end{enumerate}
+
+% ==============================================================================
+% 9. REFERENCES
+% ==============================================================================
+\section{References}
+\begingroup
+\renewcommand{\section}[2]{}%
+\begin{thebibliography}{12}
+
+\bibitem{vanacker2007}
+G.~Vanacker et al., ``Context-based filtering for assisted brain-actuated wheelchair driving,'' \textit{Computational Intelligence and Neuroscience}, vol.~2007, art.~25130, 2007.
+
+\bibitem{perrin2010}
+X.~Perrin et al., ``Brain-coupled interaction for semi-autonomous navigation of an assistive robot,'' \textit{Robotics and Autonomous Systems}, vol.~58, no.~12, pp.~1246 to 1255, 2010.
+
+\bibitem{heskebeck2024}
+F.~Heskebeck and P.~Tufvesson, ``Automatic control of a wheelchair using a brain computer interface and real-time decision-making,'' in \textit{Proc. European Control Conference (ECC)}, 2024, pp.~3892 to 3897.
+
+\bibitem{lawhern2018}
+V.~J.~Lawhern et al., ``EEGNet: A compact convolutional neural network for EEG-based brain-computer interfaces,'' \textit{Journal of Neural Engineering}, vol.~15, no.~5, art.~056013, 2018.
+
+\bibitem{schirrmeister2017}
+R.~T.~Schirrmeister et al., ``Deep learning with convolutional neural networks for EEG decoding and visualization,'' \textit{Human Brain Mapping}, vol.~38, no.~11, pp.~5391 to 5420, 2017.
+
+\bibitem{ingolfsson2020}
+T.~M.~Ingolfsson et al., ``EEG-TCNet: An accurate temporal convolutional network for embedded motor-imagery brain-machine interfaces,'' in \textit{Proc. IEEE SMC}, 2020, pp.~2958 to 2965.
+
+\bibitem{altaheri2023}
+H.~Altaheri, G.~Muhammad, and M.~Alsulaiman, ``Physics-informed attention temporal convolutional network for EEG-based motor imagery classification,'' \textit{IEEE Transactions on Industrial Informatics}, vol.~19, no.~2, pp.~2249 to 2258, 2023.
+
+\bibitem{altaheri2025}
+H.~Altaheri, F.~Karray, and A.-H.~Karimi, ``Temporal convolutional transformer for EEG-based motor imagery decoding,'' \textit{Scientific Reports}, vol.~15, art.~32959, 2025.
+
+\bibitem{wimpff2024}
+M.~Wimpff, M.~D\"obler, and B.~Yang, ``Calibration-free online test-time adaptation for electroencephalography motor imagery decoding,'' in \textit{Proc. 12th Int. Winter Conf. on BCI}, 2024, pp.~1 to 6.
+
+\bibitem{xie2021}
+E.~Xie et al., ``SegFormer: Simple and efficient design for semantic segmentation with transformers,'' in \textit{NeurIPS}, vol.~34, 2021.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

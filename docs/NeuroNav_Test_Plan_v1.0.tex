@@ -1,0 +1,591 @@
+% ==============================================================================
+% Test Plan and Verification Report
+% Project: NeuroNav - EEG and RGB-D Vision Guided Wheelchair
+% Template: NUST SEECS FYDP Standard (aligned with SRS v1.0 & SDS v1.0)
+% Compile with: pdflatex (2 passes for TOC, references, and page counts)
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% --- Packages -----------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=14pt]{geometry}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[hidelinks,bookmarksnumbered=true,bookmarksopen=true]{hyperref}
+
+% --- Editable Project Metadata (Synchronized with SRS v1.0 and SDS v1.0) ------
+\newcommand{\DocTitle}{NeuroNav: An EEG and RGB-D Vision Guided Assistive Wheelchair}
+\newcommand{\DocVersion}{1.0}
+\newcommand{\DocDate}{17 December 2026}
+\newcommand{\DegreeProgram}{BS Computer Science / Software Engineering / Data Science}
+\newcommand{\TeamMemberOne}{Abdul Raheem (CMS ID: [Insert CMS ID])}
+\newcommand{\TeamMemberTwo}{[Team Member 2 Name] (CMS ID: [Insert CMS ID])}
+\newcommand{\TeamMemberThree}{[Team Member 3 Name] (CMS ID: [Insert CMS ID])}
+\newcommand{\AdvisorName}{[Advisor Name and Designation], SEECS, NUST}
+\newcommand{\CoAdvisorName}{[Co-Advisor Name and Designation, or None]}
+
+% --- Typography & Color Palette -----------------------------------------------
+\definecolor{NustNavy}{HTML}{0E345A}
+\definecolor{NustSlate}{HTML}{2A567C}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+\definecolor{TintBg}{HTML}{F4F7FA}
+\definecolor{InkDark}{HTML}{1E293B}
+\definecolor{MutedText}{HTML}{475569}
+\definecolor{PassGreen}{HTML}{166534}
+\definecolor{WarnAmber}{HTML}{92400E}
+\definecolor{SafeRed}{HTML}{B91C1C}
+
+\color{InkDark}
+\setstretch{1.15}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{10pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.24}
+\let\oldtexttt\texttt
+\renewcommand{\texttt}[1]{{\small\oldtexttt{#1}}}
+
+% --- Section Heading Format & Spacing -----------------------------------------
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\titleformat{\section}
+  {\Large\bfseries\color{NustNavy}}
+  {\thesection}{0.75em}{}
+  [\vspace{3pt}{\color{RuleGray}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{18pt plus 4pt minus 2pt}{8pt plus 2pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{NustSlate}}
+  {\thesubsection}{0.65em}{}
+\titlespacing*{\subsection}{0pt}{14pt plus 3pt minus 2pt}{5pt plus 1pt}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{InkDark}}
+  {\thesubsubsection}{0.6em}{}
+\titlespacing*{\subsubsection}{0pt}{10pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% --- Headers & Footers --------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedText}\textsc{NeuroNav} \textbar{} Test Plan and Verification Report}
+\fancyhead[R]{\small\color{MutedText}Version \DocVersion}
+\fancyfoot[L]{\small\color{MutedText}NUST SEECS, Department of Computing}
+\fancyfoot[R]{\small\color{MutedText}Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \footrulewidth\hfill}}
+
+% --- Lists & Captions ---------------------------------------------------------
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt,parsep=1pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt,parsep=1pt}
+\captionsetup{font=small,labelfont={bf,color=NustNavy},skip=6pt}
+
+% --- Helper Column Types & Status Macros --------------------------------------
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcommand{\stpass}{\textbf{\footnotesize\color{PassGreen}PASS}}
+\newcommand{\stpart}{\textbf{\footnotesize\color{WarnAmber}PARTIAL}}
+\newcommand{\stfail}{\textbf{\footnotesize\color{SafeRed}FAIL}}
+\newcommand{\stplan}{\textbf{\footnotesize\color{NustSlate}PLANNED}}
+
+% --- Document Start -----------------------------------------------------------
+\begin{document}
+
+% ==============================================================================
+% COVER PAGE
+% ==============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+\vspace*{6mm}
+\IfFileExists{nust_logo.png}{%
+  \includegraphics[width=30mm]{nust_logo.png}\par\vspace{6mm}%
+}{%
+  \vspace{8mm}%
+}
+
+{\large\bfseries\color{NustNavy} National University of Sciences and Technology (NUST)\par}
+\vspace{2mm}
+{\normalsize\color{NustSlate} School of Electrical Engineering and Computer Science (SEECS)\par}
+\vspace{1mm}
+{\normalsize\color{NustSlate} Department of Computing\par}
+
+\vspace{16mm}
+{\color{RuleGray}\rule{\textwidth}{1.2pt}}\par
+\vspace{10mm}
+
+{\large\scshape\color{MutedText} Final Year Design Project\par}
+\vspace{6mm}
+{\Huge\bfseries\color{NustNavy} Test Plan and Verification Report\par}
+\vspace{6mm}
+{\large\color{MutedText} for\par}
+\vspace{5mm}
+{\LARGE\bfseries\color{InkDark} \DocTitle\par}
+\vspace{8mm}
+{\large\bfseries\color{NustSlate} Version \DocVersion\par}
+
+\vspace{10mm}
+{\color{RuleGray}\rule{\textwidth}{1.2pt}}\par
+
+\vfill
+
+\begin{tabular}{@{}L{40mm}L{112mm}@{}}
+\toprule
+\textbf{Team Members} & \TeamMemberOne \\
+                      & \TeamMemberTwo \\
+                      & \TeamMemberThree \\
+\midrule
+\textbf{Advisor}      & \AdvisorName \\
+\textbf{Co-Advisor}   & \CoAdvisorName \\
+\textbf{Program}      & \DegreeProgram \\
+\textbf{Date Prepared}& \DocDate \\
+\bottomrule
+\end{tabular}
+
+\vspace{10mm}
+\end{titlepage}
+
+% ==============================================================================
+% FRONT MATTER
+% ==============================================================================
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\listoffigures
+\listoftables
+\vspace{10mm}
+
+\section*{Revision History}
+\addcontentsline{toc}{section}{Revision History}
+
+\begin{longtable}{@{}L{15mm}L{25mm}L{32mm}L{78mm}@{}}
+\toprule
+\textbf{Version} & \textbf{Date} & \textbf{Author} & \textbf{Reason for Changes} \\
+\midrule
+\endhead
+1.0 & 17 Dec 2026 & Project Team & Initial formal Test Plan and Mid Defense Verification Report aligned with \texttt{NeuroNav\_SRS\_v1.0} and \texttt{NeuroNav\_SDS\_v1.0}. Records 32 automated unit tests (14 training pipeline + 18 new wheelchair core tests at 82\% coverage), 8 live MVP checks, 9-subject offline ensemble evaluation, 144-image path-finder benchmark, 10 closed-loop Gazebo runs, full Requirement-to-Test Coverage Matrix, Defect Log, and FYDP-II test schedule. \\
+\bottomrule
+\end{longtable}
+
+\clearpage
+\pagenumbering{arabic}
+
+% ==============================================================================
+% 1. INTRODUCTION
+% ==============================================================================
+\section{Introduction}
+
+\subsection{Purpose and Verification Scope}
+This Test Plan and Verification Report establishes the test strategy, test levels, concrete functional and nonfunctional test cases, pass/fail exit criteria, bidirectional Requirement-to-Test Traceability Matrix (RTM), defect log, and recorded Mid Defense verification evidence for \textbf{NeuroNav} version~\DocVersion.
+
+The document directly satisfies the NUST SEECS FYDP Mid Defense (Gate G2) deliverables for initial module verification and traceability \cite{nustsop}, aligning verification practices with ISO/IEC/IEEE~29148 \cite{iso29148} and safety hazard verification with ISO~14971 \cite{iso14971}, and linking every test case back to identifiers in \textit{NeuroNav Software Requirements Specification v1.0} (\texttt{FR-01} to \texttt{FR-48} and \texttt{NFR-01} to \texttt{NFR-26}).
+
+\subsection{Mid Defense Verification Executive Summary}
+Before the Mid Defense, six verification suites have already been executed against the working Minimum Viable Solution (MVS). Table~\ref{tab:exec_summary} summarizes the verified evidence on record as of 17 December 2026.
+
+\begin{table}[H]
+\centering
+\caption{Summary of verification suites executed through Mid Defense (17 December 2026).}
+\label{tab:exec_summary}
+\begin{tabular}{@{}L{34mm}L{41mm}L{27mm}L{46mm}@{}}
+\toprule
+\textbf{Verification Suite} & \textbf{Target Modules / Scope} & \textbf{Recorded Result} & \textbf{Evidence Artifact} \\
+\midrule
+Wheelchair Unit Tests (\texttt{pytest}) & \texttt{CommandGate}, \texttt{path\_finder}, \texttt{layout}, \texttt{model}, \texttt{live\_files}, \texttt{fusion}, archived runs & 18/18 \stpass{} (82\% line cov., 0.28~s) & \texttt{gazebo/.../test/\allowbreak test\_*.py} \\
+Training Pipeline Unit Tests (\texttt{pytest}) & BCI IV~2a loader, causal filtering, sentinel hold, Euclidean alignment, trainer & 14/14 \stpass{} & \texttt{arm\_training/tests/\allowbreak test\_*.py} \\
+MVP Live Integrity Check & Raw EEG, live EEGNet, SegFormer-B0, Bayesian fusion replay, CPU latency & 8/8 \stpass{} & \texttt{verify\_live.py}, \texttt{outputs/verify/} \\
+Offline 4-Command Ensemble Evaluation & 6 models + \texttt{CommandGate} on 9 subjects, Day~2 runs 2 to 6, $\theta \in [0.60, 0.95]$ & 96.4\% right, 0.3\% wrong, 3.3\% rest FP & \texttt{outputs/arm\_models/\allowbreak evaluation.json} \\
+Held-Out Path-Finder Benchmark & Old door rule vs new depth+SegFormer rule on 144 unseen mixed-door frames & 109/112 recalled, 0/64 closed-door FP & \texttt{outputs/path\_finder/\allowbreak scores.json} \\
+Closed-Loop Gazebo Drives \& Fault Test & Full ROS~2 + Gazebo stack, hard/easy wards, clearance audit, EEG freeze test & 6/6 on hard ward (A03); 0 collisions; EEG stop OK & \texttt{outputs/gazebo/*.json}, \texttt{PROGRESS.md} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+% 2. TEST STRATEGY, LEVELS, AND ENVIRONMENT
+% ==============================================================================
+\section{Test Strategy, Levels, and Environment}
+
+\subsection{Multi-Level Verification Strategy}
+Because NeuroNav integrates stochastic neural decoding with deterministic robotics safety controls, testing is stratified across five complementary levels illustrated in Figure~\ref{fig:pyramid}:
+\begin{enumerate}
+  \item \textbf{Level 1, Unit Testing}: Fast, deterministic, CPU-only tests verifying individual Python functions and classes (\texttt{CommandGate}, \texttt{path\_finder}, \texttt{layout}, \texttt{BranchFusion}, causal filters, Euclidean alignment) with zero ROS~2 or Gazebo runtime dependency.
+  \item \textbf{Level 2, Module and Offline Statistical Verification}: Held-out quantitative evaluation across full multi-subject datasets (BCI IV~2a 9 subjects, PhysioNet EEGMMIDB 105 subjects, 144 unseen corridor camera images) with fixed seeds and strict train/calibration/test separation.
+  \item \textbf{Level 3, Integration Testing}: Verifies live interfaces across nodes and tiers, including \texttt{verify\_live.py}, ROS~2 launch argument validation, atomic file IPC (\texttt{live\_files.py}), and Next.js production builds (\texttt{npm run build}).
+  \item \textbf{Level 4, Closed-Loop System Simulation}: End-to-end navigation drives inside Gazebo Sim~10 with real Day~2 EEG decoding, live RGB-D SegFormer+depth vision, pure-pursuit driving, and archived JSON inspection.
+  \item \textbf{Level 5, Safety, Fault-Injection, and Nonfunctional Testing}: Adversarial tests verifying zero collisions, dynamic LiDAR braking, forced node crashes (EEG, LiDAR, pose, camera), speed ceilings, localhost network isolation, and endurance stability.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[
+  tier/.style={trapezium,trapezium left angle=72,trapezium right angle=72,
+               draw=NustNavy,thick,fill=TintBg,minimum height=11mm,align=center,font=\scriptsize},
+  annot/.style={rectangle,draw=RuleGray,rounded corners=2pt,fill=white,
+                text width=62mm,align=left,font=\scriptsize,inner sep=3pt}
+]
+  \node[tier,minimum width=106mm] (t1) at (0,0) {\textbf{Level 1: Unit Tests} (32 automated pytest cases)};
+  \node[tier,minimum width=88mm] (t2) at (0,12mm) {\textbf{Level 2: Offline Statistical Benchmarks}};
+  \node[tier,minimum width=70mm] (t3) at (0,24mm) {\textbf{Level 3: Integration \& API Checks}};
+  \node[tier,minimum width=52mm] (t4) at (0,36mm) {\textbf{Level 4: Gazebo System Drives}};
+  \node[tier,minimum width=36mm,fill=SafeRed!10,draw=SafeRed] (t5) at (0,48mm) {\textbf{Level 5: Safety}\\Fault Injection};
+
+  \node[annot,right=10mm of t1] {Executed in $< 1$~s; 82\% wheelchair core coverage + 14 training pipeline tests.};
+  \node[annot,right=19mm of t2] {9-subject ensemble (\texttt{evaluation.json}), 105-subject MVP, 144-frame path finder.};
+  \node[annot,right=28mm of t3] {\texttt{verify\_live.py} (8/8), atomic live IPC, Next.js build \& REST endpoints.};
+  \node[annot,right=37mm of t4] {10 archived runs today; 27-drive balanced campaign queued for FYDP-II.};
+  \node[annot,right=45mm of t5] {LiDAR stop, clearance $\ge 0.20$~m, EEG/LiDAR/pose kill tests, E-stop (FYDP-II).};
+\end{tikzpicture}%
+}
+\caption{NeuroNav five-level verification pyramid and executed Mid Defense coverage.}
+\label{fig:pyramid}
+\end{figure}
+
+\subsection{Test Tools and Execution Environment}
+\begin{itemize}
+  \item \textbf{Automated Python Testing}: \texttt{pytest 9.0.2} with \texttt{pytest-cov 5.0.0} on Python~3.14 (wheelchair pure-NumPy tests) and project \texttt{.venv} Python (PyTorch/SciPy/MNE training tests).
+  \item \textbf{Offline Evaluation Harnesses}: \texttt{python -m arm\_models.evaluate}, \texttt{path\_benchmark.py}, \texttt{scripts/benchmark.py}, and \texttt{verify\_live.py}.
+  \item \textbf{Closed-Loop Simulation}: Ubuntu~26.04, ROS~2 Lyrical, Gazebo Sim~10 running on the CPU-only reference laptop (Intel Core i7-8665U, 14~GB RAM), launched via \texttt{wheelchair.launch.py} with \texttt{headless:=true} for repeatable batch logging.
+  \item \textbf{Frontend Verification}: Node.js~20.9+, TypeScript strict build (\texttt{npm run build}), and live browser inspection at \texttt{http://127.0.0.1:3100/live}.
+\end{itemize}
+
+\subsection{Entry, Exit, and Suspension Criteria}
+\begin{itemize}
+  \item \textbf{Entry Criteria}: Target module compiles or imports cleanly; test datasets (\texttt{BNCI 001-2014}, cached SegFormer weights) are present locally; fixed RNG seeds are configured.
+  \item \textbf{Mid Defense (G2) Exit Criteria}: 100\% pass rate on all automated unit tests (32/32) and \texttt{verify\_live.py} (8/8); 4-command offline wrong-command rate $\le 1\%$; held-out path-finder side-path recall $\ge 90\%$ with $\le 5\%$ closed-door false positives; at least one verified end-to-end 6/6 Gazebo drive on the hard mixed-door hospital with zero collisions; zero unresolved blocking defects in the core MVS flow.
+  \item \textbf{Final Defense (G4) Exit Criteria}: Completion of the balanced 27-drive campaign (9 subjects $\times$ 3 routes, $\ge 85\%$ correct junctions, 0 collisions, min clearance $\ge 0.20$~m); full fault-injection sign-off (EEG, LiDAR, pose, camera kills); implemented and tested turn-sweep clearance (\texttt{FR-33}) and emergency stop (\texttt{FR-34}); passing 60-minute endurance soak (\texttt{NFR-22}).
+  \item \textbf{Suspension / Resumption Criteria}: Closed-loop testing halts immediately if a Gazebo collision occurs ($d_{\text{clear}} \le 0.0$~m), if an unhandled exception crashes \texttt{arm\_controller\_node}, or if an orphaned \texttt{gz-sim-main} process contaminates topic transport; testing resumes only after root-cause logging in Section~7 and regression pass.
+\end{itemize}
+
+\subsection{Testing Risks and Mitigation}
+\begin{table}[H]
+\centering
+\caption{Verification risks and concrete mitigation strategies.}
+\label{tab:test_risks}
+\begin{tabular}{@{}L{34mm}L{16mm}L{44mm}L{54mm}@{}}
+\toprule
+\textbf{Risk} & \textbf{Impact} & \textbf{Root Cause} & \textbf{Mitigation in Test Strategy} \\
+\midrule
+Subject selection bias & High & Subject A03 is the highest-accuracy user (93.2\%); testing A03 alone hides weak-user stalls (A02, 74.0\%). & Report per-subject metrics for all 9 users offline and mandate all 9 subjects in the 27-drive FYDP-II campaign. \\
+Threshold optimism & Medium & CommandGate $\theta = 0.70$ was selected from the same Day~2 offline evaluation table. & Disclose explicitly in SRS/Test Plan and validate generalization on unseen closed-loop route seeds with randomized stops. \\
+Sim-to-real depth optimism & Medium & Gazebo renders noiseless ideal depth maps. & Inject calibrated stereo quadratic noise ($\sigma = 0.005\,d^2$, capped at 8~m) in both \texttt{vision\_node} and \texttt{path\_benchmark}. \\
+CPU load jitter & Medium & Concurrent Gazebo + SegFormer + 6 EEG models contend for laptop CPU cores. & Cap PyTorch threads to 2, drop stale camera frames via \texttt{busy} latch, and measure p95 inference during full Gazebo runs (not isolated). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+% 3. FUNCTIONAL TEST CASES
+% ==============================================================================
+\section{Functional Test Cases}
+
+Table~\ref{tab:tc_fr} defines concrete functional test cases covering all seven SRS feature groups, specifying exact inputs, measurable pass/fail criteria, linked SRS requirement IDs, and recorded execution outcomes.
+
+\begingroup\small
+\begin{longtable}{@{}L{15mm}L{15mm}L{32mm}L{32mm}L{19mm}L{31mm}@{}}
+\caption{Functional test case catalog and Mid Defense execution log.}
+\label{tab:tc_fr} \\
+\toprule
+\textbf{Test ID} & \textbf{SRS Req.} & \textbf{Test Scenario \& Input} & \textbf{Pass / Fail Criterion} & \textbf{Status} & \textbf{Recorded Result} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Test ID} & \textbf{SRS Req.} & \textbf{Test Scenario \& Input} & \textbf{Pass / Fail Criterion} & \textbf{Status} & \textbf{Recorded Result} \\
+\midrule
+\endhead
+TC-FR-01 & FR-01, FR-10 & Load BCI IV~2a Day~1/Day~2 (\texttt{test\_bci2a.py}) including A04T missing rest runs. & 22 channels, exact trial counts, zero train/test overlap. & \stpass{} & 4/4 pytest cases pass in \texttt{arm\_training/\allowbreak tests/}. \\
+TC-FR-02 & FR-02, FR-07 & Perturb future EEG samples; inject NaN/sentinel spikes; compare chunked online vs offline filtering (\texttt{test\_\allowbreak preprocessing.py}). & Zero past-output change; sentinel held without ringing; online equals offline. & \stpass{} & 7/7 filter/causality pytest cases pass. \\
+TC-FR-03 & FR-05 & Apply Euclidean alignment to synthetic shifted covariances (\texttt{test\_ea\_makes\_\allowbreak mean\_covariance\_\allowbreak identity}). & Aligned mean covariance equals $I_{22}$ within numerical tolerance. & \stpass{} & Passed in \texttt{test\_\allowbreak preprocessing.py}; TTA verified offline (94.6\%). \\
+TC-FR-04 & FR-04, FR-08, FR-09 & Fit \texttt{Calibration} on Day~2 run~1 and evaluate all 6 models on runs 2 to 6 across 9 subjects (\texttt{evaluate.py}). & All votes sum to $1 \pm 0.001$; rest AUC $> 0.75$; runs 2 to 6 excluded from fit. & \stpass{} & Verified across all 9 subjects; mean rest AUC = 0.766; 84.8\% 4-class acc. \\
+TC-FR-05 & FR-11, FR-12 & Reload saved \texttt{.pt} weights in \texttt{ArmDecoder} and launch Gazebo with \texttt{model:=all} and \texttt{model:=mvp}. & Deterministic logits ($< 10^{-4}$ diff); both modes finish route 0. & \stpass{} & Both \texttt{arm\_models} and \texttt{mvp} archived runs complete in \texttt{outputs/gazebo/}. \\
+TC-FR-06 & FR-14, FR-17 & Run SegFormer-B0 offline (\texttt{HF\_HUB\_OFFLINE=1}) on corridor video frames (\texttt{verify\_live.py}) and Gazebo RGB. & Labels floor and obstacles without network access; obstacle box drawn $> 0.05$. & \stpass{} & Passed in \texttt{verify\_live.py} (8/8) and 325 live Gazebo frames. \\
+TC-FR-07 & FR-15, FR-16 & Unit-test \texttt{path\_finder.\allowbreak analyze} on synthetic raycast corridors: straight, 2.2~m left gap, 0.35~m narrow slit, 2.2~m dead end. & Straight $S>0.7, L/R<0.25$; left gap $L>0.7$; narrow slit $R<0.4$; dead end $S<0.3$. & \stpass{} & 6/6 pytest cases pass in \texttt{test\_path\_\allowbreak finder.py} (97\% cov.). \\
+TC-FR-08 & FR-15, FR-19 & Benchmark \texttt{paths:=depth} vs \texttt{paths:=doors} on 144 unseen frames (routes 6, 7, 8, \texttt{doors:=mixed}). & New rule recalls $\ge 90\%$ side paths (2.5 to 5~m) with $\le 5\%$ closed-door FP. & \stpass{} & 109/112 (97.3\%) recalled; 0/64 (0.0\%) closed-door FP. \\
+TC-FR-09 & FR-21, FR-22, FR-23 & Unit-test \texttt{CommandGate}: parked rejects left/right/tongue, accepts feet $\ge 0.70$; junction blocks absent camera path ($< 0.30$); rest never issues. & All 7 behavioral assertions pass; posterior sums to $1.0$; forgetting allows mind change. & \stpass{} & 7/7 pytest cases pass in \texttt{test\_command\_\allowbreak gate.py} (100\% cov.). \\
+TC-FR-10 & FR-24, FR-25, FR-26 & Run closed-loop Gazebo route~0 (\texttt{A03}, \texttt{model:=all}, \texttt{paths:=depth}, \texttt{doors:=mixed}). & Chair starts parked, obeys \texttt{GO}, executes planned \texttt{STOP} at J1, restarts, navigates 6/6 junctions. & \stpass{} & Run \texttt{20261217-011408}: 6/6 right in 158.15~s, 16 prompts (9 issued, 7 withheld). \\
+TC-FR-11 & FR-27, FR-29, FR-30 & Unit-test \texttt{BranchFusion} and \texttt{speed()} (\texttt{test\_layout\_\allowbreak and\_fusion.py}) plus \texttt{verify\_live.py}. & Vision $< 0.15$ excluded; straight not locked $> 1.5$~m; speed $\le$ braking curve; 60\% obstacle reduction. & \stpass{} & Passed in \texttt{test\_layout\_\allowbreak and\_fusion.py} (88\% cov.) and \texttt{verify\_live.py}. \\
+TC-FR-12 & FR-28, FR-31, FR-36 & Inspect pure-pursuit tracking, LiDAR clearance, and dead-end recovery across archived Gazebo runs. & Wrong turn enters stub, reverses to center, marks \texttt{recovered=True}, \texttt{correct=False}; 0 collisions. & \stpass{} & Verified across 10 archived runs (e.g., \texttt{mvp} wrong branches recovered safely). \\
+TC-FR-13 & FR-32 & Freeze EEG stream mid-drive during Gazebo simulation and restore after halt. & Chair commands zero speed within 1.0~s of silence, logs ``signal lost'', resumes upon return. & \stpart{} & EEG freeze verified (stopped within $\approx 1.4$~m, resumed); LiDAR/pose kill tests queued. \\
+TC-FR-14 & FR-33, FR-34, FR-35 & Test 360~deg obstacle turn sweep, independent latched E-stop, and mid-corridor tongue stop. & Blocked turn halts; E-stop zeroes velocity $\le 0.3$~s until operator release; corridor stop halts safely. & \stplan{} & Scheduled for FYDP-II Safety Sprint (Weeks 5 to 7, Sem~8). \\
+TC-FR-15 & FR-37, FR-38, FR-41 & Unit-test deterministic \texttt{layout.build}, valid XML for \texttt{world\_sdf} and \texttt{wheelchair\_sdf}, and atomic \texttt{live\_files.\allowbreak put\_json}. & Identical SDF twice; XML parses cleanly with RGB-D and LiDAR; zero leftover temp files. & \stpass{} & 3/3 pytest cases pass in \texttt{test\_layout\_\allowbreak and\_fusion.py}. \\
+TC-FR-16 & FR-40 & Validate JSON schema across all 10 archived runs in \texttt{outputs/gazebo/\allowbreak *.json}. & Every file contains all mandatory keys, valid junction entries, and finite traces. & \stpass{} & Passed in \texttt{test\_archived\_\allowbreak gazebo\_runs\_\allowbreak meet\_schema\_\allowbreak and\_safety\_\allowbreak bounds}. \\
+TC-FR-17 & FR-42, FR-43, FR-45 & Build Next.js console (\texttt{npm run build}) and verify \texttt{/}, \texttt{/technology}, \texttt{/results}, \texttt{/live} with Command Log and real-vs-sim disclosure. & Zero build/runtime errors; Command Log displays issued/withheld badges, certainty, agreement, and reason. & \stpass{} & Production build verified (\texttt{web/.next/\allowbreak BUILD\_ID}); live polling tested during Gazebo runs. \\
+TC-FR-18 & FR-46, FR-47 & Re-verify leave-one-user-out benchmark outputs in \texttt{outputs/\allowbreak benchmark/} and \texttt{outputs/\allowbreak arm\_models/}. & Zero test-user tuning; all comparison methods share identical routes and EEG. & \stpass{} & Verified across 9-subject (2,160 junctions) and 105-subject (12,600 junctions) tables. \\
+TC-FR-19 & FR-20 & Kill \texttt{vision\_node} mid-approach in Gazebo and observe controller reaction. & Warning raised within 3.0~s and chair halts before junction without unconfirmed turn. & \stplan{} & Scheduled for FYDP-II Fault Injection Sprint (Week 6, Sem~8). \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+% ==============================================================================
+% 4. NONFUNCTIONAL AND SAFETY TEST CASES
+% ==============================================================================
+\section{Nonfunctional, Safety, and Fault-Injection Test Cases}
+
+Table~\ref{tab:tc_nfr} links quantitative nonfunctional test cases directly to SRS \texttt{NFR-01} through \texttt{NFR-26}.
+
+\begingroup\small
+\begin{longtable}{@{}L{16mm}L{15mm}L{31mm}L{32mm}L{19mm}L{31mm}@{}}
+\caption{Nonfunctional and safety test cases with pass/fail criteria and recorded measurements.}
+\label{tab:tc_nfr} \\
+\toprule
+\textbf{Test ID} & \textbf{SRS NFR} & \textbf{Measurement Method} & \textbf{Pass / Fail Criterion} & \textbf{Status} & \textbf{Recorded Result} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Test ID} & \textbf{SRS NFR} & \textbf{Measurement Method} & \textbf{Pass / Fail Criterion} & \textbf{Status} & \textbf{Recorded Result} \\
+\midrule
+\endhead
+TC-NFR-01 & NFR-01, NFR-02 & Measure 6-model CPU inference \texttt{ms} logged in live Gazebo run \texttt{20261217-011408} and EEGNet+fusion in \texttt{verify\_live.py}. & 6-model p95 $\le 250$~ms; legacy EEGNet+fusion p95 $\le 50$~ms. & \stpass{} & 6-model: mean 97.2~ms, p95 168.0~ms, max 174~ms; EEGNet+fusion: 1.6~ms. \\
+TC-NFR-02 & NFR-03 & Measure live SegFormer-B0 + \texttt{path\_finder} throughput during 158.15~s Gazebo run and standalone HD frame. & $\le 1000$~ms/frame ($\ge 1.0$~Hz) on CPU reference laptop. & \stpass{} & 325 frames in 158.15~s ($\approx 2.05$~Hz, $\approx 487$~ms/frame); standalone HD 607~ms. \\
+TC-NFR-03 & NFR-04, NFR-05 & Instrument ROS~2 clock deltas from prompt end to \texttt{cmd\_vel} and 20~Hz \texttt{drive()} tick intervals under load. & End-to-end $\le 500$~ms; max drive tick gap $\le 100$~ms. & \stplan{} & Scheduled for FYDP-II Performance Audit (Week 9, Sem~8). \\
+TC-NFR-04 & NFR-06, NFR-07 & Automated pytest assertion over all 10 archived Gazebo logs checking \texttt{min\_clearance\_m} and \texttt{max(v\_cmd)}, plus true-position audit. & 0 collisions, clearance $\ge 0.20$~m, $v_{\text{cmd}} \le 1.0$~m/s in every log. & \stpass{} & 10/10 logs pass automated pytest (LiDAR min 0.358~m; true-pose min 0.27~m; $v \le 1.0$). \\
+TC-NFR-05 & NFR-08 & Inject signal loss on EEG, LiDAR, and Odometry topics independently during active driving. & Zero speed commanded within 1.0~s for each lost stream. & \stpart{} & EEG kill passed; LiDAR and Odometry kill tests queued for Week 6, Sem~8. \\
+TC-NFR-06 & NFR-09, NFR-17 & Evaluate 9-subject Day~2 runs 2 to 6 offline at $\theta = 0.70$ (\texttt{arm\_models/\allowbreak evaluate.py}). & Right $\ge 95\%$, wrong $\le 1\%$, false at rest $\le 5\%$. & \stpass{} & 96.4\% right, 0.3\% wrong, 3.3\% undecided, 3.3\% false at rest. \\
+TC-NFR-07 & NFR-11 & Verify listening bind addresses of Next.js server and \texttt{GZ\_IP} env var in \texttt{wheelchair.\allowbreak launch.py}. & Bound strictly to \texttt{127.0.0.1} (no \texttt{0.0.0.0} exposure). & \stpass{} & Confirmed: \texttt{127.0.0.1:3100} and \texttt{GZ\_IP=127.0.0.1}. \\
+TC-NFR-08 & NFR-18 & Score 144 held-out mixed-door frames across routes 6, 7, 8 (\texttt{path\_\allowbreak benchmark.py}). & Side recall (2.5 to 5~m) $\ge 90\%$; closed-door FP $\le 5\%$. & \stpass{} & 109/112 (97.3\%) recalled; 0/64 (0.0\%) closed-door FP. \\
+TC-NFR-09 & NFR-19 & Execute balanced 27-drive headless Gazebo campaign (9 subjects $\times$ 3 routes, randomized planned stop). & Mean junction accuracy $\ge 85\%$, 0 collisions across all 27 drives. & \stplan{} & A03 route~0 passed 6/6 twice; full 27-drive run queued first in FYDP-II. \\
+TC-NFR-10 & NFR-20, NFR-21 & Inspect 9-subject BNCI and 105-subject PhysioNet benchmark CSVs (\texttt{outputs/\allowbreak benchmark/}). & BNCI $\ge 80\%$ and $\ge 10\%$ faster than Stop-and-Decide; PhysioNet $\ge 70\%$. & \stpart{} & BNCI \stpass{} (83.8\%, 15.7\% faster, ECE 0.054); PhysioNet 64.7\% (target 70\% not met, still $+4.6$ pts over baseline). \\
+TC-NFR-11 & NFR-22 & Run continuous headless simulation loop for 60 minutes monitoring RSS memory growth. & Zero crashes; RSS growth $\le 10\%$ after warm-up. & \stplan{} & Scheduled for FYDP-II Reliability Soak (Week 10, Sem~8). \\
+TC-NFR-12 & NFR-25, NFR-26 & Run \texttt{pytest} with \texttt{pytest-cov} on wheelchair core modules and audit Kaggle paper replication CSVs. & Core coverage $\ge 70\%$; replicated models within 5 pts of published scores. & \stpass{} & Wheelchair core coverage 82\% (18/18); all 5 deep models within 4.5 pts (TCFormer 84.6\% vs 84.8\%). \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+% ==============================================================================
+% 5. RECORDED MID DEFENSE VERIFICATION RESULTS
+% ==============================================================================
+\section{Recorded Mid Defense Verification Results}
+
+\subsection{Automated Unit Test and Statement Coverage Results}
+On 17 December 2026, running \texttt{pytest} with \texttt{pytest-cov} on the newly built wheelchair verification suite (\texttt{gazebo/src/neuronav\_wheelchair/test/}) yielded \textbf{18 passed, 0 failed in 0.28~s} with \textbf{82\% aggregate statement coverage} across 555 statements (Table~\ref{tab:cov}). Combined with the 14 passing tests in \texttt{arm\_training/tests/}, NeuroNav currently maintains \textbf{32 passing automated unit tests}.
+
+\begin{table}[H]
+\centering
+\caption{Measured statement coverage from \texttt{pytest-cov} on core wheelchair modules (17 December 2026).}
+\label{tab:cov}
+\begin{tabular}{@{}L{62mm}R{22mm}R{18mm}R{20mm}L{22mm}@{}}
+\toprule
+\textbf{Module} & \textbf{Statements} & \textbf{Missed} & \textbf{Coverage} & \textbf{Verdict} \\
+\midrule
+\texttt{arm\_models/commands.py} (\texttt{CommandGate}) & 49 & 0 & 100\% & \stpass{} \\
+\texttt{gazebo/.../model.py} (Wheelchair SDF) & 19 & 0 & 100\% & \stpass{} \\
+\texttt{gazebo/.../path\_finder.py} (Depth Gaps) & 145 & 4 & 97\% & \stpass{} \\
+\texttt{neuronav/fusion.py} (\texttt{BranchFusion}, \texttt{speed}) & 72 & 9 & 88\% & \stpass{} \\
+\texttt{gazebo/.../layout.py} (Procedural Ward) & 252 & 79 & 69\% & \stpass{} \\
+\texttt{gazebo/.../live\_files.py} (Atomic IPC) & 18 & 6 & 67\% & \stpass{} \\
+\midrule
+\textbf{Total (Wheelchair Core Suite)} & \textbf{555} & \textbf{98} & \textbf{82\%} & \stpass{} ($\ge 70\%$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Offline Nine-Subject Ensemble Verification}
+Table~\ref{tab:eval_models} records the held-out Day~2 (runs 2 to 6) performance of every constituent model versus the full six-model ensemble at the selected $\theta = 0.70$ threshold (\texttt{outputs/arm\_models/\allowbreak evaluation.json}). While TCFormer alone achieves the highest single-prompt 4-class accuracy (85.2\%), combining all six models dramatically cuts safety-critical wrong commands ($2.9\% \to 0.3\%$) and false rest activations ($14.6\% \to 3.3\%$). Per-subject 4-class single-prompt accuracy ranges from \textbf{74.0\% (A02, weakest; 79.7\% right at $\theta=0.70$)} to \textbf{93.2\% (A03, strongest; 100.0\% right at $\theta=0.70$)}, confirming substantial inter-subject variability that is reported honestly rather than hidden.
+
+\begin{table}[H]
+\centering
+\caption{Offline 9-subject comparison of individual decoders vs six-model ensemble at $\theta = 0.70$.}
+\label{tab:eval_models}
+\begin{tabular}{@{}L{30mm}R{18mm}R{16mm}R{18mm}R{18mm}R{16mm}R{22mm}@{}}
+\toprule
+\textbf{Decoder} & \textbf{1-Prompt} & \textbf{Rest AUC} & \textbf{Right Cmd} & \textbf{Wrong Cmd} & \textbf{Prompts} & \textbf{False at Rest} \\
+\midrule
+\textbf{All Six Models} & \textbf{84.8\%} & \textbf{0.766} & \textbf{96.4\%} & \textbf{0.3\%} & \textbf{2.5} & \textbf{3.3\%} \\
+TCFormer alone & 85.2\% & 0.705 & 95.1\% & 2.9\% & 1.8 & 14.6\% \\
+ATCNet alone & 75.7\% & 0.632 & 91.7\% & 4.3\% & 2.3 & 14.7\% \\
+EEGNet alone & 67.2\% & 0.620 & 86.7\% & 7.1\% & 2.8 & 12.6\% \\
+ShallowConvNet alone & 64.3\% & 0.648 & 76.1\% & 8.0\% & 3.3 & 13.1\% \\
+EEG-TCNet alone & 62.5\% & 0.593 & 79.8\% & 7.0\% & 3.4 & 9.9\% \\
+CSP+LDA alone & 60.9\% & 0.587 & 77.4\% & 12.4\% & 3.2 & 15.7\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Held-Out 144-Image Path-Finder Benchmark}
+Evaluated via \texttt{path\_benchmark.py} on three unseen routes (routes 6, 7, and 8 with \texttt{doors:=mixed}) containing both closed room doors and doorless side corridors, Table~\ref{tab:pf_bench} verifies the decisive gain of \texttt{paths:=depth} over the legacy \texttt{paths:=doors} rule.
+
+\begin{table}[H]
+\centering
+\caption{Held-out path-finder verification on 144 unseen mixed-door corridor images.}
+\label{tab:pf_bench}
+\begin{tabular}{@{}L{66mm}R{36mm}R{36mm}@{}}
+\toprule
+\textbf{Evaluation Metric (Unseen Routes 6, 7, 8)} & \textbf{Old Rule (\texttt{doors})} & \textbf{New Rule (\texttt{depth})} \\
+\midrule
+Side paths found, 1.5 to 2.0~m before junction & 21 / 56 (37.5\%) & 52 / 56 (92.9\%) \\
+Side paths found, 2.5 to 3.0~m before junction & 28 / 56 (50.0\%) & 56 / 56 (100.0\%) \\
+Side paths found, 4.0 to 5.0~m before junction & 5 / 56 (8.9\%) & 53 / 56 (94.6\%) \\
+Combined side paths found, 2.5 to 5.0~m & 33 / 112 (29.5\%) & \textbf{109 / 112 (97.3\%)} \\
+Side paths found, 6.0 to 7.0~m before junction & 0 / 56 (0.0\%) & 6 / 56 (10.7\%) \\
+False path reported on closed wall/door & 5 / 64 (7.8\%) & \textbf{0 / 64 (0.0\%)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Closed-Loop Gazebo Simulation Verification}
+Table~\ref{tab:gz_runs} summarizes the executed closed-loop drives across easy (\texttt{doors:=open}) and hard (\texttt{doors:=mixed}) wards with live SegFormer-B0 vision. Across all archived logs, zero collisions occurred, with a minimum LiDAR clearance of 0.358~m (and 0.27~m true-position clearance to a standing staff figure).
+
+\begin{table}[H]
+\centering
+\caption{Recorded closed-loop Gazebo simulation drives with live SegFormer vision.}
+\label{tab:gz_runs}
+\begin{tabular}{@{}L{22mm}L{30mm}L{34mm}L{30mm}R{14mm}R{12mm}@{}}
+\toprule
+\textbf{Subj., Route} & \textbf{Control Mode} & \textbf{Ward \& Path Rule} & \textbf{Outcome} & \textbf{Time} & \textbf{Clear.} \\
+\midrule
+A03, 0 & 6-model prompted & Easy (\texttt{open}), old rule & 6/6 (5 archived runs) & 156~s & 0.36~m \\
+A02, 2 & 6-model prompted & Easy (\texttt{open}), old rule & Waited at J without decision & Halted & Safe \\
+A03, 0 & 6-model prompted & Hard (\texttt{mixed}), old rule & Stuck at doorless J1 & Halted & Safe \\
+\textbf{A03, 0} & \textbf{6-model prompted} & \textbf{Hard (\texttt{mixed}), new rule} & \textbf{6/6 (2 runs verified)} & \textbf{158~s} & \textbf{0.36~m} \\
+A03, 0 & Continuous MVP & Easy (\texttt{open}), old rule & 4/6 (2 runs) & 127~s & 0.36~m \\
+A03, 0 & Continuous MVP & Hard (\texttt{mixed}), old rule & 3/6 & 133~s & 0.36~m \\
+A03, 0 & Continuous MVP & Hard (\texttt{mixed}), new rule & 4/6 & 129~s & 0.36~m \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+% 6. REQUIREMENT-TO-TEST COVERAGE MATRIX (RTM)
+% ==============================================================================
+\section{Requirement-to-Test Coverage Matrix (RTM)}
+
+Table~\ref{tab:rtm} provides complete coverage mapping from every SRS requirement group (\texttt{FR-01} to \texttt{FR-48} and \texttt{NFR-01} to \texttt{NFR-26}) to its test cases, automated verification script, and Mid Defense status.
+
+\begin{longtable}{@{}L{22mm}L{26mm}L{66mm}L{30mm}@{}}
+\caption{Bidirectional Requirement-to-Test Traceability Matrix (RTM).}
+\label{tab:rtm} \\
+\toprule
+\textbf{SRS Req. IDs} & \textbf{Test Case ID(s)} & \textbf{Test Harness / Automated File} & \textbf{G2 Status} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{SRS Req. IDs} & \textbf{Test Case ID(s)} & \textbf{Test Harness / Automated File} & \textbf{G2 Status} \\
+\midrule
+\endhead
+FR-01 to FR-03 & TC-FR-01, TC-FR-02 & \texttt{arm\_training/tests/test\_bci2a.py}, \texttt{test\_preprocessing.py} & \stpass{} (11 tests) \\
+FR-04, FR-08 to FR-10 & TC-FR-04, TC-NFR-06 & \texttt{arm\_models/evaluate.py} $\to$ \texttt{evaluation.json} & \stpass{} (9 users) \\
+FR-05 & TC-FR-03 & \texttt{test\_preprocessing.py} + \texttt{outputs/decoder\_comparison/} & \stpart{} (offline OK) \\
+FR-06, FR-13 & Scheduled & Future LSL headset bridge and subject suitability CLI & \stplan{} (FYDP-II) \\
+FR-07 & TC-FR-02 & \texttt{test\_preprocessing.py} (sentinel); live flat-ch alert planned & \stpart{} \\
+FR-11, FR-12 & TC-FR-05 & \texttt{wheelchair.launch.py} + archived \texttt{outputs/gazebo/*.json} & \stpass{} \\
+FR-14, FR-17 & TC-FR-06 & \texttt{verify\_live.py} (8/8) + live Gazebo \texttt{vision\_node} & \stpass{} \\
+FR-15, FR-16, FR-18, FR-19 & TC-FR-07, TC-FR-08 & \texttt{test\_path\_finder.py} (6/6) + \texttt{path\_benchmark.py} (144 img) & \stpass{} \\
+FR-20 & TC-FR-19 & Camera-node kill injection test & \stplan{} (Week 6) \\
+FR-21 to FR-26 & TC-FR-09, TC-FR-10 & \texttt{test\_command\_gate.py} (7/7) + Gazebo \texttt{20261217-011408} & \stpass{} \\
+FR-27, FR-29, FR-30 & TC-FR-11 & \texttt{test\_layout\_and\_fusion.py} + \texttt{verify\_live.py} & \stpass{} \\
+FR-28, FR-31, FR-36 & TC-FR-12, TC-NFR-04 & \texttt{test\_layout\_and\_fusion.py} (10 archived runs) & \stpass{} \\
+FR-32 & TC-FR-13, TC-NFR-05 & Gazebo EEG freeze test (passed); LiDAR/pose kills queued & \stpart{} \\
+FR-33 to FR-35 & TC-FR-14 & Turn-sweep, E-stop, corridor-stop suite & \stplan{} (Weeks 5 to 7) \\
+FR-37 to FR-41 & TC-FR-15, TC-FR-16 & \texttt{test\_layout\_and\_fusion.py} (SDF, atomic IPC, JSON schema) & \stpass{} \\
+FR-42 to FR-48 & TC-FR-17, TC-FR-18 & \texttt{web/} build + \texttt{evaluate.py} + \texttt{benchmark.py} & \stpass{} (FR-48 partial) \\
+NFR-01 to NFR-03 & TC-NFR-01, TC-NFR-02 & Run \texttt{20261217-011408} timing logs + \texttt{verify\_live.py} & \stpass{} \\
+NFR-04, NFR-05 & TC-NFR-03 & End-to-end ROS~2 latency and 20~Hz jitter harness & \stplan{} (Week 9) \\
+NFR-06 to NFR-10 & TC-NFR-04 to TC-NFR-06 & Archived run assertions + ISO~14971 matrix + \texttt{evaluation.json} & \stpart{} (27-drive open) \\
+NFR-11 to NFR-16 & TC-NFR-07 & Localhost binding audit, licence/ethics policy check & \stpass{} (NFR-12/15 open) \\
+NFR-17, NFR-18, NFR-20, NFR-26 & TC-NFR-06, TC-NFR-08, TC-NFR-10, TC-NFR-12 & \texttt{evaluation.json}, \texttt{scores.json}, \texttt{benchmark/}, Kaggle CSVs & \stpass{} \\
+NFR-19, NFR-22 & TC-NFR-09, TC-NFR-11 & 27-drive headless campaign and 60-min soak test & \stplan{} (Weeks 4, 10) \\
+NFR-21 & TC-NFR-10 & 105-subject PhysioNet benchmark & \stfail{} (64.7\% vs 70\%) \\
+NFR-23 to NFR-25 & TC-NFR-12 & \texttt{pytest} with \texttt{pytest-cov} (82\% core coverage); top-level deps pending & \stpart{} \\
+\bottomrule
+\end{longtable}
+
+% ==============================================================================
+% 7. DEFECT TRACKING LOG
+% ==============================================================================
+\section{Defect Tracking Log}
+
+Table~\ref{tab:defects} records real technical defects discovered during module and system testing, their root causes, applied resolutions, and regression status.
+
+\begin{longtable}{@{}L{14mm}L{15mm}L{33mm}L{33mm}L{34mm}L{15mm}@{}}
+\caption{Tracked defects, root causes, and verified fixes through Mid Defense.}
+\label{tab:defects} \\
+\toprule
+\textbf{Defect} & \textbf{Severity} & \textbf{Observed Failure} & \textbf{Root Cause} & \textbf{Fix / Action Plan} & \textbf{Status} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Defect} & \textbf{Severity} & \textbf{Observed Failure} & \textbf{Root Cause} & \textbf{Fix / Action Plan} & \textbf{Status} \\
+\midrule
+\endhead
+DEF-01 & Critical & Chair stalled permanently at junction~1 of hard hospital route~0; closed doors triggered false openings. & Legacy SegFormer door rule (\texttt{paths:=doors}) treated doors as paths and ignored doorless corridors. & Built depth wall-gap + SegFormer floor detector (\texttt{path\_finder.py}); verified 109/112 recall, 0/64 FP, and 6/6 Gazebo drive. & \textbf{Fixed} \\
+DEF-02 & Critical & Continuous sliding-window decoding with TCFormer collapsed from 85\% to 47\% accuracy on shifted timing. & BCI IV~2a models rely strictly on fixed cue-aligned 4.0 to 4.5~s temporal features. & Switched to prompted 4.5~s synchronized protocol (\texttt{arm\_controller\_\allowbreak node.py}); continuous mode retained only as baseline. & \textbf{Fixed} \\
+DEF-03 & High & Single TCFormer decoder triggered 14.6\% false commands during rest pauses and 2.9\% wrong turns. & Single neural architecture produces overconfident logits on out-of-distribution rest EEG. & Combined 6 diverse calibrated models + logistic rest layer; reduced false rest triggers to 3.3\% and wrong commands to 0.3\%. & \textbf{Fixed} \\
+DEF-04 & Medium & Streamlit dashboard bound to all LAN interfaces by default, exposing telemetry on local networks (violating NFR-11). & Streamlit default server configuration accepts non-loopback connections. & Replaced primary dashboard with Next.js bound strictly to \texttt{127.0.0.1:3100} and pinned \texttt{GZ\_IP=127.0.0.1}. & \textbf{Fixed} \\
+DEF-05 & Medium & Side corridors vanished from camera FOV as chair pulled within 0.6~m of junction, causing \texttt{CommandGate} to reject valid turns. & Instantaneous camera reading dropped to 0.02 once doorway passed horizontal FOV edges. & Added per-approach peak visibility memory (\texttt{self.best["L"]}, \texttt{self.best["R"]}) in \texttt{arm\_controller\_\allowbreak node.py}. & \textbf{Fixed} \\
+DEF-06 & High & Weakest subject A02 waited indefinitely at a junction on route~2 under old rule without crossing 70\% certainty. & Low single-prompt accuracy (74.0\%) combined with forgetting prevented sustained threshold crossing. & Reproduce on new path rule in 27-drive campaign; integrate online TTA (\texttt{FR-05}) and adaptive timeout warning (\texttt{FR-13}). & \textbf{Open} \\
+DEF-07 & High & 270~deg front LiDAR leaves a rear blind spot during on-the-spot turns, and no latched E-stop exists. & Rear sector outside $[-135^\circ, +135^\circ]$ scan; E-stop topic not yet wired. & Implement 360~deg turn-sweep check (\texttt{FR-33}) and latched \texttt{/wheelchair/estop} (\texttt{FR-34}) in FYDP-II Safety Sprint. & \textbf{Open} \\
+\bottomrule
+\end{longtable}
+
+% ==============================================================================
+% 8. DATA-DRIVEN FYDP-II TEST EXECUTION SCHEDULE
+% ==============================================================================
+\clearpage
+\section{Data-Driven FYDP-II Test Execution Schedule}
+
+To close all remaining \stpart{} and \stplan{} items cleanly ahead of Industrial Evaluation (Gate G3, Week~12) and Final Defense (Gate G4, Week~16), Table~\ref{tab:schedule} defines the Semester~8 testing schedule based on measured runtimes (2.6 minutes per Gazebo drive, $< 1$~s per unit suite).
+
+\begin{table}[H]
+\centering
+\caption{FYDP-II (Semester 8) verification milestones and exit deliverables.}
+\label{tab:schedule}
+\begin{tabular}{@{}L{20mm}L{34mm}L{54mm}L{38mm}@{}}
+\toprule
+\textbf{Window} & \textbf{Milestone} & \textbf{Planned Verification Activities} & \textbf{Measurable Exit Artifact} \\
+\midrule
+Weeks 3 to 4 & Balanced 27-Drive Evaluation & Automate headless batch runner across all 9 subjects (A01 to A09) $\times$ 3 routes with randomized planned stops ($\approx 2$~hours total compute). & 27 archived JSONs in \texttt{outputs/gazebo/}; per-subject accuracy, time, and clearance table (NFR-06, NFR-19). \\
+Weeks 5 to 7 & Safety \& Fault-Injection Sprint & Implement and verify 360~deg turn-sweep clearance (FR-33), latched E-stop (FR-34), camera timeout stop (FR-20), and LiDAR/pose kill injection (NFR-08). & 100\% pass on TC-FR-13, TC-FR-14, TC-FR-19, TC-NFR-05. \\
+Weeks 8 to 9 & Adaptation \& Latency Profiling & Integrate online TTA with TCFormer (FR-05), retrain shifted-window rest models on Kaggle (FR-35), and measure end-to-end latency and 20~Hz jitter (NFR-04, NFR-05). & Updated \texttt{evaluation.json}; end-to-end $\le 500$~ms and jitter $\le 100$~ms logs. \\
+Weeks 10 to 11 & Endurance \& Edge-Case Stress & Execute 60-minute continuous headless soak test (NFR-22); test half-open doors, crowded corridors, and glass-door failure disclosures. & Memory stability plot ($\le 10\%$ RSS drift); updated limitation table for G3 Open House. \\
+Weeks 12 to 15 & Regression Freeze & Run full 32+ unit test suite, \texttt{verify\_live.py}, reproducible setup test on clean Ubuntu environment (NFR-24), and finalize Test Report v2.0. & Zero open critical defects; Final Defense (G4) verification sign-off. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+% REFERENCES
+% ==============================================================================
+\section{References}
+\begingroup
+\renewcommand{\section}[2]{}%
+\begin{thebibliography}{5}
+
+\bibitem{nustsop}
+Faculty of Computing, SEECS, NUST, ``FYDP SOP: Policy, SOP, Evaluation and Workflow (Version 1.5),'' National University of Sciences and Technology, Islamabad, Sep.~2026.
+
+\bibitem{iso29148}
+ISO/IEC/IEEE, ``Systems and software engineering: Life cycle processes: Requirements engineering,'' Standard ISO/IEC/IEEE 29148:2018, 2018.
+
+\bibitem{iso14971}
+ISO, ``Medical devices: Application of risk management to medical devices,'' Standard ISO 14971:2019, 2019.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

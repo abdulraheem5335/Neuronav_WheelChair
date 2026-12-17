@@ -1,0 +1,1305 @@
+% ==============================================================================
+% Software Requirements Specification (SRS)
+% Project: NeuroNav - EEG and RGB-D Vision Guided Wheelchair
+% Template: NUST SEECS Annex-B (IEEE 830 / ISO/IEC/IEEE 29148 aligned)
+% Compile with: pdflatex (2 passes for TOC, references, and page counts)
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% --- Packages -----------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=14pt]{geometry}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage[hidelinks,bookmarksnumbered=true,bookmarksopen=true]{hyperref}
+
+% --- Editable Project Metadata (Update before final submission) ---------------
+\newcommand{\DocTitle}{NeuroNav: An EEG and RGB-D Vision Guided Assistive Wheelchair}
+\newcommand{\DocVersion}{1.0}
+\newcommand{\DocDate}{17 December 2026}
+\newcommand{\DegreeProgram}{BS Computer Science / Software Engineering / Data Science}
+\newcommand{\TeamMemberOne}{Abdul Raheem (CMS ID: [Insert CMS ID])}
+\newcommand{\TeamMemberTwo}{[Team Member 2 Name] (CMS ID: [Insert CMS ID])}
+\newcommand{\TeamMemberThree}{[Team Member 3 Name] (CMS ID: [Insert CMS ID])}
+\newcommand{\AdvisorName}{[Advisor Name and Designation], SEECS, NUST}
+\newcommand{\CoAdvisorName}{[Co-Advisor Name and Designation, or None]}
+
+% --- Typography & Color Palette -----------------------------------------------
+\definecolor{NustNavy}{HTML}{0E345A}
+\definecolor{NustSlate}{HTML}{2A567C}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+\definecolor{TintBg}{HTML}{F4F7FA}
+\definecolor{InkDark}{HTML}{1E293B}
+\definecolor{MutedText}{HTML}{475569}
+
+\color{InkDark}
+\setstretch{1.15}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{10pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.24}
+
+% --- Section Heading Format & Spacing -----------------------------------------
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\titleformat{\section}
+  {\Large\bfseries\color{NustNavy}}
+  {\thesection}{0.75em}{}
+  [\vspace{3pt}{\color{RuleGray}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{18pt plus 4pt minus 2pt}{8pt plus 2pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{NustSlate}}
+  {\thesubsection}{0.65em}{}
+\titlespacing*{\subsection}{0pt}{14pt plus 3pt minus 2pt}{5pt plus 1pt}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{InkDark}}
+  {\thesubsubsection}{0.6em}{}
+\titlespacing*{\subsubsection}{0pt}{10pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% --- Headers & Footers --------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedText}\textsc{NeuroNav} \textbar{} Software Requirements Specification}
+\fancyhead[R]{\small\color{MutedText}Version \DocVersion}
+\fancyfoot[L]{\small\color{MutedText}NUST SEECS, Department of Computing}
+\fancyfoot[R]{\small\color{MutedText}Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \footrulewidth\hfill}}
+
+% --- Lists & Captions ---------------------------------------------------------
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt,parsep=1pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt,parsep=1pt}
+\captionsetup{font=small,labelfont={bf,color=NustNavy},skip=6pt}
+
+% --- Helper Column Types for Crisp Tables -------------------------------------
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% --- Document Start -----------------------------------------------------------
+\begin{document}
+
+% ==============================================================================
+% COVER PAGE (NUST SEECS Annex-B Format)
+% ==============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+\vspace*{6mm}
+% Optional NUST crest: place nust_logo.png in the same folder on Overleaf to show it.
+\IfFileExists{nust_logo.png}{%
+  \includegraphics[width=30mm]{nust_logo.png}\par\vspace{6mm}%
+}{%
+  \vspace{8mm}%
+}
+
+{\large\bfseries\color{NustNavy} National University of Sciences and Technology (NUST)\par}
+\vspace{2mm}
+{\normalsize\color{NustSlate} School of Electrical Engineering and Computer Science (SEECS)\par}
+\vspace{1mm}
+{\normalsize\color{NustSlate} Department of Computing\par}
+
+\vspace{16mm}
+{\color{RuleGray}\rule{\textwidth}{1.2pt}}\par
+\vspace{10mm}
+
+{\large\scshape\color{MutedText} Final Year Design Project\par}
+\vspace{6mm}
+{\Huge\bfseries\color{NustNavy} Software Requirements Specification\par}
+\vspace{6mm}
+{\large\color{MutedText} for\par}
+\vspace{5mm}
+{\LARGE\bfseries\color{InkDark} \DocTitle\par}
+\vspace{8mm}
+{\large\bfseries\color{NustSlate} Version \DocVersion\par}
+
+\vspace{10mm}
+{\color{RuleGray}\rule{\textwidth}{1.2pt}}\par
+
+\vfill
+
+\begin{tabular}{@{}L{40mm}L{112mm}@{}}
+\toprule
+\textbf{Team Members} & \TeamMemberOne \\
+                      & \TeamMemberTwo \\
+                      & \TeamMemberThree \\
+\midrule
+\textbf{Advisor}      & \AdvisorName \\
+\textbf{Co-Advisor}   & \CoAdvisorName \\
+\textbf{Program}      & \DegreeProgram \\
+\textbf{Date Prepared}& \DocDate \\
+\bottomrule
+\end{tabular}
+
+\vspace{10mm}
+\end{titlepage}
+
+% ==============================================================================
+% FRONT MATTER (Roman Page Numbers)
+% ==============================================================================
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\listoffigures
+\listoftables
+\vspace{10mm}
+
+\section*{Revision History}
+\addcontentsline{toc}{section}{Revision History}
+
+\begin{longtable}{@{}L{15mm}L{25mm}L{32mm}L{78mm}@{}}
+\toprule
+\textbf{Version} & \textbf{Date} & \textbf{Author} & \textbf{Reason for Changes} \\
+\midrule
+\endhead
+0.1 & 16 Dec 2026 & Project Team & Initial draft compiled from the project abstract and the first 3-class continuous wheelchair prototype (\texttt{neuronav/}). \\
+\midrule
+1.0 & 17 Dec 2026 & Project Team & Restructured to the NUST SEECS Annex-B template for FYDP Mid Defense (G2). Updated requirements to cover the 4-command prompted 6-model ensemble (\texttt{arm\_models/}), the depth and SegFormer path finder (\texttt{path\_finder.py}), the Next.js live console (\texttt{web/}), verified latency and benchmark metrics, ISO 14971 hazard mapping, and the formal Change Log since Proposal Defense. \\
+\bottomrule
+\end{longtable}
+
+\clearpage
+\pagenumbering{arabic}
+
+% ==============================================================================
+% 1. INTRODUCTION
+% ==============================================================================
+\section{Introduction}
+
+\subsection{Purpose}
+This Software Requirements Specification (SRS) defines the functional, interface, performance, safety, privacy, and operational requirements for \textbf{NeuroNav}, version \DocVersion. NeuroNav is an assistive wheelchair navigation software system that combines motor imagery electroencephalography (EEG) with RGB-D corridor perception inside a closed-loop ROS~2 and Gazebo simulation environment.
+
+This specification serves as the authoritative baseline for the Mid Defense (Gate G2) evaluation and all subsequent FYDP-II development. The System Design Specification (SDS) maps every architecture component directly to requirement identifiers defined here, and the Test Plan verifies each requirement against its stated acceptance condition.
+
+\subsection{Document Conventions}
+This document conforms to the NUST SEECS Annex-B FYP SRS template and follows the requirements engineering practices of ISO/IEC/IEEE 29148 \cite{iso29148}. Every normative requirement statement uses the modal verb ``shall'' and carries a unique, persistent identifier that is never reused even if a requirement is later deprecated:
+\begin{itemize}
+  \item \textbf{FR-01 to FR-48}: Functional requirements organized by system feature in Section~4.
+  \item \textbf{NFR-01 to NFR-26}: Nonfunctional requirements covering performance, safety, security, privacy, ethics, and quality attributes in Section~5.
+  \item \textbf{BR-01 to BR-06}: Business rules and operational invariants in Section~5.5.
+  \item \textbf{UC-01 to UC-08}: Use cases summarized in Section~2.2 and referenced in Section~4.
+  \item \textbf{CL-01 to CL-07}: Post-Proposal-Defense scope and design change records in Section~6.3.
+  \item \textbf{TBD-01 to TBD-07}: Open items tracked to closure in Appendix~B.
+\end{itemize}
+
+Each functional requirement inherits the feature-level priority rating (High, Medium, Low) and carries its own explicit MoSCoW priority and current verification status as defined in Table~\ref{tab:labels}.
+
+\begin{table}[H]
+\centering
+\caption{Priority, implementation status, and verification status conventions.}
+\label{tab:labels}
+\begin{tabular}{@{}L{28mm}L{124mm}@{}}
+\toprule
+\textbf{Label} & \textbf{Definition} \\
+\midrule
+\textbf{Must} & Mandatory for the final deliverable; the system is incomplete without it. \\
+\textbf{Should} & High-value capability; the core use case still functions if deferred. \\
+\textbf{Built} & Implemented in the repository and runnable; formal test sign-off tracked in Test Plan. \\
+\textbf{Partial} & Core mechanism implemented, with specific remaining gaps documented below the table. \\
+\textbf{Planned} & Specified for FYDP-II completion; not yet implemented in the Mid Defense MVS. \\
+\textbf{Met / Not Met} & Nonfunctional metric measured experimentally and compared against its target. \\
+\textbf{Open} & Nonfunctional metric not yet measured across the full target sample size. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Intended Audience and Reading Suggestions}
+This SRS is written for four groups of readers. Table~\ref{tab:audience} recommends a reading order tailored to each role.
+
+\begin{table}[H]
+\centering
+\caption{Intended audience and recommended reading sequence.}
+\label{tab:audience}
+\begin{tabular}{@{}L{34mm}L{118mm}@{}}
+\toprule
+\textbf{Reader Role} & \textbf{Recommended Sections and Focus} \\
+\midrule
+Evaluation Committee (KG Panel) & Read Section~1.4 (scope and literature positioning), Section~2 (system context and constraints), Section~4 (functional requirements), Section~5 (measured NFRs), and Section~6.3 (Change Log since Proposal Defense). \\
+Advisor and Co-Advisor & Review Section~2.3 (stakeholder sources), Section~5.2 and Section~5.3 (safety, ethics, privacy), Section~6.3 (scope changes), and Appendix~B (TBD items needing approval). \\
+Development Team & Use Section~3 (ROS~2 topics, hardware models, REST APIs), Section~4 (acceptance conditions), and Section~6.1 (system parameters) as implementation specifications. \\
+QA and Verification Lead & Use Section~4 acceptance conditions, Section~5 quantitative targets, and Appendix~C (Requirements Traceability Summary) to build and execute the Test Plan. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Product Scope}
+
+\subsubsection{Problem Background and Motivation}
+Individuals with severe motor impairments, such as high-level spinal cord injury or advanced neuromuscular disease, often cannot operate conventional joystick-controlled powered wheelchairs. Non-invasive brain-computer interfaces (BCIs) based on motor imagery EEG allow a user to issue steering intentions by imagining movements of the left hand, right hand, feet, or tongue without physical muscle activity. Clinical studies have shown that individuals with severe tetraplegia can learn to control a brain-actuated wheelchair after structured training \cite{tonin2022}.
+
+However, scalp motor imagery EEG suffers from low signal-to-noise ratio, strong non-stationarity across days, and high inter-subject variability. In our own evaluation of the 9-subject BCI Competition IV~2a benchmark \cite{tangermann2012} using a single continuous 3-class EEGNet decoder, cross-session left-versus-right accuracy averaged 75\%, with three subjects performing near or below 60\% and one subject (A02) performing at chance. Passing raw single-window classifications directly to wheelchair actuators therefore causes frequent wrong turns and collisions.
+
+\subsubsection{Positioning Against State-of-the-Art Literature}
+Prior shared-control BCI wheelchair systems address noisy decoding in two primary ways, each leaving a clear operational gap:
+\begin{itemize}
+  \item \textbf{Single-shot context filtering}: Vanacker et al.~\cite{vanacker2007} fuse a single decoded EEG output at a junction with a spatial context map. Travel remains fast, but a single misclassified window commits the chair to a wrong branch.
+  \item \textbf{Stop-and-decide interaction}: Perrin et al.~\cite{perrin2010} and Heskebeck and Tufvesson~\cite{heskebeck2024} stop the chair at each junction and accumulate Bayesian evidence or screen-based P300 responses until confident. Accuracy improves, but every junction forces a full stop and long waiting intervals.
+  \item \textbf{Vision limited to obstacle avoidance}: Kocejko et al.~\cite{kocejko2024} combine motor imagery with camera-based obstacle detection, but do not use vision to extract traversable corridor geometry and constrain the candidate command space.
+  \item \textbf{Modern EEG decoders without closed-loop control}: Deep architectures such as ShallowConvNet~\cite{schirrmeister2017}, EEGNet~\cite{lawhern2018}, EEG-TCNet~\cite{ingolfsson2020}, ATCNet~\cite{altaheri2023}, and TCFormer~\cite{altaheri2025}, as well as Euclidean alignment~\cite{he2020} and online test-time adaptation~\cite{wimpff2024}, improve offline classification accuracy, yet are rarely verified inside closed-loop physical simulations with noisy sensors and safety interlocks.
+\end{itemize}
+
+\subsubsection{Proposed Solution and Measurable Objectives}
+NeuroNav combines calibrated multi-model motor imagery decoding with RGB-D geometric corridor perception and explicit safety interlocks. At the Mid Defense (MVS) stage, the system operates in two complementary modes inside one unified workspace:
+\begin{enumerate}
+  \item \textbf{Primary Mode (Four-Command Prompted Six-Model Ensemble)}: The chair prompts the user while parked or approximately 4~m before a junction, records a time-locked 4.5~s EEG window matching training alignment, averages calibrated votes from six diverse decoders (CSP+LDA, EEGNet, ShallowConvNet, EEG-TCNet, ATCNet, and TCFormer) plus a rest detector, and combines them with RGB-D path visibility in a \texttt{CommandGate}. Commands (\texttt{GO}, \texttt{GO STRAIGHT}, \texttt{TURN LEFT}, \texttt{TURN RIGHT}, \texttt{STOP}) are issued only when posterior confidence reaches 70\% and the camera confirms a physical path. Otherwise the chair decelerates smoothly and waits 0.6~m before the junction without guessing.
+  \item \textbf{Baseline Comparison Mode (Three-Class Continuous MVP)}: Preserves the original 3-class EEGNet and Bayesian change-point fusion (\texttt{neuronav/}) to enable controlled head-to-head benchmarking against Vanacker, Stop-and-Decide, and Direct Motor Imagery on 9-subject (BCI IV~2a) and 105-subject (PhysioNet EEGMMIDB \cite{schalk2004,goldberger2000}) datasets.
+\end{enumerate}
+
+The core measurable objectives of NeuroNav are:
+\begin{itemize}
+  \item Achieve at least 95\% correct command issuance and under 1\% wrong command issuance on held-out Day~2 trials across all 9 BCI IV~2a subjects using the prompted 6-model ensemble (currently measured offline: 96.4\% right, 0.3\% wrong).
+  \item Detect true side corridor openings at 2.5 to 5~m before junctions with at least 90\% recall and near-zero false positives on closed doors using noisy depth plus SegFormer floor verification (currently measured on 144 held-out frames: 109 of 112 recalled, 0 of 64 false positives).
+  \item Maintain zero collisions and minimum obstacle clearance of at least 0.20~m across closed-loop Gazebo hospital drives, with automatic halting on LiDAR proximity or sensor/EEG signal loss.
+  \item Provide a local clinical web console with real-time telemetry, per-model vote transparency, auditable command logs, and finished-run playback.
+\end{itemize}
+
+\subsubsection{In-Scope and Out-of-Scope Boundaries}
+Table~\ref{tab:scope} establishes the explicit project boundary.
+
+\begin{table}[H]
+\centering
+\caption{In-scope and out-of-scope boundaries for NeuroNav.}
+\label{tab:scope}
+\begin{tabular}{@{}L{74mm}L{78mm}@{}}
+\toprule
+\textbf{In Scope} & \textbf{Out of Scope} \\
+\midrule
+Decoding 4 motor imagery classes (left hand, right hand, feet, tongue) plus rest from public real EEG recordings (BCI IV~2a) and 3 classes on PhysioNet EEGMMIDB. & Carrying a human passenger on a physical powered wheelchair or controlling physical motor hardware. \\
+RGB-D corridor perception combining stereo-noisy depth wall-gap detection with SegFormer-B0 floor and obstacle segmentation. & Clinical trials, patient deployment, or formal medical device certification (e.g., FDA, CE, ISO~7176 physical testing). \\
+Prompted multi-model command gating, legacy continuous Bayesian change-point fusion, confidence-paced speed control, and LiDAR/signal-loss safety interlocks. & Global semantic route planning to named hospital wards or simultaneous localization and mapping (SLAM) on unknown floorplans. \\
+Closed-loop ROS~2 Lyrical and Gazebo Sim~10 hospital corridor simulation with procedural routes, closed doors, doorless corridors, and static obstacles. & Outdoor navigation, uneven terrain, ramps, curbs, stairs, elevators, glass doors, and dynamic crowd avoidance. \\
+Local Next.js clinical dashboard, auditable command log, reproducible offline benchmarks, and automated unit/system verification. & Cloud-hosted multi-tenant SaaS infrastructure or internet-exposed telemetry endpoints. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{References}
+All standards, datasets, models, and peer-reviewed studies referenced throughout this specification are listed in Section~\ref{sec:references} in IEEE citation format (\cite{iso29148} through \cite{nustsop}).
+
+% ==============================================================================
+% 2. OVERALL DESCRIPTION
+% ==============================================================================
+\section{Overall Description}
+
+\subsection{Product Perspective}
+NeuroNav is a self-contained research and engineering prototype developed for the NUST SEECS Final Year Design Project. It unifies two engineering threads produced during FYDP-I:
+\begin{enumerate}
+  \item An initial 3-class continuous wheelchair MVP (\texttt{neuronav/}, \texttt{scripts/}, \texttt{app.py}) implementing causal EEGNet decoding, SegFormer-B0 door-based vision, Bayesian change-point fusion, and 2D/video benchmarks. This package is retained intact as an immutable baseline.
+  \item Six 4-class motor imagery models originally trained and paper-replicated for an EEG robotic arm (\texttt{arm\_training/}, \texttt{arm\_models/}). Following the December 2026 architectural consolidation (see Section~6.3, CL-01), physical arm hardware was retired and its trained models were integrated into a prompted 4-command wheelchair architecture inside ROS~2 and Gazebo (\texttt{gazebo/}), paired with a new depth-plus-SegFormer path finder (\texttt{path\_finder.py}) and a Next.js clinical web console (\texttt{web/}).
+\end{enumerate}
+
+Figure~\ref{fig:context} depicts the overall system context, showing the decoupled asynchronous loops between EEG decoding, RGB-D perception, prompted command gating, high-rate motion/safety control, and the local web console.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=9mm and 10mm,
+  box/.style={rectangle,rounded corners=3pt,draw=NustNavy,thick,fill=TintBg,
+              text width=32mm,minimum height=11mm,align=center,font=\small},
+  safety/.style={rectangle,rounded corners=3pt,draw=red!65!black,thick,fill=red!6,
+                 text width=36mm,minimum height=11mm,align=center,font=\small},
+  ext/.style={rectangle,rounded corners=2pt,draw=NustSlate,dashed,fill=white,
+              text width=30mm,minimum height=10mm,align=center,font=\small},
+  arr/.style={-{Stealth[length=2.4mm]},thick,draw=NustNavy},
+  darr/.style={-{Stealth[length=2.4mm]},thick,dashed,draw=NustSlate}
+]
+  % Left external sources
+  \node[ext] (eegsrc) {Real EEG Recordings\\(BCI IV 2a Day 2)};
+  \node[ext,below=11mm of eegsrc] (cam) {Gazebo RGB-D Camera\\(480x270, 5 Hz)};
+  \node[ext,below=11mm of cam] (lidar) {Gazebo 270 deg LiDAR\\\& Pose (10 Hz)};
+
+  % Processing middle column
+  \node[box,right=11mm of eegsrc] (dec) {\textbf{6-Model Ensemble}\\(\texttt{arm\_eeg\_node})\\Calibrated 5-class votes};
+  \node[box,right=11mm of cam] (vis) {\textbf{Vision \& Path Finder}\\(\texttt{vision\_node})\\SegFormer + Depth Gaps};
+  \node[box,right=11mm of dec,yshift=-11mm] (gate) {\textbf{CommandGate}\\(\texttt{arm\_controller})\\70\% Threshold Fusion};
+
+  % Control and safety
+  \node[safety,below=12mm of gate] (ctrl) {\textbf{Motion \& Safety Loop}\\Pure Pursuit (20 Hz)\\LiDAR \& Signal-Loss Stop};
+
+  % Outputs
+  \node[ext,right=10mm of ctrl] (gz) {Gazebo Wheelchair\\DiffDrive Actuators};
+  \node[ext,right=10mm of gate] (web) {Next.js Live Console\\(\texttt{127.0.0.1:3100})\\Votes, Map, Cmd Log};
+
+  % Connections
+  \draw[arr] (eegsrc) -- (dec);
+  \draw[arr] (dec) -- node[above,font=\scriptsize,sloped]{4.5 s prompt} (gate);
+  \draw[arr] (cam) -- (vis);
+  \draw[arr] (vis) -- node[below,font=\scriptsize,sloped]{L/S/R + obs} (gate);
+  \draw[arr] (gate) -- node[right,font=\scriptsize]{cmd / $v_{\text{lim}}$} (ctrl);
+  \draw[arr] (lidar) -- (ctrl);
+  \draw[arr] (ctrl) -- node[above,font=\scriptsize]{\texttt{cmd\_vel}} (gz);
+  \draw[darr] (gate) -- node[above,font=\scriptsize]{live JSON} (web);
+  \draw[darr] (vis.north east) to[bend left=18] (web.west);
+\end{tikzpicture}%
+}
+\caption{NeuroNav system context and subsystem data flow.}
+\label{fig:context}
+\end{figure}
+
+\subsection{Product Functions}
+At a high level, NeuroNav performs seven coordinated functions:
+\begin{enumerate}
+  \item \textbf{EEG Ingestion and Daily Calibration}: Loads multi-channel motor imagery recordings, standardizes channels using Day~1 statistics (or 8 to 30~Hz band-pass filtering for CSP+LDA), and fits per-model temperature calibration and a logistic-regression rest layer on Day~2 run~1 without touching evaluation runs.
+  \item \textbf{Prompted Ensemble Decoding}: Upon receiving a prompt trigger, extracts a 4.5~s EEG window, evaluates all six models in parallel on CPU, and outputs calibrated five-class probabilities (\texttt{left}, \texttt{right}, \texttt{rest}, \texttt{feet}, \texttt{tongue}) alongside individual model votes.
+  \item \textbf{RGB-D Path and Obstacle Perception}: Applies stereo-realistic noise to depth frames, estimates corridor heading and side-wall planes, identifies wall gaps at least 0.90~m wide confirmed by SegFormer-B0 floor pixels, and computes a forward obstacle score.
+  \item \textbf{Multimodal Command Gating}: Accumulates prompt evidence with a 10\% forgetting factor, combines it with parked or junction camera priors, and issues a command only when posterior probability reaches 70\% and the target direction is confirmed open.
+  \item \textbf{Confidence-Paced Motion and Safety Supervision}: Tracks corridor centerlines via pure pursuit at 20~Hz, slows proportionally to uncertainty and obstacle proximity, waits 0.6~m before undecided junctions, halts immediately on LiDAR proximity or missing EEG/laser/pose heartbeats, and recovers from wrong turns in simulation.
+  \item \textbf{Closed-Loop Simulation and Logging}: Procedurally generates 2.4~m hospital corridor worlds with mixed closed doors and doorless branches, spawns the mid-wheel-drive wheelchair, and persists complete per-run JSON logs and live dashboard snapshots.
+  \item \textbf{Interactive Visualization and Benchmarking}: Renders live telemetry, per-model votes, floorplan tracking, and issued/withheld command logs in a local Next.js application, alongside offline 9-subject and 105-subject method benchmarks.
+\end{enumerate}
+
+Figure~\ref{fig:usecases} illustrates the actor relationships across the eight system use cases, summarized in Table~\ref{tab:usecases}.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  actor/.style={rectangle,rounded corners=2pt,draw=NustSlate,thick,fill=white,
+                text width=24mm,minimum height=8mm,align=center,font=\small\bfseries},
+  uc/.style={ellipse,draw=NustNavy,thick,fill=TintBg,
+             text width=27mm,minimum height=8.5mm,align=center,font=\scriptsize},
+  line/.style={draw=NustSlate,thick}
+]
+  % System boundary
+  \draw[rounded corners=6pt,draw=RuleGray,thick,fill=TintBg!35] (-3.2,-5.6) rectangle (3.6,1.1);
+  \node[font=\small\bfseries\color{NustNavy}] at (0.2,0.75) {NeuroNav System Boundary};
+
+  % Use cases inside boundary
+  \node[uc] (uc1) at (-1.3,-0.3) {UC-01: Start \& Turn at Junction};
+  \node[uc] (uc2) at (1.8,-0.3) {UC-02: Continue Straight / Stop};
+  \node[uc] (uc3) at (-1.3,-1.7) {UC-03: Obstacle Safety Stop};
+  \node[uc] (uc4) at (1.8,-1.7) {UC-04: Emergency \& Signal Stop};
+  \node[uc] (uc5) at (-1.3,-3.2) {UC-05: Train \& Calibrate User};
+  \node[uc] (uc6) at (1.8,-3.2) {UC-06: Run Gazebo Simulation};
+  \node[uc] (uc7) at (-1.3,-4.6) {UC-07: Run Offline Benchmark};
+  \node[uc] (uc8) at (1.8,-4.6) {UC-08: Inspect Live Console};
+
+  % Left actors
+  \node[actor] (user) at (-5.6,-0.6) {Wheelchair User};
+  \node[actor] (carer) at (-5.6,-2.2) {Attendant / Carer};
+  \node[actor] (oper) at (-5.6,-4.0) {Operator (Team)};
+
+  % Right actor
+  \node[actor] (eval) at (6.0,-3.9) {Evaluator / Advisor};
+
+  % Links
+  \draw[line] (user.east) -- (uc1.west);
+  \draw[line] (user.east) -- (uc2.west);
+  \draw[line] (user.east) -- (uc3.west);
+  \draw[line] (user.east) -- (uc4.west);
+  \draw[line] (carer.east) -- (uc4.west);
+  \draw[line] (oper.east) -- (uc5.west);
+  \draw[line] (oper.east) -- (uc6.west);
+  \draw[line] (oper.east) -- (uc7.west);
+  \draw[line] (oper.east) -- (uc8.west);
+  \draw[line] (eval.west) -- (uc6.east);
+  \draw[line] (eval.west) -- (uc8.east);
+\end{tikzpicture}%
+}
+\caption{NeuroNav use case overview and primary actors.}
+\label{fig:usecases}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Summary of NeuroNav use cases.}
+\label{tab:usecases}
+\begin{tabular}{@{}L{15mm}L{34mm}L{27mm}L{74mm}@{}}
+\toprule
+\textbf{ID} & \textbf{Use Case} & \textbf{Primary Actor} & \textbf{Core Behavioral Summary} \\
+\midrule
+UC-01 & Start and Turn at Junction & Wheelchair User & User imagines feet to start from parked state, then left or right hand when prompted near a junction; chair turns once 70\% sure and path is open. \\
+UC-02 & Continue Straight or Stop & Wheelchair User & User imagines feet for \texttt{GO STRAIGHT} or tongue for \texttt{STOP}; imagining nothing leaves the chair parked or waiting safely before the junction. \\
+UC-03 & Obstacle Safety Stop & System (Auto) & Camera and 270~deg LiDAR slow the chair near obstacles and halt forward motion inside the dynamic stopping margin. \\
+UC-04 & Emergency and Signal Stop & Carer / System & Missing EEG, laser, or pose feeds halt the chair automatically; planned physical/UI emergency stop holds zero speed until operator release. \\
+UC-05 & Train and Calibrate User & Operator & Trains 5 deep decoders on Day~1 (Kaggle GPU), fits CSP+LDA, and calibrates temperatures and rest detector on Day~2 run~1. \\
+UC-06 & Run Gazebo Simulation & Operator, Evaluator & Launches a full hospital route with chosen subject, model, vision rule, and door difficulty; records run JSON and live telemetry. \\
+UC-07 & Run Offline Benchmark & Operator & Evaluates prompted 4-command accuracy across thresholds and compares 3-class fusion baselines on 9 and 105 subjects. \\
+UC-08 & Inspect Live Console & Operator, Evaluator & Monitors live camera overlay, EEG waveform, 6-model votes, floorplan, and command log at \texttt{127.0.0.1:3100/live}, or replays past runs. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{User Classes and Characteristics}
+NeuroNav serves five stakeholder classes summarized in Table~\ref{tab:users}. To ensure requirements traceability, Table~\ref{tab:sources} records the four provenance sources referenced throughout Section~4.
+
+\begin{table}[H]
+\centering
+\caption{User classes, characteristics, and primary goals.}
+\label{tab:users}
+\begin{tabular}{@{}L{30mm}L{16mm}L{54mm}L{50mm}@{}}
+\toprule
+\textbf{User Class} & \textbf{Priority} & \textbf{Primary Need} & \textbf{Assumed Background} \\
+\midrule
+Wheelchair User (Target Beneficiary) & Primary & Navigate indoor corridors safely using motor imagery without joystick input and without watching a screen. & Can perform cued motor imagery; zero technical or computing background assumed. \\
+Attendant or Carer & Primary & Observe chair status clearly and halt the chair immediately in any unsafe situation. & Basic operational training; non-technical user. \\
+System Operator (Project Team) & Primary & Calibrate subjects, launch simulations, run benchmarks, and inspect logs and diagnostics. & Proficient in Linux, Python, ROS~2, and command-line workflows. \\
+Evaluator / Advisor & Secondary & Verify technical maturity, review honest separation of real versus simulated modules, and inspect metrics. & Computing faculty and domain reviewers. \\
+Rehabilitation Specialist & Consulted & Assess clinical usability, waiting-time tolerance, and patient suitability constraints. & Clinical rehabilitation expertise; not a direct software operator. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Provenance sources of software requirements.}
+\label{tab:sources}
+\begin{tabular}{@{}L{14mm}L{114mm}L{20mm}@{}}
+\toprule
+\textbf{Code} & \textbf{Requirement Source} & \textbf{Status} \\
+\midrule
+S1 & Approved FYDP Proposal and Abstract: cross-session EEG decoding, confidence-gated command withholding, and closed-loop simulation. & Active \\
+S2 & Structured interviews with a wheelchair user, carer, and rehabilitation specialist (interview protocol prepared in Appendix~D). & Planned (FYDP-II) \\
+S3 & Published BCI wheelchair literature \cite{vanacker2007,perrin2010,heskebeck2024,altaheri2025} and NUST SEECS Mid/Final Defense Evaluation Rubrics \cite{nustsop}. & Active \\
+S4 & Empirical analysis of the working MVS: timing profiles, path-finder failure diagnostics, and code-level safety audits. & Active \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Operating Environment}
+\begin{itemize}
+  \item \textbf{Simulation Host}: Ubuntu 26.04 Linux (native or WSL2) running ROS~2 Lyrical and Gazebo Sim~10 (Jetty) with \texttt{ros-lyrical-desktop} and \texttt{ros-lyrical-ros-gz}.
+  \item \textbf{Reference Hardware}: Laptop with Intel Core i7-8665U processor, 14~GB usable RAM, and no dedicated GPU. All real-time decoding, vision, and control nodes must operate within CPU-only constraints.
+  \item \textbf{Python Runtime}: Isolated virtual environment (\texttt{mvp/.venv}) running Python~3 with PyTorch (CPU), Hugging Face \texttt{transformers} (offline cache), OpenCV (\texttt{opencv-python-headless}), SciPy, NumPy, scikit-learn, \texttt{einops}, MNE, and \texttt{braindecode}~2.1.0.
+  \item \textbf{Web Console}: Node.js~20.9 or newer executing a Next.js~16 / React~19 / Motion web application bound exclusively to \texttt{127.0.0.1:3100}. The legacy Streamlit dashboard (\texttt{app.py}) remains runnable on Windows~11 or Linux.
+  \item \textbf{Offline Training Environment}: Kaggle GPU notebooks for deep-model training (EEGNet, ShallowConvNet, EEG-TCNet, ATCNet, TCFormer); classical CSP+LDA fits locally on CPU in under two seconds.
+\end{itemize}
+
+\subsection{Design and Implementation Constraints}
+\begin{enumerate}
+  \item \textbf{Strict Temporal Causality}: Signal filtering and decoding used during navigation shall operate strictly on past and present samples; look-ahead filtering is prohibited in online operation.
+  \item \textbf{Prompted Window Alignment Constraint}: Deep models trained on BCI Competition IV~2a require fixed trial alignment around the cue. Empirical evaluation showed TCFormer accuracy drops from 84.8\% to 47\% when the window ends 0.5~s early. Consequently, the 4-command mode must prompt the user rather than run unprompted continuous classification.
+  \item \textbf{CPU-Only Real-Time Execution}: All live simulation nodes (Gazebo physics, RGB-D rendering, SegFormer-B0, six EEG decoders, controller, and web server) must execute concurrently on the reference laptop without requiring a discrete GPU.
+  \item \textbf{Safety Independence}: Physical obstacle braking (LiDAR) and heartbeat loss stops operate in the 20~Hz drive layer downstream of all BCI logic; no EEG prediction may override a safety halt.
+  \item \textbf{Headset Montage Incompatibility}: The team's available Emotiv EPOC~X headset uses 14 non-motor-strip channels that do not overlap with the 22 standard 10-20 channels of BCI Competition IV~2a. Existing trained weights cannot accept EPOC~X signals directly without retraining or using a motor-cortex headset (C3, Cz, C4 minimum).
+  \item \textbf{Immutable Baseline Package}: The teammate's initial MVP package (\texttt{neuronav/}, \texttt{scripts/}, \texttt{app.py}) is imported read-only and must not be modified, preserving exact reproducibility of baseline benchmark numbers.
+  \item \textbf{Model Licensing Constraint}: Pretrained SegFormer-B0 ADE20K weights (\texttt{nvidia/segformer-b0-finetuned-ade-512-512}) carry a non-commercial research licence. Any future commercial deployment requires retraining or substituting a permissively licensed segmentation backbone.
+\end{enumerate}
+
+\subsection{User Documentation}
+The software deliverable includes the following living documentation artifacts maintained alongside the source code:
+\begin{itemize}
+  \item \texttt{README.md}: Environment setup, quick-start commands, pipeline sequence, and dataset/model licences.
+  \item \texttt{PROGRESS.md}: Complete engineering record of measured results, architectural decisions, honest limitations, and open tasks.
+  \item \texttt{EVALUATOR\_GUIDE.md}: Structured walkthrough for defense evaluators detailing real versus simulated modules and ablation evidence.
+  \item \texttt{gazebo/README.md}, \texttt{web/README.md}, and \texttt{arm\_training/README.md}: Module-level build, launch, and training guides.
+  \item Formal FYDP Documentation Suite: This SRS (\texttt{v1.0}), System Design Specification (SDS), and Test Plan.
+\end{itemize}
+
+\subsection{Assumptions and Dependencies}
+\begin{itemize}
+  \item \textbf{Simulated User Timing}: Recorded Day~2 EEG trials stand in for a live human user. In prompted mode, the simulated user responds to each prompt with a randomly drawn unused trial of the route's required movement (plus one planned \texttt{STOP} at junction~1 to exercise stopping and restarting). In legacy continuous mode, imagery begins 0.75~s after the junction enters the 8~m perception range.
+  \item \textbf{Localization Assumption}: Chair pose $(x, y, \psi)$ is supplied directly by Gazebo's \texttt{OdometryPublisher}, representing the output of a known-map localizer (such as AMCL or 2D LiDAR SLAM) on a physical chair.
+  \item \textbf{Indoor Environment Assumption}: Corridors are flat, indoor, uniformly lit, and 2.4~m wide with opaque walls and doors. Reflective glass doors and dynamic pedestrians are outside current scope.
+  \item \textbf{External Dependencies}: Availability of BCI Competition IV~2a (\texttt{BNCI 001-2014}), PhysioNet EEGMMIDB, Pexels corridor clips, cached SegFormer-B0 weights in \texttt{data/models/}, and ROS~2 Lyrical / Gazebo Sim~10 binary packages.
+\end{itemize}
+
+% ==============================================================================
+% 3. EXTERNAL INTERFACE REQUIREMENTS
+% ==============================================================================
+\section{External Interface Requirements}
+
+\subsection{User Interfaces}
+NeuroNav provides three distinct user interfaces, designed with a strict separation between the wheelchair user and technical operators:
+
+\begin{enumerate}
+  \item \textbf{Wheelchair User Cueing Interface (Screen-Free Principle)}: The wheelchair user shall never be required to look at a monitor to steer. Prompts are designed to map cleanly to an auditory or tactile cue in hardware; in the simulation dashboard, the current prompt state and progress bar are mirrored visually for observers.
+  \item \textbf{Primary Clinical Web Console (\texttt{web/}, Next.js at \texttt{http://127.0.0.1:3100})}: Uses a high-contrast light clinical aesthetic with minimal clutter and dual visual encoding (text labels alongside color indicators for color-blind accessibility). It comprises four pages:
+  \begin{itemize}
+    \item \texttt{/} (Home): High-level system overview with interactive replay of a recorded closed-loop run.
+    \item \texttt{/technology}: Visual explanation of prompted decoding, the six models, depth-plus-SegFormer perception, an interactive ``Try a Junction'' simulator, and explicit real-versus-simulated disclosure.
+    \item \texttt{/results}: Interactive charts for certainty-threshold trade-offs, cross-method comparisons, per-subject variability (showing both strong subject A03 and weak subject A02), and adaptation gains.
+    \item \texttt{/live}: Real-time telemetry console displaying chair state, speed, distance to junction, live SegFormer/path-finder camera overlay, scrolling C3/Cz/C4 EEG waveforms during prompts, per-model vote bars, live floorplan trajectory, and a filterable \textbf{Command Log} table (time, issued/withheld badge, command, certainty, intended movement, model agreement, plain-language reason, and distance). When no simulation is running, \texttt{/live} automatically offers interactive playback of all archived runs in \texttt{outputs/gazebo/}.
+  \end{itemize}
+  \item \textbf{Operator Diagnostics and Legacy Dashboard}: Operators may inspect raw ROS~2 image streams via \texttt{rqt\_image\_view} (\texttt{/wheelchair/eeg\_view}, \texttt{/wheelchair/vision/overlay}), monitor JSON command events via \texttt{ros2 topic echo /wheelchair/command\_log}, or launch the legacy 7-tab Streamlit dashboard (\texttt{app.py}) for the original MVP walkthrough.
+\end{enumerate}
+
+\subsection{Hardware Interfaces}
+
+\subsubsection{Simulated Wheelchair Kinematics and Sensor Suite (Implemented)}
+The Gazebo SDF model (\texttt{gazebo/.../model.py}) specifies a mid-wheel-drive indoor powered wheelchair capable of zero-radius rotation on the spot:
+\begin{itemize}
+  \item \textbf{Chassis and Kinematics}: Footprint 1.00~m long by 0.66~m wide; total loaded mass 110~kg; two central differential drive wheels (radius 0.17~m, track width 0.56~m) plus four low-friction front and rear ball casters.
+  \item \textbf{2D Safety LiDAR}: Mounted at $x = 0.58$~m ahead of \texttt{base\_link} and 0.30~m above floor; 270~deg horizontal field of view ($-2.356$ to $+2.356$~rad, 271 rays); range 0.12 to 12.0~m at 0.01~m resolution; 10~Hz update rate.
+  \item \textbf{RGB-D Camera}: Mounted at seated eye height ($x = 0.10$~m, $z = 1.20$~m, downward pitch 0.12~rad); 480$\times$270 pixel resolution; 1.40~rad horizontal FOV; 5~Hz publish rate; stereo depth noise model $\sigma(d) = 0.005\,d^2$ applied in software (2\% standard deviation at 4~m) and clipped beyond 8.0~m.
+\end{itemize}
+
+\subsubsection{Target Physical Hardware Interface (FYDP-II / Future Migration)}
+Transitioning from simulation to a physical chair requires no change to the ROS~2 decision topics provided the hardware exposes:
+\begin{itemize}
+  \item A motor-cortex EEG cap supplying at least C3, Cz, and C4 channels at 250~Hz (e.g., 16-channel OpenBCI Cyton+Daisy or clinical gel/dry 22-channel cap) streamed via Lab Streaming Layer (LSL) or ROS~2.
+  \item A calibrated RGB-D camera (e.g., Intel RealSense D435i) and a 2D safety LiDAR publishing standard \texttt{sensor\_msgs/Image} and \texttt{sensor\_msgs/LaserScan}.
+  \item A ROS~2 compatible differential motor controller accepting \texttt{geometry\_msgs/Twist} and an independent hardware emergency-stop relay wired directly into motor power, outside software control.
+\end{itemize}
+
+\subsection{Software Interfaces}
+
+\subsubsection{ROS 2 Topic Contract}
+Inter-node communication inside Gazebo uses standard ROS~2 topics. Table~\ref{tab:topics} defines the complete interface contract across both the primary 4-command prompted mode and the baseline 3-class continuous mode. Any breaking change to a topic name or schema requires an entry in the Change Log.
+
+\begin{longtable}{@{}L{43mm}L{28mm}L{62mm}L{17mm}@{}}
+\caption{ROS~2 topic interface specification.}
+\label{tab:topics} \\
+\toprule
+\textbf{Topic} & \textbf{Message Type} & \textbf{Payload and Purpose} & \textbf{Rate} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Topic} & \textbf{Message Type} & \textbf{Payload and Purpose} & \textbf{Rate} \\
+\midrule
+\endhead
+\texttt{/wheelchair/prompt} & \texttt{std\_msgs/String} & JSON \texttt{\{"id": n\}} triggering a 4.5~s EEG recording window (prompted mode). & On demand \\
+\texttt{/wheelchair/arm\_votes} & \texttt{std\_msgs/String} & JSON containing prompt \texttt{id}, 5-class \texttt{p5}, per-model 4-class \texttt{votes}, trial \texttt{source}, and inference \texttt{ms}. & Per prompt \\
+\texttt{/wheelchair/eeg\_signal} & \texttt{std\_msgs/Float32} & Heartbeat and prompt recording progress fraction $[0, 1]$ ($0$ when idle). & 4~Hz \\
+\texttt{/wheelchair/eeg\_probs} & \texttt{Float32MultiArray} & Legacy MVP 3-class probabilities \texttt{[left, right, rest]} (\texttt{model:=mvp}). & 4~Hz \\
+\texttt{/wheelchair/user\_intent} & \texttt{std\_msgs/String} & Simulated user target: \texttt{left}, \texttt{right}, \texttt{feet}, \texttt{tongue}, or \texttt{rest}. & On change \\
+\texttt{/wheelchair/camera/image} & \texttt{sensor\_msgs/Image} & 480$\times$270 RGB camera frame from Gazebo. & 5~Hz \\
+\texttt{/wheelchair/camera/depth\_image} & \texttt{sensor\_msgs/Image} & 480$\times$270 float32 depth map in metres from Gazebo. & 5~Hz \\
+\texttt{/wheelchair/vision} & \texttt{std\_msgs/String} & JSON \texttt{\{"p": [L,S,R], "obstacle", "gaps", "t", "ms"\}}. & $\approx$2~Hz \\
+\texttt{/wheelchair/vision/overlay} & \texttt{sensor\_msgs/Image} & Annotated BGR overlay (floor, detected gaps, obstacle box). & $\approx$2~Hz \\
+\texttt{/wheelchair/eeg\_view} & \texttt{sensor\_msgs/Image} & Rendered EEG traces and per-model vote chart (760$\times$400 BGR). & 4~Hz \\
+\texttt{/wheelchair/scan} & \texttt{sensor\_msgs/LaserScan} & 270~deg laser scan (271 rays, 0.12 to 12.0~m). & 10~Hz \\
+\texttt{/wheelchair/pose} & \texttt{nav\_msgs/Odometry} & Wheelchair pose $(x, y, \psi)$ in world coordinates. & Sim rate \\
+\texttt{/wheelchair/cmd\_vel} & \texttt{geometry\_msgs/Twist} & Commanded linear speed $v_x$ and angular rate $\omega_z$. & 20~Hz \\
+\texttt{/wheelchair/status} & \texttt{std\_msgs/String} & JSON state, junction index, distance, speed, vision, signal loss. & 4~Hz \\
+\texttt{/wheelchair/command\_log} & \texttt{std\_msgs/String} & Auditable JSON line per prompt outcome (issued/withheld) or event. & On event \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Persistent Data and Live File IPC}
+Because the Next.js server runs outside the ROS~2 graph, simulation nodes write atomic snapshots to \texttt{outputs/gazebo/live/} via \texttt{live\_files.py} (\texttt{status.json}, \texttt{eeg.json}, \texttt{route.json}, \texttt{commands.jsonl}, \texttt{camera.jpg}, and \texttt{eeg.jpg}). Completed runs are archived as self-contained JSON files in \texttt{outputs/gazebo/} storing metadata, per-junction outcomes, command logs, and a 4~Hz trajectory trace. Trained model weights reside in \texttt{outputs/arm\_models/<Model>/<Subject>.pt} (4-command ensemble) and \texttt{outputs/decoders/<Subject>/} (legacy MVP), while offline evaluation tables reside in \texttt{outputs/arm\_models/evaluation.json}, \texttt{outputs/path\_finder/scores.json}, and \texttt{outputs/benchmark/*.csv}.
+
+\subsection{Communications Interfaces}
+\begin{itemize}
+  \item \textbf{Gazebo and ROS~2 Bridge}: Gazebo Transport is pinned to loopback (\texttt{GZ\_IP=127.0.0.1}) to prevent multicast leakage on campus networks. Two \texttt{ros\_gz\_bridge} parameter bridges (\texttt{bridge.yaml} and \texttt{bridge\_camera.yaml}) translate Gazebo protobuf messages to ROS~2 DDS topics.
+  \item \textbf{Local Web API}: The Next.js backend binds exclusively to \texttt{127.0.0.1:3100} and serves four read/compute JSON/binary HTTP endpoints without authentication since external network interfaces are not bound:
+  \begin{itemize}
+    \item \texttt{GET /api/live}: Polled every 300~ms (2000~ms when tab hidden); considers a simulation live if \texttt{status.json} wall-clock timestamp is within 5~s.
+    \item \texttt{GET /api/live/image?name=camera|eeg}: Serves live annotated JPEG frames (polled every 350 to 400~ms).
+    \item \texttt{GET /api/runs} and \texttt{GET /api/runs?id=<run>}: Lists and retrieves archived Gazebo run JSONs for replay.
+    \item \texttt{POST /api/junction}: Invokes \texttt{web/scripts/junction.py} via the project Python environment to execute the interactive ``Try a Junction'' experiment.
+  \end{itemize}
+\end{itemize}
+
+% ==============================================================================
+% 4. SYSTEM FEATURES (NUST SEECS Annex-B Organization)
+% ==============================================================================
+\section{System Features}
+
+Functional requirements are organized into seven cohesive system features following NUST SEECS Annex-B. Each feature specifies its description, priority profile (Benefit, Penalty, Cost, Risk rated 1 to 9), primary stimulus/response sequences, and itemized functional requirements with verifiable acceptance conditions.
+
+% --- 4.1 ----------------------------------------------------------------------
+\subsection{EEG Acquisition, Preprocessing, and Session Calibration}
+
+\subsubsection{Description and Priority}
+Ingests multi-channel motor imagery EEG recordings from standard public benchmarks (and prepares a uniform window interface for future headset streams), applies causal signal preparation without data leakage, and performs daily session calibration so downstream classifiers output reliable probabilities across days.
+\textbf{Priority}: High (Benefit: 9, Penalty: 9, Cost: 5, Risk: 6).
+
+\subsubsection{Stimulus/Response Sequences}
+\begin{enumerate}
+  \item \textbf{Stimulus}: Operator selects a subject (e.g., \texttt{A03}) and starts a simulation or training run (UC-05, UC-06).
+  \item \textbf{Response}: System loads Day~1 (\texttt{T}) and Day~2 (\texttt{E}) recordings, computes Day~1 per-channel/per-time normalization parameters, fits CSP+LDA on Day~1 (8 to 30~Hz), and calibrates temperatures plus the logistic-regression rest detector exclusively on Day~2 run~1.
+  \item \textbf{Stimulus}: A channel becomes flat, disconnected, or saturated during online use (planned FR-07).
+  \item \textbf{Response}: System raises an operator warning and inhibits EEG-driven turn commitment until signal quality recovers.
+\end{enumerate}
+
+\subsubsection{Functional Requirements}
+
+\begin{longtable}{@{}L{12mm}L{51mm}L{44mm}L{11mm}L{14mm}L{12mm}@{}}
+\caption{Functional requirements for EEG acquisition, preprocessing, and calibration.}
+\label{tab:fr_eeg} \\
+\toprule
+\textbf{ID} & \textbf{Requirement (The system shall...)} & \textbf{Acceptance Condition} & \textbf{Prio.} & \textbf{Status} & \textbf{Src} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Requirement (The system shall...)} & \textbf{Acceptance Condition} & \textbf{Prio.} & \textbf{Status} & \textbf{Src} \\
+\midrule
+\endhead
+FR-01 & Load 4-class motor imagery trials (left hand, right hand, feet, tongue) and inter-trial rest pauses from BCI Competition IV~2a (22 channels, 250~Hz, two days) and 3-class runs from PhysioNet EEGMMIDB (21 selected channels). & Subject A01 loads 22 channels with 288 training trials (Day~1) and 288 evaluation trials (Day~2); event counts match dataset documentation. & Must & Built & S1 \\
+FR-02 & Standardize raw 4.5~s EEG windows (1125 samples at 250~Hz) for deep models using Day~1 statistics only, and apply causal 4th-order Butterworth 8 to 30~Hz band-pass filtering for CSP+LDA (or causal 4 to 38~Hz filtering at 128~Hz for the legacy MVP). & Modifying any future sample beyond index $t$ leaves filtered outputs at $\le t$ unchanged; Day~2 statistics never enter Day~1 normalization. & Must & Built & S1, S4 \\
+FR-03 & Cut continuous EEG into 2.0~s windows stepped every 0.25~s in legacy continuous mode, and extract cue-aligned 4.5~s windows (cue $-0.5$~s to $+4.0$~s, or 4.0~s from cue for TCFormer) in prompted mode. & A 10~s continuous recording yields 33 windows of 256 samples; a prompted trial yields shape $(22, 1125)$ at 250~Hz. & Must & Built & S4 \\
+FR-04 & Calibrate per-model softmax temperatures and a logistic-regression rest detector exclusively on Day~2 run~1 (48 imagery trials and 48 pre-cue pauses), keeping runs~2 to 6 strictly held out for testing and driving. & Code inspection confirms \texttt{TEST\_RUNS = range(1, 6)} is disjoint from calibration run index~0; post-calibration NLL on run~1 decreases. & Must & Built & S1, S3 \\
+FR-05 & Support unsupervised cross-session Euclidean alignment (EA) and online test-time adaptation (TTA) using past unlabelled EEG only to mitigate cross-day covariate shift. & EA sets mean session covariance to identity (verified by unit test); online TTA raises mean 9-subject junction accuracy over non-adapted TCFormer. & Should & Partial & S1, S4 \\
+FR-06 & Expose a uniform window-ingestion interface so a live EEG headset stream can replace recorded playback without altering downstream decoding or gating modules. & A 10-minute live stream executes with no inter-window gap exceeding 0.5~s. & Should & Planned & S1 \\
+FR-07 & Detect flat, disconnected, NaN/sentinel, or saturated EEG channels, alert the operator, and withhold EEG-driven turn commands until recovery. & Zeroing channel C3 for 1~s raises an operator alert and blocks turn commitment; sentinel-hold preprocessing unit tests pass. & Must & Partial & S4 \\
+\bottomrule
+\end{longtable}
+
+\textit{Gap notes}: For FR-05, EA is implemented and unit-tested in \texttt{arm\_training/arm\_pipeline/preprocessing/alignment.py} and online TTA is verified offline in \texttt{outputs/decoder\_comparison/}, but live TTA is not yet wired into the Gazebo ROS~2 nodes. For FR-07, NaN/sentinel replacement is built and unit-tested in \texttt{arm\_training/}, whereas online live channel-flatness alerting inside \texttt{arm\_eeg\_node.py} is planned for FYDP-II.
+
+% --- 4.2 ----------------------------------------------------------------------
+\subsection{Six-Model Ensemble and Single-Model Intent Decoding}
+
+\subsubsection{Description and Priority}
+Transforms each prompted 4.5~s EEG window into calibrated probabilities over four wheelchair movements plus rest using a six-model ensemble (CSP+LDA, EEGNet, ShallowConvNet, EEG-TCNet, ATCNet, and TCFormer), while also supporting single-model selection and the legacy 3-class EEGNet baseline.
+\textbf{Priority}: High (Benefit: 9, Penalty: 9, Cost: 7, Risk: 7).
+
+\subsubsection{Stimulus/Response Sequences}
+\begin{enumerate}
+  \item \textbf{Stimulus}: Controller publishes \texttt{/wheelchair/prompt} with prompt ID $n$.
+  \item \textbf{Response}: \texttt{arm\_eeg\_node} draws an unused real Day~2 trial matching \texttt{/wheelchair/user\_intent} (cycling all trials once before repeating), streams progress on \texttt{/wheelchair/eeg\_signal} at 4~Hz for 4.5~s, runs all selected decoders on the completed window, and publishes \texttt{/wheelchair/arm\_votes} with combined 5-class probabilities, per-model 4-class votes, and inference latency.
+\end{enumerate}
+
+\subsubsection{Functional Requirements}
+
+\begin{longtable}{@{}L{12mm}L{51mm}L{44mm}L{11mm}L{14mm}L{12mm}@{}}
+\caption{Functional requirements for intent decoding.}
+\label{tab:fr_dec} \\
+\toprule
+\textbf{ID} & \textbf{Requirement (The system shall...)} & \textbf{Acceptance Condition} & \textbf{Prio.} & \textbf{Status} & \textbf{Src} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Requirement (The system shall...)} & \textbf{Acceptance Condition} & \textbf{Prio.} & \textbf{Status} & \textbf{Src} \\
+\midrule
+\endhead
+FR-08 & Execute six distinct motor imagery decoders (CSP+LDA, EEGNet, ShallowConvNet, EEG-TCNet, ATCNet, and TCFormer) on each prompted 4.5~s window and average their temperature-calibrated 4-class probability vectors. & Each model outputs 4 probabilities in $[0, 1]$ summing to $1 \pm 0.001$; ensemble combines all six votes per prompt. & Must & Built & S1, S4 \\
+FR-09 & Estimate rest probability $r \in [0, 1]$ from per-model response strength (log-sum-exp magnitude and top-1 minus top-2 logit margin) and scale imagery probabilities by $(1 - r)$ to form a 5-class vector (\texttt{left, right, rest, feet, tongue}). & Output vector \texttt{p5} has length 5, all entries in $[0, 1]$, summing to $1 \pm 0.001$; mean rest AUC across 9 subjects exceeds 0.75. & Must & Built & S1, S4 \\
+FR-10 & Enforce strict cross-session (train Day~1, test Day~2) and cross-subject (train $N-1$ folds, test held-out subjects) splits with zero shared trials or test-set tuning. & Audit of training notebooks and scripts confirms Day~2 evaluation runs~2 to 6 are never read during weight optimization. & Must & Built & S3 \\
+FR-11 & Persist trained PyTorch weights, calibration values, and normalization metadata per subject and reload them for live inference without retraining. & Reloaded model weights produce identical outputs on a fixed window within $10^{-4}$ absolute error. & Must & Built & S3 \\
+FR-12 & Support runtime selection of \texttt{all} (six-model ensemble), any single arm model (\texttt{CSP+LDA} through \texttt{TCFormer}), or \texttt{mvp} (legacy 3-class EEGNet) via a single launch parameter without altering controller interfaces. & Launching with \texttt{model:=all}, \texttt{model:=TCFormer}, and \texttt{model:=mvp} all complete routes and log the active model name. & Must & Built & S4 \\
+FR-13 & Warn the operator during subject preparation when a user's single-prompt accuracy falls below a reliability threshold (e.g., 60\% 2-way or 70\% 4-way) to prevent unsafe over-reliance. & Preparing a weak subject displays a clear suitability warning in the preparation output. & Should & Planned & S3, S4 \\
+\bottomrule
+\end{longtable}
+
+% --- 4.3 ----------------------------------------------------------------------
+\subsection{RGB-D Corridor Perception and Depth-Confirmed Path Finding}
+
+\subsubsection{Description and Priority}
+Analyzes live RGB-D camera frames from the wheelchair to determine which corridor branches (Left, Straight, Right) are physically traversable and whether an obstacle occupies the forward lane. Replaces the original MVP's door-only heuristic with physical depth-based wall-gap detection confirmed by SegFormer-B0 floor segmentation.
+\textbf{Priority}: High (Benefit: 9, Penalty: 8, Cost: 6, Risk: 6).
+
+\subsubsection{Stimulus/Response Sequences}
+\begin{enumerate}
+  \item \textbf{Stimulus}: Synchronized RGB (\texttt{/wheelchair/camera/image}) and depth (\texttt{/wheelchair/camera/depth\_image}) frames arrive at 5~Hz.
+  \item \textbf{Response}: \texttt{vision\_node} runs SegFormer-B0 on the newest complete pair, injects realistic stereo depth noise, projects depth pixels to 3D chair coordinates, estimates corridor heading and left/right wall planes, locates wall gaps at least 0.90~m wide with SegFormer floor pixels inside them, computes straight clearance and obstacle score, and publishes \texttt{/wheelchair/vision} plus the annotated overlay.
+\end{enumerate}
+
+\subsubsection{Functional Requirements}
+
+\begin{longtable}{@{}L{12mm}L{51mm}L{44mm}L{11mm}L{14mm}L{12mm}@{}}
+\caption{Functional requirements for RGB-D corridor perception and path finding.}
+\label{tab:fr_vis} \\
+\toprule
+\textbf{ID} & \textbf{Requirement (The system shall...)} & \textbf{Acceptance Condition} & \textbf{Prio.} & \textbf{Status} & \textbf{Src} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Requirement (The system shall...)} & \textbf{Acceptance Condition} & \textbf{Prio.} & \textbf{Status} & \textbf{Src} \\
+\midrule
+\endhead
+FR-14 & Segment every processed RGB frame using pretrained SegFormer-B0 \cite{xie2021} (ADE20K weights loaded from local cache) to label floor, doors, structural walls, and non-structural obstacles. & Overlay image is generated offline without internet access (\texttt{HF\_HUB\_OFFLINE=1}) on Gazebo frames and Pexels clips. & Must & Built & S4 \\
+FR-15 & Detect left and right traversable paths (\texttt{paths:=depth}) by projecting stereo-noisy depth images (up to 8.0~m) into 3D, estimating corridor walls, finding wall gaps at least 0.90~m wide extending $> 0.25$~m behind the wall plane, and verifying SegFormer floor presence inside each gap. & On 144 held-out mixed-door frames, side-path recall at 2.5 to 5.0~m exceeds 90\% (measured: 109/112) and false positives on closed doors remain below 5\% (measured: 0/64). & Must & Built & S4 \\
+FR-16 & Compute a straight-ahead path confidence based on unobstructed depth distance along the central corridor lane past detected side openings, and publish \texttt{[p\_L, p\_S, p\_R]} in $[0.02, 0.98]$. & Every published \texttt{/wheelchair/vision} JSON contains three bounded floats for Left, Straight, and Right. & Must & Built & S4 \\
+FR-17 & Compute a forward obstacle score in $[0, 1]$ from non-structural SegFormer pixels within the lower drivable floor lane and draw a bounding box on the overlay when the score exceeds 0.05. & Score stays $< 0.20$ in an empty corridor and $> 0.50$ with a trolley or person 1.5~m ahead in lane. & Must & Built & S4 \\
+FR-18 & Smooth frame-to-frame path confidences with an exponential moving average ($0.7\text{ old} + 0.3\text{ new}$) and retain peak left/right branch visibility observed during the current junction approach so side openings leaving the camera FOV at close range are not lost. & A single noisy frame shifts smoothed confidence by at most 0.30; side branch confidence persists when the chair stops 0.6~m before the junction. & Must & Built & S4 \\
+FR-19 & Retain the legacy door-based path rule (\texttt{paths:=doors}) and scripted benchmark vision (\texttt{vision:=script}) as selectable launch options for controlled ablation studies. & Launching with \texttt{paths:=doors} and \texttt{vision:=script} executes cleanly and records \texttt{paths\_rule} in the run JSON. & Should & Built & S3, S4 \\
+FR-20 & Monitor camera processing liveness; if no vision update arrives for 3.0~s during an approach, warn the operator and prevent unconfirmed turn commitment before the junction. & Terminating \texttt{vision\_node} during an approach raises a warning and halts the chair before the junction. & Must & Planned & S4 \\
+\bottomrule
+\end{longtable}
+
+% --- 4.4 ----------------------------------------------------------------------
+\subsection{Prompted Command Gate and Multimodal Decision Fusion}
+
+\subsubsection{Description and Priority}
+Combines sequential EEG probabilities with current chair state (parked versus junction approach) and camera path confidences to decide whether to issue or withhold a wheelchair command. Never guesses when uncertain, and logs every decision with a human-readable rationale. Figure~\ref{fig:statemachine} shows the operational state machine governed by these rules.
+\textbf{Priority}: High (Benefit: 9, Penalty: 9, Cost: 6, Risk: 8).
+
+\subsubsection{Stimulus/Response Sequences}
+\begin{enumerate}
+  \item \textbf{Stimulus}: Chair initializes in the \texttt{PARKED} state.
+  \item \textbf{Response}: Controller prompts the user every 5.0~s (4.5~s window plus 0.5~s pause). Only \texttt{feet} reaching $\ge 70\%$ posterior issues \texttt{GO}; all other classes or rest leave the chair stationary and are logged as \texttt{WITHHELD}.
+  \item \textbf{Stimulus}: Driving chair comes within perception range (8.0~m) of an upcoming junction.
+  \item \textbf{Response}: Controller prompts the user repeatedly, accumulating evidence via \texttt{CommandGate} (with 10\% forgetting per prompt) and combining with camera priors. Once a valid command (\texttt{TURN LEFT}, \texttt{TURN RIGHT}, \texttt{GO STRAIGHT}, or \texttt{STOP}) reaches $\ge 70\%$ posterior and (for movement commands) camera path confidence $\ge 30\%$, the command is issued and logged. If undecided at 0.6~m before the junction, the chair halts and keeps prompting without guessing.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=10mm and 12mm,
+  st/.style={rectangle,rounded corners=5pt,draw=NustNavy,thick,fill=TintBg,
+             text width=30mm,minimum height=11mm,align=center,font=\scriptsize\bfseries},
+  safe/.style={rectangle,rounded corners=5pt,draw=red!70!black,thick,fill=red!7,
+               text width=44mm,minimum height=10mm,align=center,font=\scriptsize\bfseries},
+  arr/.style={-{Stealth[length=2.2mm]},thick,draw=NustNavy},
+  sarr/.style={-{Stealth[length=2.2mm]},thick,dashed,draw=red!70!black}
+]
+  \node[st] (park) {PARKED\\(Prompting for GO)};
+  \node[st,right=14mm of park] (drive) {CORRIDOR DRIVING\\($v = v_{\text{cruise}}$)};
+  \node[st,right=14mm of drive] (ask) {JUNCTION AHEAD\\(Prompting, Paced $v$)};
+  \node[st,below=13mm of ask] (wait) {WAITING AT 0.6 m\\($v = 0$, Never Guesses)};
+  \node[st,below=13mm of drive] (turn) {EXECUTING CMD\\(Straight / Turn on Spot)};
+  \node[st,below=13mm of park] (rec) {DEAD-END RECOVERY\\(Sim Only: Return)};
+
+  \node[safe,below=11mm of turn] (stop) {GLOBAL SAFETY OVERRIDE\\LiDAR Stop / Signal-Loss Stop / E-Stop};
+
+  \draw[arr] (park) -- node[above,font=\scriptsize]{\texttt{GO} ($\ge 70\%$)} (drive);
+  \draw[arr] (drive) -- node[above,font=\scriptsize]{$d \le 8.0$~m} (ask);
+  \draw[arr] (ask) -- node[right,font=\scriptsize]{undecided, $d \le 0.65$~m} (wait);
+  \draw[arr] (ask) -- node[above,font=\scriptsize,sloped]{L / R / S issued} (turn);
+  \draw[arr] (wait) -- node[below,font=\scriptsize]{L / R / S issued} (turn);
+  \draw[arr] (ask.north) to[bend right=24] node[above,font=\scriptsize]{\texttt{STOP} (tongue $\ge 70\%$)} (park.north);
+  \draw[arr] (turn) -- node[right,font=\scriptsize]{branch ok} (drive);
+  \draw[arr] (turn) -- node[above,font=\scriptsize]{wrong branch} (rec);
+  \draw[arr] (rec) to[bend right=15] node[below,font=\scriptsize]{re-plan target} (turn);
+
+  \draw[sarr] (stop.north) -- node[right,font=\scriptsize]{preempts any moving state} (turn.south);
+\end{tikzpicture}%
+}
+\caption{Operational state machine of the NeuroNav prompted wheelchair controller.}
+\label{fig:statemachine}
+\end{figure}
+
+\subsubsection{Functional Requirements}
+
+\begin{longtable}{@{}L{12mm}L{51mm}L{44mm}L{11mm}L{14mm}L{12mm}@{}}
+\caption{Functional requirements for command gating and multimodal decision fusion.}
+\label{tab:fr_gate} \\
+\toprule
+\textbf{ID} & \textbf{Requirement (The system shall...)} & \textbf{Acceptance Condition} & \textbf{Prio.} & \textbf{Status} & \textbf{Src} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Requirement (The system shall...)} & \textbf{Acceptance Condition} & \textbf{Prio.} & \textbf{Status} & \textbf{Src} \\
+\midrule
+\endhead
+FR-21 & Accumulate 5-class evidence across prompts within a decision using a 10\% forgetting factor per prompt, corrected for the rest detector's 50/50 training prior, and reset evidence upon issuing a command or entering a new junction. & Unit test verifies forgetting pulls old evidence toward uniform and posterior sums to $1 \pm 10^{-6}$ after $n$ prompts. & Must & Built & S1, S4 \\
+FR-22 & Compute context-dependent priors: when \texttt{parked}, favor \texttt{feet} (0.60) and \texttt{rest} (0.31) while suppressing turn/stop classes; when approaching a \texttt{junction}, weight \texttt{left}, \texttt{feet}, and \texttt{right} proportionally to camera path confidences (floored at 0.30 far away, 0.05 within 3.0~m) alongside \texttt{rest} (0.25) and \texttt{tongue} (0.10). & Unit test verifies parked prior suppresses \texttt{left}/\texttt{right}/\texttt{tongue} and near-junction prior suppresses absent camera paths. & Must & Built & S4 \\
+FR-23 & Issue a command only when the top posterior class is valid for the current state, is not \texttt{rest}, meets or exceeds the confidence threshold ($\theta = 0.70$), and for \texttt{TURN LEFT}, \texttt{TURN RIGHT}, or \texttt{GO STRAIGHT} has camera path confidence $\ge 0.30$. & With posterior $0.69$ or camera confidence $0.25$, \texttt{CommandGate.decide()} returns \texttt{issued=False} with a specific reason string. & Must & Built & S1, S4 \\
+FR-24 & Map issued classes to wheelchair actions: \texttt{feet} $\to$ \texttt{GO} (when parked) or \texttt{GO STRAIGHT} (at junction), \texttt{left} $\to$ \texttt{TURN LEFT}, \texttt{right} $\to$ \texttt{TURN RIGHT}, and \texttt{tongue} $\to$ \texttt{STOP} (returning to \texttt{PARKED} until \texttt{GO}). & Gazebo drive logs confirm parked \texttt{GO}, junction \texttt{STOP}, subsequent parked wait, second \texttt{GO}, and directional turns. & Must & Built & S1, S4 \\
+FR-25 & Re-evaluate accumulated prompt evidence at 4~Hz as camera visibility improves on approach, allowing a clearer camera view to settle a previously withheld valid command without waiting for an extra prompt. & When prior evidence already exceeds threshold and camera confidence crosses 0.30, command issues with reason prefix ``clearer camera view:''. & Should & Built & S4 \\
+FR-26 & Never guess a branch when undecided in prompted mode: hold stationary 0.6~m before the junction and continue prompting until a command passes FR-23. & At a junction with persistent \texttt{rest} inputs, chair remains halted at $d \approx 0.6$~m indefinitely without committing a random turn. & Must & Built & S1 \\
+FR-27 & Retain the legacy 3-class continuous Bayesian change-point fusion (\texttt{BranchFusion}) for \texttt{model:=mvp} (updating beliefs at 4~Hz, filtering branches with vision $< 0.15$, committing turns at $\theta \in \{0.90, 0.95\}$, and locking straight only within 1.5~m). & \texttt{verify\_live.py} passes all 8 live checks and \texttt{model:=mvp} completes Gazebo routes using unchanged \texttt{neuronav/fusion.py}. & Must & Built & S3, S4 \\
+\bottomrule
+\end{longtable}
+
+% --- 4.5 ----------------------------------------------------------------------
+\subsection{Confidence-Paced Motion Control and Safety Interlocks}
+
+\subsubsection{Description and Priority}
+Translates committed commands and decision uncertainty into smooth velocity profiles along corridor centerlines while enforcing hard, independent physical safety constraints (LiDAR proximity braking, signal-loss halts, and emergency stop).
+\textbf{Priority}: High (Benefit: 9, Penalty: 9, Cost: 6, Risk: 9).
+
+\subsubsection{Stimulus/Response Sequences}
+\begin{enumerate}
+  \item \textbf{Stimulus}: Chair approaches a junction while decision posterior is still below 70\%.
+  \item \textbf{Response}: Controller computes confidence-paced speed between 0.35 and 1.0~m/s, caps it by the kinematic braking curve $\sqrt{2 a_{\text{brake}} \max(d - d_{\text{safe}}, 0)}$, and stops at $d = 0.65$~m if still undecided.
+  \item \textbf{Stimulus}: 2D LiDAR detects an obstacle in front of the footprint closer than $0.25 + 0.4\,v$~m, OR EEG heartbeat is missing for $> 1.0$~s, OR LiDAR/pose is missing for $> 0.5$~s.
+  \item \textbf{Response}: 20~Hz drive loop overrides forward linear velocity to $0.0$~m/s immediately, logs the safety/signal event, and resumes only when clearance or signal integrity is restored.
+\end{enumerate}
+
+\subsubsection{Functional Requirements}
+
+\begin{longtable}{@{}L{12mm}L{51mm}L{44mm}L{11mm}L{14mm}L{12mm}@{}}
+\caption{Functional requirements for motion control and safety interlocks.}
+\label{tab:fr_mot} \\
+\toprule
+\textbf{ID} & \textbf{Requirement (The system shall...)} & \textbf{Acceptance Condition} & \textbf{Prio.} & \textbf{Status} & \textbf{Src} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Requirement (The system shall...)} & \textbf{Acceptance Condition} & \textbf{Prio.} & \textbf{Status} & \textbf{Src} \\
+\midrule
+\endhead
+FR-28 & Follow the corridor centerline using pure pursuit (lookahead 1.0~m) at 20~Hz and execute 90~deg junction turns by rotating on the spot once within 0.15~m of the junction center. & Chair tracks straight corridors within $\pm 0.20$~m lateral error and aligns within 0.12~rad before advancing into the exit branch. & Must & Built & S1, S4 \\
+FR-29 & Couple approach speed before commitment to decision confidence (0.35 to 1.0~m/s) while strictly obeying the kinematic braking envelope ($a_{\text{brake}} = 0.5$~m/s$^2$, $d_{\text{safe}} = 0.6$~m) so the chair can always stop before the junction. & Logged $v_{\text{lim}}$ never exceeds $\sqrt{2 \times 0.5 \times \max(d - 0.6, 0)}$ during undecided approaches. & Must & Built & S3, S4 \\
+FR-30 & Scale commanded linear velocity down by up to 60\% as the combined LiDAR and vision obstacle score rises from 0 to 1. & At obstacle score 1.0, commanded speed is reduced to 40\% of its clear-path value. & Must & Built & S4 \\
+FR-31 & Halt forward linear velocity immediately whenever the 270~deg LiDAR measures any non-chair point inside the forward corridor lane ($|y| < 0.45$~m) closer than $0.25 + 0.4\,v$~m ahead of the front footplate. & At 1.0~m/s, an obstacle at 0.60~m triggers $v_x = 0.0$~m/s and increments \texttt{safety\_stops}. & Must & Built & S4 \\
+FR-32 & Halt all motion immediately whenever the EEG heartbeat is silent for $> 1.0$~s or LiDAR/pose is silent for $> 0.5$~s, log the lost inputs, and resume automatically only when all streams recover. & Pausing \texttt{arm\_eeg\_node} during a drive stops the chair within $\approx 1.4$~m, logs ``signal lost'', and resumes on restart. & Must & Partial & S4 \\
+FR-33 & Check clearance around the full rotating footprint before and during on-the-spot turns and halt rotation if a side or rear obstacle intrudes within safety clearance. & Placing a static obstacle inside the turn sweep prevents rotation without contact. & Must & Planned & S4 \\
+FR-34 & Provide a software/UI emergency stop (and hardware relay specification) independent of EEG that zeroes velocity within 0.3~s and latches halted until explicitly released by an operator. & Activating E-stop stops the chair within 0.3~s and ignores all subsequent EEG commands until reset. & Must & Planned & S1, S4 \\
+FR-35 & Allow the user to request a \texttt{STOP} via tongue imagery (or dedicated stop trigger) while driving in straight corridors between junctions, not only during junction approaches. & Issuing a stop cue mid-corridor brings the chair to a controlled halt before the next junction. & Should & Planned & S4 \\
+FR-36 & In simulation, detect when a committed turn enters a dead-end branch (within 0.10~m of probe end or front clearance $< 0.35$~m), reverse back to the junction center, take the intended branch, and record the junction as \texttt{recovered=True} and \texttt{correct=False}. & Forced wrong branch in Gazebo returns to the junction, finishes the route, and marks the junction wrong in the run JSON. & Should & Built & S4 \\
+\bottomrule
+\end{longtable}
+
+\textit{Gap notes}: For FR-32, EEG signal-loss halting has been executed and verified in Gazebo; isolated kill tests for LiDAR and Odometry feeds are scheduled in the Test Plan. FR-33, FR-34, and FR-35 are prioritized for FYDP-II before any physical hardware integration.
+
+% --- 4.6 ----------------------------------------------------------------------
+\subsection{Closed-Loop Gazebo and ROS 2 Hospital Simulation}
+
+\subsubsection{Description and Priority}
+Generates deterministic indoor hospital corridor worlds from route seeds, spawns the instrumented wheelchair in Gazebo Sim~10, orchestrates all ROS~2 nodes through a single launch file, and records complete run telemetry for offline analysis and replay.
+\textbf{Priority}: High (Benefit: 8, Penalty: 8, Cost: 5, Risk: 4).
+
+\subsubsection{Stimulus/Response Sequences}
+\begin{enumerate}
+  \item \textbf{Stimulus}: Operator runs \texttt{ros2 launch neuronav\_wheelchair wheelchair.launch.py} with optional launch overrides (\texttt{subject}, \texttt{route}, \texttt{model}, \texttt{paths}, \texttt{doors}, \texttt{headless}).
+  \item \textbf{Response}: Launch file generates world, chair, and route files in \texttt{/tmp/neuronav\_ward}, starts Gazebo Sim, bridges topics, launches EEG, vision, controller, and (unless disabled) Next.js web server, and opens \texttt{http://127.0.0.1:3100/live}. On route completion, controller saves a timestamped JSON run log and shuts down automatically if \texttt{headless:=true}.
+\end{enumerate}
+
+\subsubsection{Functional Requirements}
+
+\begin{longtable}{@{}L{12mm}L{51mm}L{44mm}L{11mm}L{14mm}L{12mm}@{}}
+\caption{Functional requirements for closed-loop Gazebo simulation.}
+\label{tab:fr_sim} \\
+\toprule
+\textbf{ID} & \textbf{Requirement (The system shall...)} & \textbf{Acceptance Condition} & \textbf{Prio.} & \textbf{Status} & \textbf{Src} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Requirement (The system shall...)} & \textbf{Acceptance Condition} & \textbf{Prio.} & \textbf{Status} & \textbf{Src} \\
+\midrule
+\endhead
+FR-37 & Procedurally lay out a 6-junction benchmark route on a non-overlapping 2.4~m corridor grid with dead-end stubs, procedural textures, static obstacles (parked trolleys and standing staff), and selectable door complexity (\texttt{doors:=mixed} with closed room doors and doorless corridors, or \texttt{doors:=open}). & Running \texttt{generate(route=0)} twice yields identical SDF world and route JSON; invalid grid routes (e.g., 5 and 49) raise a clear \texttt{LayoutError}. & Must & Built & S1, S4 \\
+FR-38 & Launch the full simulation stack via one command supporting configurable \texttt{subject} (A01 to A09), \texttt{model}, \texttt{route}, \texttt{vision}, \texttt{paths}, \texttt{doors}, \texttt{obstacles}, \texttt{dashboard}, and \texttt{headless} arguments, validating invalid combinations before starting Gazebo. & Passing an invalid \texttt{model} or combining \texttt{method:=stop\_decide} without \texttt{model:=mvp} fails fast with an informative error message. & Must & Built & S4 \\
+FR-39 & Support unattended headless batch execution (\texttt{headless:=true}) that exits cleanly upon route completion so multi-subject evaluation campaigns (e.g., 27 drives across 9 subjects and 3 routes) can be automated. & Headless run terminates with exit code 0 after saving its JSON file and leaves no orphaned Gazebo server process. & Must & Built & S3, S4 \\
+FR-40 & Persist one self-contained JSON record per completed run in \texttt{outputs/gazebo/} containing subject, model, vision/path rule, route geometry, per-junction metrics, minimum clearance, safety/signal stops, full command log, and 4~Hz trajectory trace. & Every archived JSON in \texttt{outputs/gazebo/} parses cleanly and contains all required top-level and per-junction keys. & Must & Built & S3 \\
+FR-41 & Write real-time status, EEG waveform, route geometry, command log lines, and annotated camera/EEG JPEGs atomically to \texttt{outputs/gazebo/live/} without crashing the controller if no browser is connected. & Live files update continuously during a run with zero partial-read JSON corruption in \texttt{/api/live}. & Must & Built & S4 \\
+\bottomrule
+\end{longtable}
+
+% --- 4.7 ----------------------------------------------------------------------
+\subsection{Clinical Web Dashboard, Command Log, and Offline Benchmarking}
+
+\subsubsection{Description and Priority}
+Presents live simulation state, auditable command explanations, finished-run playback, interactive junction testing, and statistically rigorous multi-subject benchmarks to operators and evaluators.
+\textbf{Priority}: Medium-High (Benefit: 8, Penalty: 7, Cost: 5, Risk: 3).
+
+\subsubsection{Stimulus/Response Sequences}
+\begin{enumerate}
+  \item \textbf{Stimulus}: Evaluator opens \texttt{http://127.0.0.1:3100/live} during or after a Gazebo drive.
+  \item \textbf{Response}: If a run is active, the console streams live camera overlay, C3/Cz/C4 prompt traces, six-model vote bars, floorplan position, and live command log rows. If idle, the page loads a selector of archived runs with play/pause, speed control (1$\times$ to 8$\times$), and timeline scrubbing.
+\end{enumerate}
+
+\subsubsection{Functional Requirements}
+
+\begin{longtable}{@{}L{12mm}L{51mm}L{44mm}L{11mm}L{14mm}L{12mm}@{}}
+\caption{Functional requirements for the web console and offline benchmarking.}
+\label{tab:fr_web} \\
+\toprule
+\textbf{ID} & \textbf{Requirement (The system shall...)} & \textbf{Acceptance Condition} & \textbf{Prio.} & \textbf{Status} & \textbf{Src} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Requirement (The system shall...)} & \textbf{Acceptance Condition} & \textbf{Prio.} & \textbf{Status} & \textbf{Src} \\
+\midrule
+\endhead
+FR-42 & Render a local Next.js web application with four pages (\texttt{/}, \texttt{/technology}, \texttt{/results}, \texttt{/live}) displaying live simulation telemetry, six-model votes, camera path confidences, and archived run playback. & All four routes build with \texttt{npm run build} and render without console or hydration errors at \texttt{127.0.0.1:3100}. & Must & Built & S3, S4 \\
+FR-43 & Maintain an auditable Command Log displaying every prompt's timestamp, outcome (\texttt{ISSUED} or \texttt{WITHHELD}), command, posterior certainty, true user intention, model agreement ratio (e.g., 5/6), plain-language reason, and distance to junction, with an ``Issued only'' filter toggle. & Every prompt in \texttt{commands.jsonl} appears as a row in \texttt{/live} and highlights any mismatch between issued command and intended class. & Must & Built & S1, S3 \\
+FR-44 & Provide an interactive ``Try a Junction'' laboratory on \texttt{/technology} allowing an evaluator to select subject, available branches, target direction, and camera confidences and compare fusion methods live. & Submitting parameters invokes \texttt{/api/junction} and returns per-method outcome and speed curves. & Should & Built & S3 \\
+FR-45 & Disclose explicitly on screen (both on \texttt{/technology} and in documentation) which components are real (EEG recordings, decoders, SegFormer, depth path finder, fusion/gating) and which are simulated (Gazebo chair, hospital, cue timing, ground-truth localization). & Real-versus-simulated comparison table is visible without login on \texttt{/technology}. & Must & Built & S3 \\
+FR-46 & Execute reproducible offline benchmarks comparing: (a) all six 4-command models individually and as an ensemble across confidence thresholds 60\% to 95\% (\texttt{arm\_models/evaluate.py}), and (b) 3-class fusion methods against Vanacker, Stop-and-Decide, and Direct MI on BCI IV~2a (9 subjects) and PhysioNet EEGMMIDB (105 subjects) using leave-one-user-out hyperparameter selection. & Running evaluation scripts produces \texttt{outputs/arm\_models/evaluation.json} and \texttt{outputs/benchmark/*.csv} with fixed seeds and zero test-user parameter leakage. & Must & Built & S3 \\
+FR-47 & Execute a held-out path-finder benchmark (\texttt{path\_benchmark.py}) comparing \texttt{paths:=depth} against \texttt{paths:=doors} on unseen mixed-door routes and saving quantitative scores plus visual comparison grids. & Running \texttt{path\_benchmark.py} outputs \texttt{outputs/path\_finder/scores.json} and \texttt{new\_rule\_top\_old\_rule\_bottom.png}. & Must & Built & S3, S4 \\
+FR-48 & Report missing datasets, model weights, or Python environments with a clear human-readable message naming the missing path and recovery command rather than an unhandled stack trace. & Removing a required file produces an actionable error message in ROS~2 launch and web API responses. & Should & Partial & S4 \\
+\bottomrule
+\end{longtable}
+
+% ==============================================================================
+% 5. OTHER NONFUNCTIONAL REQUIREMENTS
+% ==============================================================================
+\section{Other Nonfunctional Requirements}
+
+Every nonfunctional requirement specifies a quantitative target or verifiable Boolean criterion alongside its latest measured status. Several targets (such as NFR-17, NFR-18, and NFR-20) serve as regression baselines protecting milestones already verified during FYDP-I.
+
+\subsection{Performance Requirements}
+
+\begin{longtable}{@{}L{14mm}L{55mm}L{53mm}L{11mm}L{14mm}@{}}
+\caption{Performance requirements and measured benchmarks.}
+\label{tab:nfr_perf} \\
+\toprule
+\textbf{ID} & \textbf{Target Requirement} & \textbf{Latest Measured Result} & \textbf{Prio.} & \textbf{Status} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Target Requirement} & \textbf{Latest Measured Result} & \textbf{Prio.} & \textbf{Status} \\
+\midrule
+\endhead
+NFR-01 & Six-model ensemble inference on a 4.5~s window shall complete in $\le 250$~ms at the 95th percentile on the reference CPU-only laptop during concurrent Gazebo and SegFormer execution. & Measured across 16 live prompts in run \texttt{20261217-011408}: mean 97.2~ms, median 91.0~ms, p95 168.0~ms, max 174~ms. & Must & Met \\
+NFR-02 & Legacy single-model EEGNet decoder plus Bayesian fusion step shall take $\le 50$~ms at the 95th percentile on the reference laptop. & Measured in \texttt{verify\_live.py}: 1.6~ms total (1.5~ms EEGNet, 0.1~ms fusion). & Must & Met \\
+NFR-03 & Combined SegFormer-B0 segmentation and depth path-finder processing shall complete in $\le 1000$~ms per frame ($\ge 1$~Hz) on the reference CPU laptop. & 325 vision frames processed in 158.15~s during live Gazebo run ($\approx 2.05$~Hz, $\approx 487$~ms/frame); standalone HD frame 607~ms. & Must & Met \\
+NFR-04 & End-to-end latency from completion of a prompted 4.5~s EEG window to updated velocity command \texttt{cmd\_vel} shall be $\le 500$~ms. & Ensemble (168~ms p95) + 4~Hz/20~Hz ROS~2 dispatch estimated $< 300$~ms; direct timestamped end-to-end profiling planned. & Must & Open \\
+NFR-05 & The motion and safety control loop (\texttt{drive}) shall run at 20~Hz with no inter-tick gap exceeding 100~ms over a full route. & Configured at 20~Hz timer period; worst-case jitter under full load not yet instrumented. & Must & Open \\
+\bottomrule
+\end{longtable}
+
+\subsection{Safety Requirements}
+
+\begin{longtable}{@{}L{14mm}L{55mm}L{53mm}L{11mm}L{14mm}@{}}
+\caption{Safety requirements and current verification status.}
+\label{tab:nfr_safe} \\
+\toprule
+\textbf{ID} & \textbf{Target Requirement} & \textbf{Latest Measured Result} & \textbf{Prio.} & \textbf{Status} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Target Requirement} & \textbf{Latest Measured Result} & \textbf{Prio.} & \textbf{Status} \\
+\midrule
+\endhead
+NFR-06 & Zero collisions with walls, doors, trolleys, or people, maintaining minimum footprint clearance $\ge 0.20$~m across at least 20 simulated routes. & Zero collisions across 10 archived runs (min LiDAR clearance 0.358~m; true-position audit across 5 drives: 0.27~m to standing person). Full 27-drive campaign pending. & Must & Open \\
+NFR-07 & Commanded forward linear speed shall never exceed 1.0~m/s in any operational phase. & Enforced by \texttt{v\_cruise = 1.0} in \texttt{config.py} and verified across inspected traces; automated log assertion to be added. & Must & Partial \\
+NFR-08 & Upon silence or crash of any critical sensor/decoder node (EEG $> 1.0$~s, LiDAR or pose $> 0.5$~s), forward velocity shall be commanded to 0.0~m/s within 1.0~s. & Verified once for EEG freeze (chair stopped within $\approx 1.4$~m from 1.0~m/s and resumed on recovery); LiDAR and pose kill tests pending. & Must & Partial \\
+NFR-09 & While parked, the chair shall never initiate movement without an explicit \texttt{GO} command (feet imagery $\ge 70\%$ posterior). & Verified offline (3.3\% false issuance on a single rest prompt with 6-model ensemble vs 14.6\% with TCFormer alone) and in Gazebo parked rest prompts. & Must & Met \\
+NFR-10 & All major operational hazards shall be documented with severity ratings and mapped to engineering controls in accordance with ISO~14971 principles \cite{iso14971}. & Hazard-to-control matrix established in Table~\ref{tab:hazards}. & Must & Met \\
+\bottomrule
+\end{longtable}
+
+\begin{table}[H]
+\centering
+\caption{Preliminary hazard and risk control matrix (ISO~14971 aligned).}
+\label{tab:hazards}
+\begin{tabular}{@{}L{34mm}L{40mm}L{16mm}L{60mm}@{}}
+\toprule
+\textbf{Hazard} & \textbf{Potential Cause} & \textbf{Severity} & \textbf{Linked Software Controls} \\
+\midrule
+Collision with wall, trolley, or standing person & Missed obstacle or unmonitored rear sweep during turn & High & FR-17, FR-30, FR-31, FR-33 (planned), NFR-06 \\
+Unintended movement from rest or wrong turn & Decoder misclassifies rest or noisy EEG as imagery & High & FR-08, FR-09, FR-15, FR-21 to FR-24, FR-26, NFR-09 \\
+Chair continues moving after software or sensor fault & Node crash, dropped DDS messages, or dead electrode & High & FR-07, FR-20, FR-32, NFR-08 \\
+User unable to halt chair on demand & Lack of mid-corridor stop or independent E-stop & High & FR-34 (planned), FR-35 (planned) \\
+Closed door mistaken for open corridor & Door-only semantic segmentation rule & Medium & FR-15 (resolved via depth-confirmed \texttt{path\_finder.py}) \\
+Evaluator or user over-trusts system capability & Cherry-picking best subject or hiding simulation limits & Medium & FR-13, FR-43, FR-45, NFR-14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Security, Privacy, and Ethical Requirements}
+
+\begin{longtable}{@{}L{14mm}L{55mm}L{53mm}L{11mm}L{14mm}@{}}
+\caption{Security, privacy, ethical, and licensing requirements.}
+\label{tab:nfr_sec} \\
+\toprule
+\textbf{ID} & \textbf{Target Requirement} & \textbf{Latest Measured Result} & \textbf{Prio.} & \textbf{Status} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Target Requirement} & \textbf{Latest Measured Result} & \textbf{Prio.} & \textbf{Status} \\
+\midrule
+\endhead
+NFR-11 & The web console and Gazebo transport shall bind exclusively to local loopback (\texttt{127.0.0.1}) by default so EEG telemetry and camera streams are not exposed on local networks. & Next.js server bound to \texttt{127.0.0.1:3100}; launch pins \texttt{GZ\_IP=127.0.0.1}. (Resolved previous Streamlit LAN-binding gap.) & Must & Met \\
+NFR-12 & Any future team-recorded EEG shall be pseudonymized under participant codes, stored on encrypted local storage, never uploaded to third-party servers without written consent, and deleted within 14 days upon withdrawal request. & Only anonymized public research datasets have been used to date; written data-handling SOP required before any volunteer session. & Must & Open \\
+NFR-13 & No human volunteer EEG recording shall occur prior to departmental ethics approval and signed informed consent. & Zero volunteer recordings conducted; policy enforced. & Must & Met \\
+NFR-14 & All evaluations shall report weak performers alongside strong performers (specifically including weakest subject A02 alongside best subject A03) and disclose simulation assumptions transparently. & Enforced across \texttt{PROGRESS.md}, \texttt{EVALUATOR\_GUIDE.md}, and \texttt{/results} web page. & Must & Met \\
+NFR-15 & All project deliverables shall comply with NUST SEECS academic integrity, plagiarism verification, and AI-usage disclosure policies \cite{nustsop}, and no API credentials or Kaggle tokens shall be committed to Git. & \texttt{.gitignore} excludes local artifacts and datasets; credential hygiene check ongoing (old Kaggle tokens slated for rotation). & Must & Partial \\
+NFR-16 & Licences for all external datasets, pretrained weights, and media assets shall be documented and respected. & Recorded in \texttt{README.md} and Section~6.2; SegFormer non-commercial restriction observed. & Must & Met \\
+\bottomrule
+\end{longtable}
+
+\subsection{Software Quality Attributes}
+
+\begin{longtable}{@{}L{14mm}L{55mm}L{53mm}L{11mm}L{14mm}@{}}
+\caption{Software quality attributes: accuracy, reliability, portability, and maintainability.}
+\label{tab:nfr_qual} \\
+\toprule
+\textbf{ID} & \textbf{Target Requirement} & \textbf{Latest Measured Result} & \textbf{Prio.} & \textbf{Status} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Target Requirement} & \textbf{Latest Measured Result} & \textbf{Prio.} & \textbf{Status} \\
+\midrule
+\endhead
+NFR-17 & \textbf{4-Command Accuracy}: Prompted 6-model ensemble at $\theta = 0.70$ shall achieve $\ge 95\%$ right command rate, $\le 1\%$ wrong command rate, and $\le 5\%$ false issuance at rest averaged across all 9 BCI IV~2a subjects (Day~2 runs 2 to 6). & Measured offline (\texttt{evaluation.json}): 96.4\% right, 0.3\% wrong, 3.3\% undecided, 3.3\% false at rest, 2.5 prompts/decision (4-class single-prompt accuracy 84.8\%). & Must & Met \\
+NFR-18 & \textbf{Path Finder Accuracy}: Depth-plus-SegFormer path finder shall recall $\ge 90\%$ of true side openings at 2.5 to 5.0~m and produce $\le 5\%$ false positives on closed doors across unseen mixed-door routes. & Measured on 144 held-out frames (routes 6, 7, 8): 109/112 (97.3\%) side paths recalled at 2.5 to 5.0~m; 0/64 (0.0\%) false positives. & Must & Met \\
+NFR-19 & \textbf{Closed-Loop Simulation Accuracy}: Achieve $\ge 85\%$ correct junctions across a balanced 27-drive campaign (all 9 subjects $\times$ 3 routes with randomized planned stops) under live EEG and live RGB-D vision. & Single-subject drives on hard hospital with new rule achieved 6/6 (two drives, A03, route~0); full 27-drive campaign queued next. & Must & Open \\
+NFR-20 & \textbf{Baseline Benchmark Preservation}: Legacy 3-class continuous MVP shall achieve $\ge 80\%$ correct junctions on BCI IV~2a and at least 10\% shorter route time than Stop-and-Decide without accuracy loss, with Day~2 ECE $\le 0.10$. & Measured: 83.8\% correct (vs 82.1\% Stop-and-Decide), 15.7\% faster (138.5~s vs 164.3~s), Day~2 ECE 0.054; TCFormer+TTA offline reaches 94.6\% ($p = 0.02$). & Must & Met \\
+NFR-21 & \textbf{Zero-Calibration Generalization}: Achieve $\ge 70\%$ correct junctions on unseen users without per-subject training on 105-subject PhysioNet EEGMMIDB. & Measured: 64.7\% (still $+4.6$ points over Stop-and-Decide, $p = 1.5\times 10^{-9}$, and $+7.5$ points over Vanacker). Target not yet met for weak subjects. & Should & Not Met \\
+NFR-22 & \textbf{Reliability}: Complete 60 minutes of continuous simulated operation without crash or $> 10\%$ resident memory growth. & Individual 2.5-minute drives run stably; 60-minute endurance soak test not yet executed. & Should & Open \\
+NFR-23 & \textbf{Reproducibility}: Identical subject, route seed, and RNG seed shall reproduce identical offline benchmark results and deterministic world geometry. & Fixed NumPy/PyTorch seeds enforced across scripts; automated repeat-run diff test planned. & Must & Partial \\
+NFR-24 & \textbf{Portability and Setup}: Complete repository shall include pinned dependency lists (\texttt{requirements.txt}, \texttt{package-lock.json}) enabling a new operator to build and launch one route within 30 minutes on Ubuntu 26.04. & \texttt{arm\_training/requirements.txt} and \texttt{web/package-lock.json} exist; unified top-level Python dependency file to be finalized. & Must & Partial \\
+NFR-25 & \textbf{Testability}: Automated unit tests shall cover data loading, causal preprocessing, Euclidean alignment, \texttt{CommandGate}, \texttt{path\_finder}, and \texttt{layout} with $\ge 70\%$ core logic coverage. & 32 automated unit tests pass (14 in \texttt{arm\_training/tests/} and 18 in \texttt{gazebo/.../test/} with 82\% measured line coverage) plus 8 live checks in \texttt{verify\_live.py}. & Should & Met \\
+NFR-26 & \textbf{Paper Replication Fidelity}: Replicated deep EEG models trained on Kaggle shall match published BCI IV~2a Day~2 accuracies within 5 percentage points. & Measured vs published: TCFormer 84.6\% vs 84.8\% (5 seeds), EEGNet 67.7\% vs 68.7\%, ShallowConvNet 65.0\% vs 67.5\%, EEG-TCNet 62.5\% vs 65.4\%, ATCNet 76.6\% vs 81.1\% (3 seeds). & Should & Met \\
+\bottomrule
+\end{longtable}
+
+\subsection{Business Rules}
+\begin{itemize}
+  \item \textbf{BR-01 (No Command, No Start)}: In the primary 4-command mode, a parked chair shall remain stationary until an explicit \texttt{GO} command is issued; rest never initiates forward motion.
+  \item \textbf{BR-02 (Prompted Synchronization Rule)}: The six-model ensemble shall only decode windows synchronized to an active chair prompt; unprompted continuous decoding is forbidden for these weights due to verified timing sensitivity.
+  \item \textbf{BR-03 (Strict Data Hygiene)}: Day~2 run~1 may be used solely for daily temperature and rest-layer calibration; Day~2 runs~2 to 6 shall never be used for training or threshold fitting during final unbiased reporting.
+  \item \textbf{BR-04 (Safety Precedence Rule)}: Physical obstacle detection (LiDAR) and heartbeat-loss checks strictly preempt every navigation command issued by EEG or vision.
+  \item \textbf{BR-05 (Baseline Immutability)}: The teammate's original \texttt{neuronav/} package shall remain unaltered so all comparisons against the first MVP remain reproducible.
+  \item \textbf{BR-06 (Honest Disclosure)}: Demonstrations and written reports shall never conceal simulation boundaries or omit low-accuracy subjects (such as A02).
+\end{itemize}
+
+% ==============================================================================
+% 6. OTHER REQUIREMENTS
+% ==============================================================================
+\section{Other Requirements}
+
+\subsection{System Configuration Parameters}
+Table~\ref{tab:params} consolidates the authoritative numerical parameters currently configured in the MVS source code (\texttt{arm\_models/commands.py}, \texttt{gazebo/.../path\_finder.py}, \texttt{arm\_controller\_node.py}, \texttt{controller\_node.py}, and \texttt{neuronav/config.py}).
+
+\begin{table}[H]
+\centering
+\caption{Authoritative decision, perception, and motion parameters.}
+\label{tab:params}
+\begin{tabular}{@{}L{66mm}L{38mm}L{44mm}@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Source Module} \\
+\midrule
+Prompted EEG window length and sampling rate & 4.5~s (1125 samples @ 250~Hz) & \texttt{arm\_models/decoders.py} \\
+Inter-prompt pause / vote timeout & 0.5~s / 8.0~s & \texttt{arm\_controller\_node.py} \\
+CommandGate posterior threshold ($\theta$) & 0.70 & \texttt{arm\_models/commands.py} \\
+CommandGate forgetting factor per prompt & 0.10 & \texttt{arm\_models/commands.py} \\
+Minimum camera visibility to issue turn/straight & 0.30 & \texttt{arm\_models/commands.py} \\
+Near-junction camera exclusion distance & 3.0~m & \texttt{arm\_controller\_node.py} \\
+Depth camera max range and stereo noise $k$ & 8.0~m, $k = 0.005$ (2\% at 4~m) & \texttt{path\_finder.py} \\
+Minimum traversable wall-gap width / depth behind & 0.90~m / 0.25~m & \texttt{path\_finder.py} \\
+Corridor grid width and wheelchair footprint & 2.40~m; $1.00 \times 0.66$~m & \texttt{layout.py}, \texttt{model.py} \\
+Cruising speed and minimum pacing speed factor & 1.0~m/s; 0.35 & \texttt{neuronav/config.py} \\
+Braking deceleration and junction stopping point & 0.5~m/s$^2$; 0.6~m & \texttt{neuronav/config.py} \\
+LiDAR dynamic forward stopping margin & $0.25 + 0.4\,v$~m & \texttt{controller\_node.py} \\
+Signal-loss timeout (EEG / LiDAR \& Pose) & 1.0~s / 0.5~s & \texttt{controller\_node.py} \\
+Legacy MVP window length / step / commit $\theta$ & 2.0~s / 0.25~s / 0.90 or 0.95 & \texttt{neuronav/config.py} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Standards Compliance and Licensing}
+\begin{itemize}
+  \item \textbf{Requirements and Risk Standards}: Document practices align with ISO/IEC/IEEE 29148:2018 \cite{iso29148} and preliminary hazard tracking follows ISO~14971:2019 \cite{iso14971}. ISO~7176 \cite{iso7176} applies to physical powered wheelchairs and is out of scope until hardware realization. NeuroNav makes no claim of medical device certification.
+  \item \textbf{Third-Party Licences}: BCI Competition IV~2a is free for academic research; PhysioNet EEGMMIDB is licensed under ODC-By~1.0; Pexels corridor clips use the free Pexels licence; SegFormer-B0 ADE20K weights carry the NVIDIA non-commercial research licence.
+\end{itemize}
+
+\subsection{Change Log Since Proposal Defense}
+In accordance with the NUST SEECS Mid Defense evaluation rubric, Table~\ref{tab:changelog} documents every scope, methodology, and architecture change made between Proposal Defense (Gate G1) and Mid Defense (Gate G2).
+
+\begin{longtable}{@{}L{13mm}L{21mm}L{50mm}L{44mm}L{19mm}@{}}
+\caption{Change log of scope and architectural updates since Proposal Defense.}
+\label{tab:changelog} \\
+\toprule
+\textbf{ID} & \textbf{Date} & \textbf{Change Description} & \textbf{Technical Rationale} & \textbf{Status} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Date} & \textbf{Change Description} & \textbf{Technical Rationale} & \textbf{Status} \\
+\midrule
+\endhead
+CL-01 & 16 Dec 2026 & Consolidated project target back to the assistive wheelchair after an interim robotic-arm experiment (7 Dec 2026); retired physical arm hardware while reusing all six trained 4-class EEG decoders. & The wheelchair simulation already demonstrated full closed-loop shared control aligned with the original abstract, while the arm training effort contributed validated paper-replicated decoders. & Adopted (Advisor review at G2) \\
+CL-02 & 16 Dec 2026 & Upgraded primary wheelchair control from 3-class continuous decoding (left, right, rest) to a 4-command prompted 6-model ensemble (feet = GO/STRAIGHT, left/right = turn, tongue = STOP). & Continuous unprompted decoding suffered severe timing sensitivity (TCFormer drops from 85\% to 47\% if window shifts 0.5~s); ensemble prompting cut wrong commands to 0.3\% and false rest triggers to 3.3\%. & Adopted \\
+CL-03 & 16 Dec 2026 & Replaced the 7-tab Streamlit prototype dashboard with a local Next.js clinical web console (\texttt{127.0.0.1:3100}) featuring live telemetry, per-model vote charts, and an auditable Command Log. & Resolved Streamlit's LAN-binding privacy gap (NFR-11), enabled smooth 300~ms live polling, and added finished-run interactive playback. & Adopted \\
+CL-04 & 17 Dec 2026 & Replaced SegFormer door-only path detection with stereo-noisy depth wall-gap detection confirmed by SegFormer floor segmentation (\texttt{path\_finder.py}), and hardened hospital worlds with closed room doors and doorless corridors (\texttt{doors:=mixed}). & The old door-only rule failed on doorless side corridors (causing the chair to stall at junction~1) and falsely flagged closed doors; new rule improved side-path recall from 33/112 to 109/112 with 0/64 false positives. & Adopted \\
+CL-05 & 15 Dec 2026 & Added full ROS~2 Lyrical and Gazebo Sim~10 closed-loop physics simulation with 270~deg LiDAR safety and signal-loss halts. & 2D and video benchmarks lacked physical kinematics, turning time, real sensor noise, and dead-end recovery costs. & Adopted \\
+CL-06 & 16 Dec 2026 & Reprioritized live physical headset streaming from \textbf{Must} to \textbf{Should}; real recorded public EEG (BCI IV~2a, PhysioNet) is the primary Mid Defense input. & Available Emotiv EPOC~X 14-channel montage does not cover motor-cortex channels (C3/Cz/C4) required by trained BCI IV~2a models. & Pending Advisor sign-off \\
+CL-07 & 16 Dec 2026 & Dropped attention-state classification; retained motor imagery plus calibrated rest detection. & Both public multi-session datasets provide gold-standard motor imagery labels and rest pauses rather than attention labels. & Adopted \\
+\bottomrule
+\end{longtable}
+
+% ==============================================================================
+% REFERENCES
+% ==============================================================================
+\section{References}
+\label{sec:references}
+\begin{thebibliography}{20}
+
+\bibitem{iso29148}
+ISO/IEC/IEEE, ``Systems and software engineering: Life cycle processes: Requirements engineering,'' Standard ISO/IEC/IEEE 29148:2018, 2018.
+
+\bibitem{tonin2022}
+L.~Tonin, S.~Perdikis, T.~D.~Kuzu, J.~Pardo, B.~Orset, K.~Lee, M.~Aach, T.~A.~Schildhauer, R.~Mart\'{\i}nez-Olivera, and J.~d.~R.~Mill\'an, ``Learning to control a BMI-driven wheelchair for people with severe tetraplegia,'' \textit{iScience}, vol.~25, no.~12, art.~105418, 2022.
+
+\bibitem{vanacker2007}
+G.~Vanacker, J.~d.~R.~Mill\'an, E.~Lew, P.~W.~Ferrez, F.~Gal\'an, J.~Philips, H.~Van~Brussel, and M.~Nuttin, ``Context-based filtering for assisted brain-actuated wheelchair driving,'' \textit{Computational Intelligence and Neuroscience}, vol.~2007, art.~25130, 2007.
+
+\bibitem{perrin2010}
+X.~Perrin, R.~Chavarriaga, F.~Colas, R.~Siegwart, and J.~d.~R.~Mill\'an, ``Brain-coupled interaction for semi-autonomous navigation of an assistive robot,'' \textit{Robotics and Autonomous Systems}, vol.~58, no.~12, pp.~1246 to 1255, 2010.
+
+\bibitem{heskebeck2024}
+F.~Heskebeck and P.~Tufvesson, ``Automatic control of a wheelchair using a brain computer interface and real-time decision-making,'' in \textit{Proc. European Control Conference (ECC)}, 2024, pp.~3892 to 3897.
+
+\bibitem{kocejko2024}
+T.~Kocejko, M.~Kowalczyk, M.~Bujnowski, and J.~Ruminski, ``How integration of a brain-machine interface and obstacle detection system can improve wheelchair control via movement imagery,'' \textit{Sensors}, vol.~24, no.~3, art.~918, 2024.
+
+\bibitem{lawhern2018}
+V.~J.~Lawhern, A.~J.~Solon, N.~R.~Waytowich, S.~M.~Gordon, C.~P.~Hung, and B.~J.~Lance, ``EEGNet: A compact convolutional neural network for EEG-based brain-computer interfaces,'' \textit{Journal of Neural Engineering}, vol.~15, no.~5, art.~056013, 2018.
+
+\bibitem{schirrmeister2017}
+R.~T.~Schirrmeister et al., ``Deep learning with convolutional neural networks for EEG decoding and visualization,'' \textit{Human Brain Mapping}, vol.~38, no.~11, pp.~5391 to 5420, 2017.
+
+\bibitem{ingolfsson2020}
+T.~M.~Ingolfsson, M.~Hersche, X.~Wang, N.~Kobayashi, L.~Cavigelli, and L.~Benini, ``EEG-TCNet: An accurate temporal convolutional network for embedded motor-imagery brain-machine interfaces,'' in \textit{Proc. IEEE Int. Conf. on Systems, Man, and Cybernetics (SMC)}, 2020, pp.~2958 to 2965.
+
+\bibitem{altaheri2023}
+H.~Altaheri, G.~Muhammad, and M.~Alsulaiman, ``Physics-informed attention temporal convolutional network for EEG-based motor imagery classification,'' \textit{IEEE Transactions on Industrial Informatics}, vol.~19, no.~2, pp.~2249 to 2258, 2023.
+
+\bibitem{altaheri2025}
+H.~Altaheri, F.~Karray, and A.-H.~Karimi, ``Temporal convolutional transformer for EEG-based motor imagery decoding,'' \textit{Scientific Reports}, vol.~15, art.~32959, 2025.
+
+\bibitem{he2020}
+H.~He and D.~Wu, ``Transfer learning for brain-computer interfaces: A Euclidean space data alignment approach,'' \textit{IEEE Transactions on Biomedical Engineering}, vol.~67, no.~2, pp.~399 to 410, 2020.
+
+\bibitem{wimpff2024}
+M.~Wimpff, M.~D\"obler, and B.~Yang, ``Calibration-free online test-time adaptation for electroencephalography motor imagery decoding,'' in \textit{Proc. 12th Int. Winter Conf. on Brain-Computer Interface (BCI)}, 2024, pp.~1 to 6.
+
+\bibitem{tangermann2012}
+M.~Tangermann et al., ``Review of the BCI Competition IV,'' \textit{Frontiers in Neuroscience}, vol.~6, art.~55, 2012.
+
+\bibitem{schalk2004}
+G.~Schalk, D.~J.~McFarland, T.~Hinterberger, N.~Birbaumer, and J.~R.~Wolpaw, ``BCI2000: A general-purpose brain-computer interface (BCI) system,'' \textit{IEEE Transactions on Biomedical Engineering}, vol.~51, no.~6, pp.~1034 to 1043, 2004.
+
+\bibitem{goldberger2000}
+A.~L.~Goldberger et al., ``PhysioBank, PhysioToolkit, and PhysioNet: Components of a new research resource for complex physiologic signals,'' \textit{Circulation}, vol.~101, no.~23, pp.~e215 to e220, 2000.
+
+\bibitem{xie2021}
+E.~Xie, W.~Wang, Z.~Yu, A.~Anandkumar, J.~M.~Alvarez, and P.~Luo, ``SegFormer: Simple and efficient design for semantic segmentation with transformers,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~34, 2021.
+
+\bibitem{iso14971}
+ISO, ``Medical devices: Application of risk management to medical devices,'' Standard ISO 14971:2019, 2019.
+
+\bibitem{iso7176}
+ISO, ``Wheelchairs,'' Standard Series ISO 7176, International Organization for Standardization.
+
+\bibitem{nustsop}
+Faculty of Computing, SEECS, NUST, ``FYDP SOP: Policy, SOP, Evaluation and Workflow (Version 1.5),'' National University of Sciences and Technology, Islamabad, Sep.~2026.
+
+\end{thebibliography}
+
+% ==============================================================================
+% APPENDICES
+% ==============================================================================
+\clearpage
+\appendix
+
+\section{Glossary}
+\begin{longtable}{@{}L{36mm}L{114mm}@{}}
+\caption{Glossary of technical terms and acronyms.}
+\label{tab:glossary} \\
+\toprule
+\textbf{Term} & \textbf{Definition} \\
+\midrule
+\endhead
+BCI & Brain-Computer Interface: a direct communication pathway translating recorded brain activity into software commands. \\
+BCI IV~2a & BCI Competition IV Dataset~2a: 9 subjects, 2 sessions (Day~1 train, Day~2 test), 22 EEG channels at 250~Hz, 4 motor imagery classes. \\
+Branch / Path & One traversable corridor exit at a junction: Left (\texttt{L}), Straight (\texttt{S}), or Right (\texttt{R}). \\
+CommandGate & Stateful Bayesian evidence accumulator (\texttt{arm\_models/commands.py}) that combines sequential prompt probabilities with camera priors and enforces the 70\% issuance threshold. \\
+CSP+LDA & Common Spatial Patterns with shrinkage Linear Discriminant Analysis; the classical baseline in the 6-model ensemble. \\
+ECE & Expected Calibration Error: weighted gap between predicted confidence and empirical accuracy. \\
+EEG & Electroencephalography: non-invasive recording of electrical potentials from the scalp. \\
+Euclidean Alignment (EA) & Unsupervised spatial whitening that aligns each session's mean EEG covariance matrix to the identity matrix. \\
+Motor Imagery (MI) & Mental rehearsal of a movement (left hand, right hand, feet, tongue) without overt muscular execution. \\
+MVS & Minimum Viable Solution: working end-to-end implementation demonstrated at FYDP Mid Defense (Gate G2). \\
+Prompt & A chair-initiated 4.5~s listening window during which the user imagines a desired command, ensuring exact alignment with training windows. \\
+RGB-D & Red-Green-Blue plus per-pixel Depth camera sensor. \\
+ROS~2 & Robot Operating System~2 (Lyrical distribution), providing DDS pub/sub messaging across simulation nodes. \\
+SegFormer-B0 & Compact transformer-based semantic segmentation model pretrained on ADE20K used to identify floor and obstacle pixels. \\
+TTA & Test-Time Adaptation: unsupervised online update of alignment and normalization statistics from past unlabelled EEG. \\
+\bottomrule
+\end{longtable}
+
+\section{To Be Determined (TBD) List}
+\begin{longtable}{@{}L{15mm}L{66mm}L{34mm}L{35mm}@{}}
+\caption{Open items tracked to closure during FYDP-II.}
+\label{tab:tbd} \\
+\toprule
+\textbf{ID} & \textbf{Open Item / Decision Needed} & \textbf{Owner} & \textbf{Target Closure} \\
+\midrule
+\endhead
+TBD-01 & Confirm with Advisor whether recorded public EEG suffices for Final Defense (G4) or whether a motor-cortex headset trial is required (CL-06). & Advisor and Team & Post-Mid Defense (Week 3, Sem~8) \\
+TBD-02 & Execute the full 27-drive Gazebo evaluation (9 subjects $\times$ 3 routes with randomized planned stops) to close NFR-06 and NFR-19. & Simulation Lead & Week 4, Sem~8 \\
+TBD-03 & Conduct stakeholder validation interviews (Appendix~D) with a wheelchair user, carer, and rehabilitation specialist to validate S2 requirements. & Team and Advisor & Week 5, Sem~8 \\
+TBD-04 & Select final emergency-stop trigger mechanism (keyboard shortcut, dashboard button, and/or USB hardware switch) for FR-34. & Controls Lead & Week 6, Sem~8 \\
+TBD-05 & Evaluate online TTA integration with TCFormer inside ROS~2 and measure CPU latency impact (FR-05). & ML Lead & Week 8, Sem~8 \\
+TBD-06 & Define and execute the 60-minute endurance soak test and end-to-end latency profiling (NFR-04, NFR-05, NFR-22). & QA Lead & Week 10, Sem~8 \\
+TBD-07 & Evaluate edge-case perception scenarios (glass doors, half-open doors, crowded corridors) and document fallback strategies. & Vision Lead & Week 11, Sem~8 \\
+\bottomrule
+\end{longtable}
+
+\section{Requirements Traceability Summary}
+Table~\ref{tab:rtm_srs} links every functional requirement to its governing use case, implementing module, and verification method. Full test case IDs (\texttt{TC-FR-01} onwards) and executed pass/fail records are maintained in the companion Test Plan.
+
+\begin{longtable}{@{}L{14mm}L{13mm}L{22mm}L{66mm}L{31mm}@{}}
+\caption{Functional requirements to use cases, components, and verification methods.}
+\label{tab:rtm_srs} \\
+\toprule
+\textbf{Req. ID} & \textbf{Priority} & \textbf{Use Cases} & \textbf{Implementing Module(s)} & \textbf{Verification} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Req. ID} & \textbf{Priority} & \textbf{Use Cases} & \textbf{Implementing Module(s)} & \textbf{Verification} \\
+\midrule
+\endhead
+FR-01 & Must & UC-05, UC-07 & \texttt{arm\_models/decoders.py}, \texttt{neuronav/eeg.py} & Unit Test \\
+FR-02 & Must & UC-01, UC-05 & \texttt{arm\_models/decoders.py}, \texttt{arm\_pipeline/preprocessing/} & Unit Test \\
+FR-03 & Must & UC-01, UC-06 & \texttt{arm\_models/decoders.py}, \texttt{neuronav/eeg.py} & Unit Test \\
+FR-04 & Must & UC-05, UC-06 & \texttt{arm\_models/decoders.py} (\texttt{Calibration}) & Inspection, Analysis \\
+FR-05 & Should & UC-01, UC-07 & \texttt{arm\_pipeline/preprocessing/alignment.py}, Kaggle notebook & Unit Test, Analysis \\
+FR-06 & Should & UC-01, UC-05 & Future LSL/headset bridge node & Demonstration \\
+FR-07 & Must & UC-01, UC-04 & \texttt{arm\_pipeline/preprocessing/filters.py}, \texttt{arm\_eeg\_node.py} & Unit Test, Fault Test \\
+FR-08 & Must & UC-01, UC-02 & \texttt{arm\_models/decoders.py}, \texttt{arm\_models/nets.py} & Unit Test, Offline Eval \\
+FR-09 & Must & UC-01, UC-02 & \texttt{arm\_models/decoders.py} (\texttt{response}, \texttt{Calibration}) & Analysis, Offline Eval \\
+FR-10 & Must & UC-05, UC-07 & \texttt{arm\_training/notebooks/05...}, \texttt{scripts/train\_*.py} & Code Inspection \\
+FR-11 & Must & UC-05, UC-06 & \texttt{arm\_models/decoders.py}, \texttt{outputs/arm\_models/} & Unit Test \\
+FR-12 & Must & UC-06, UC-07 & \texttt{wheelchair.launch.py}, \texttt{arm\_eeg\_node.py} & System Test \\
+FR-13 & Should & UC-05 & Subject preparation CLI / calibration summary & Demonstration \\
+FR-14 & Must & UC-01, UC-03 & \texttt{neuronav/vision.py}, \texttt{vision\_node.py} & Demonstration \\
+FR-15 & Must & UC-01, UC-02 & \texttt{gazebo/.../path\_finder.py}, \texttt{vision\_node.py} & Unit Test, Benchmark \\
+FR-16 & Must & UC-01, UC-02 & \texttt{gazebo/.../path\_finder.py}, \texttt{vision\_node.py} & Unit Test \\
+FR-17 & Must & UC-03 & \texttt{neuronav/vision.py}, \texttt{vision\_node.py} & Integration Test \\
+FR-18 & Must & UC-01 & \texttt{controller\_node.py}, \texttt{arm\_controller\_node.py} & Unit Test \\
+FR-19 & Should & UC-06, UC-07 & \texttt{vision\_node.py}, \texttt{wheelchair.launch.py} & System Test \\
+FR-20 & Must & UC-04 & \texttt{arm\_controller\_node.py} (planned) & Fault Test \\
+FR-21 & Must & UC-01, UC-02 & \texttt{arm\_models/commands.py} (\texttt{CommandGate.add}) & Unit Test \\
+FR-22 & Must & UC-01, UC-02 & \texttt{arm\_models/commands.py} (\texttt{CommandGate.prior}) & Unit Test \\
+FR-23 & Must & UC-01, UC-02 & \texttt{arm\_models/commands.py} (\texttt{CommandGate.decide}) & Unit Test \\
+FR-24 & Must & UC-01, UC-02 & \texttt{arm\_controller\_node.py} (\texttt{issue}) & System Test \\
+FR-25 & Should & UC-01 & \texttt{arm\_controller\_node.py} (\texttt{tick}) & Integration Test \\
+FR-26 & Must & UC-01, UC-02 & \texttt{arm\_controller\_node.py} (\texttt{pace}) & System Test \\
+FR-27 & Must & UC-06, UC-07 & \texttt{neuronav/fusion.py}, \texttt{controller\_node.py} & Live Verify, System Test \\
+FR-28 & Must & UC-01, UC-06 & \texttt{controller\_node.py} (\texttt{drive}) & System Test \\
+FR-29 & Must & UC-01 & \texttt{neuronav/fusion.py} (\texttt{speed}), \texttt{arm\_controller\_node.py} & Log Analysis \\
+FR-30 & Must & UC-03 & \texttt{controller\_node.py} (\texttt{on\_scan}, \texttt{drive}) & Integration Test \\
+FR-31 & Must & UC-03 & \texttt{controller\_node.py} (\texttt{drive} safety check) & System Safety Test \\
+FR-32 & Must & UC-04 & \texttt{controller\_node.py} (\texttt{signal\_ok}) & Fault Injection Test \\
+FR-33 & Must & UC-01, UC-03 & \texttt{controller\_node.py} (planned turn sweep) & System Safety Test \\
+FR-34 & Must & UC-04 & \texttt{controller\_node.py}, \texttt{web/} (planned E-stop) & System Safety Test \\
+FR-35 & Should & UC-02, UC-04 & \texttt{arm\_controller\_node.py} (planned corridor stop) & System Test \\
+FR-36 & Should & UC-06 & \texttt{controller\_node.py} (\texttt{drive}, \texttt{finish\_junction}) & System Test \\
+FR-37 & Must & UC-06 & \texttt{layout.py}, \texttt{make\_world.py}, \texttt{textures.py} & Unit Test \\
+FR-38 & Must & UC-06 & \texttt{launch/wheelchair.launch.py} & Integration Test \\
+FR-39 & Must & UC-06, UC-07 & \texttt{wheelchair.launch.py}, \texttt{controller\_node.py} & System Test \\
+FR-40 & Must & UC-06 & \texttt{controller\_node.py} (\texttt{finish\_route}) & Schema Inspection \\
+FR-41 & Must & UC-08 & \texttt{live\_files.py}, \texttt{arm\_eeg\_node.py}, \texttt{vision\_node.py} & Integration Test \\
+FR-42 & Must & UC-08 & \texttt{web/app/}, \texttt{web/components/} & Build \& UI Demo \\
+FR-43 & Must & UC-08 & \texttt{arm\_controller\_node.py}, \texttt{web/components/Live.tsx} & UI Inspection \\
+FR-44 & Should & UC-08 & \texttt{web/app/api/junction/route.ts}, \texttt{JunctionLab.tsx} & Demonstration \\
+FR-45 & Must & UC-08 & \texttt{web/app/technology/page.tsx}, \texttt{EVALUATOR\_GUIDE.md} & Inspection \\
+FR-46 & Must & UC-07 & \texttt{arm\_models/evaluate.py}, \texttt{scripts/benchmark.py} & Analysis \\
+FR-47 & Must & UC-07 & \texttt{gazebo/.../path\_benchmark.py} & Analysis \\
+FR-48 & Should & UC-06, UC-08 & \texttt{wheelchair.launch.py}, \texttt{mvp\_bridge.py}, \texttt{web/app/api/} & Negative Test \\
+\bottomrule
+\end{longtable}
+
+\section{Stakeholder Validation Interview Protocol}
+To validate Requirement Source~S2 (Table~\ref{tab:sources}) during FYDP-II, the team prepared the following structured interview protocol for a wheelchair user, attendant/carer, or rehabilitation specialist. Responses will be recorded only with written informed consent and logged in Revision~1.1.
+
+\begin{enumerate}
+  \item Which aspects of navigating indoor corridors and junctions are most difficult or tiring today?
+  \item Which non-joystick control interfaces have you used or prescribed, and why did they succeed or fail?
+  \item How many seconds of waiting before a junction is acceptable before the chair feels frustratingly slow?
+  \item Which failure is less acceptable in daily use: stopping briefly for confirmation, or occasionally entering the wrong corridor?
+  \item What emergency stop mechanism (button, voice, attendant switch) gives the highest sense of safety?
+  \item Would wearing a scalp EEG cap be acceptable indoors, and what daily preparation time limit is realistic?
+  \item What failure behavior would cause you to reject or discontinue using the system?
+  \item Who should be authorized to view or store recorded neural activity logs?
+\end{enumerate}
+
+\end{document}
